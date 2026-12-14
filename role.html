@@ -100,11 +100,14 @@
       lede:{en:'Produces and mixes his own tracks, and releases instrumental albums of his own beats.',
             ar:'بيعمل ويخلط تراكاته بنفسه، وبنزل ألبومات بيتس من غير غنا.'},
       note:{en:'',ar:''},
-      links:[
-        {k:'Instrumental album',v:'Cool Keys (Dramatic Beat)',n:{en:'Seven instrumental beats',ar:'سبع بيتس من غير غنا'},u:'https://music.apple.com/eg/album/cool-keys-dramatic-beat/1847608229'},
-        {k:'Instrumental album',v:'Beats 2p (X Mix)',n:{en:'Fourteen beats',ar:'أربعتاشر بيت'},u:'https://music.apple.com/eg/album/beats-2p-x-mix/1846567944'},
-        {k:'Instrumental album',v:'Hot Beats (Noise Every Time)',n:{en:'Seven beats',ar:'سبع بيتس'},u:'https://music.apple.com/eg/album/hot-beats-noise-every-time/1847373472'},
-        {k:'Apple Music',v:'AFROTO Beats',n:{en:'Everything he has produced and released',ar:'كل اللي عمله ونزله'},u:'https://music.apple.com/eg/artist/afroto-beats/1701730336'}
+      groups:[
+        {h:{en:'Instrumental albums',ar:'ألبومات بيتس'},links:[
+          {k:'Instrumental album',v:'Cool Keys (Dramatic Beat)',n:{en:'Seven instrumental beats',ar:'سبع بيتس من غير غنا'},u:'https://music.apple.com/eg/album/cool-keys-dramatic-beat/1847608229'},
+          {k:'Instrumental album',v:'Beats 2p (X Mix)',n:{en:'Fourteen beats',ar:'أربعتاشر بيت'},u:'https://music.apple.com/eg/album/beats-2p-x-mix/1846567944'},
+          {k:'Instrumental album',v:'Hot Beats (Noise Every Time)',n:{en:'Seven beats',ar:'سبع بيتس'},u:'https://music.apple.com/eg/album/hot-beats-noise-every-time/1847373472'},
+          {k:'Apple Music',v:'AFROTO Beats',n:{en:'Everything he has produced and released',ar:'كل اللي عمله ونزله'},u:'https://music.apple.com/eg/artist/afroto-beats/1701730336'}
+        ]},
+        {h:{en:'Work with other artists',ar:'شغل مع فنانين تانيين'},links:[{"k": "حمادة الزعيم", "v": "يابو عمو احنا الصعايدة (اسيوط بلدنا) [feat. حمادة الزعيم & دسوقي]", "n": {"en": "2025", "ar": "2025"}, "u": ""}, {"k": "حمادة الزعيم", "v": "علي الثبات (دنيتي بنت لازينة)", "n": {"en": "2025", "ar": "2025"}, "u": ""}, {"k": "حمادة الزعيم", "v": "عجبي علي زماني - EP", "n": {"en": "2025", "ar": "2025"}, "u": "https://music.apple.com/eg/album/%D8%B9%D8%AC%D8%A8%D9%8A-%D8%B9%D9%84%D9%8A-%D8%B2%D9%85%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D9%88%D8%B3-%D9%88-%D8%A7%D9%84%D8%B4%D9%8A%D8%B7%D8%A7%D9%86-feat-mf-music-productions-ep/1847480040?uo=4"}, {"k": "حمادة الزعيم", "v": "مش سالكين (انا ربي رزقني)", "n": {"en": "2025", "ar": "2025"}, "u": ""}, {"k": "رضا البرنس", "v": "سكة مسدودة", "n": {"en": "2026", "ar": "2026"}, "u": "https://music.apple.com/eg/album/%D8%B3%D9%83%D8%A9-%D9%85%D8%B3%D8%AF%D9%88%D8%AF%D8%A9-single/6806387699?uo=4"}, {"k": "رضا البرنس", "v": "اكتر واحد واحد شاف وجع", "n": {"en": "2026", "ar": "2026"}, "u": ""}, {"k": "رضا البرنس", "v": "انا مش موجوع", "n": {"en": "2025", "ar": "2025"}, "u": "https://music.apple.com/eg/album/%D8%A7%D9%86%D8%A7-%D9%85%D8%B4-%D9%85%D9%88%D8%AC%D9%88%D8%B9-single/1809407713?uo=4"}, {"k": "رضا البرنس", "v": "فارق يغور", "n": {"en": "2025", "ar": "2025"}, "u": "https://music.apple.com/eg/album/%D9%81%D8%A7%D8%B1%D9%82-%D9%8A%D8%BA%D9%88%D8%B1-single/1804059398?uo=4"}, {"k": "رضا البرنس", "v": "مخنوق من الايام", "n": {"en": "2025", "ar": "2025"}, "u": "https://music.apple.com/eg/album/%D9%85%D8%AE%D9%86%D9%88%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%A7%D9%8A%D8%A7%D9%85-feat-super-mono-single/1801266933?uo=4"}, {"k": "رضا البرنس", "v": "انا المعلم يالا", "n": {"en": "2026", "ar": "2026"}, "u": "https://music.apple.com/eg/album/%D8%A7%D9%86%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85-%D9%8A%D8%A7%D9%84%D8%A7-single/1882521588?uo=4"}]}
       ]
     },
     photographer:{
@@ -143,9 +146,19 @@
     for(var i=0;i<nodes.length;i++){ var v=nodes[i].getAttribute('data-'+L); if(v!==null) nodes[i].textContent=v; }
     var cards=document.getElementById('cards');
     cards.innerHTML='';
-    data.links.forEach(function(l){
-      var a=document.createElement('a');
-      a.className='card'; a.href=l.u; a.target='_blank'; a.rel='noopener';
+    var head=document.getElementById('linksHeading');
+    var groups=data.groups||[{h:{en:head.getAttribute('data-en'),ar:head.getAttribute('data-ar')},links:data.links}];
+    var flat=[];
+    groups.forEach(function(g){ flat.push({group:g.h}); g.links.forEach(function(l){ flat.push({link:l}); }); });
+    if(groups.length>1){ head.style.display='none'; } else { head.style.display=''; }
+    flat.forEach(function(item){
+      if(item.group){
+        var h2=document.createElement('h2'); h2.textContent=item.group[L]; h2.style.gridColumn='1 / -1'; h2.style.margin='22px 0 2px';
+        cards.appendChild(h2); return;
+      }
+      var l=item.link;
+      var a=document.createElement(l.u?'a':'div');
+      a.className='card'; if(l.u){ a.href=l.u; a.target='_blank'; a.rel='noopener'; }
       var k=document.createElement('div'); k.className='k'; k.textContent=l.k;
       var v=document.createElement('div'); v.className='v'; v.textContent=l.v;
       var n=document.createElement('div'); n.className='n'; n.textContent=l.n[L];
