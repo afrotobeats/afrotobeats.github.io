@@ -140,13 +140,13 @@
   .rel.latest .rel-y{font-size:12px}
   .rel .dot{color:#5c5364}
   @media(max-width:420px){.rel{flex:0 0 132px}.rel.latest{flex:0 0 190px}}
-  .tracks{display:grid;gap:10px;margin:0 0 26px}
-  .top-track{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;
+  .tracks{display:grid;gap:6px;margin:0 0 24px}
+  .top-track{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:9px;
     background:var(--panel);border:1px solid var(--line)}
   .top-track:hover{border-color:var(--accent)}
-  .top-track .rank{color:var(--accent-2);font-weight:800;font-size:13px;min-width:18px}
-  .top-track .tt{font-weight:700;font-size:15px;flex:1}
-  .top-track .yr{color:var(--muted);font-size:13px}
+  .top-track .rank{color:var(--accent-2);font-weight:800;font-size:12px;min-width:16px}
+  .top-track .tt{font-weight:600;font-size:14px;flex:1;line-height:1.35}
+  .top-track .yr{color:var(--muted);font-size:12px}
   .release{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
     background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .release .t{font-weight:800;font-size:18px}
@@ -191,57 +191,19 @@
 
 <section class="wrap">
   <h2 data-en="Music" data-ar="الموسيقى">Music</h2>
-  <h2 data-en="Releases" data-ar="الإصدارات">Releases</h2>
-  <div class="slider" id="releaseSlider">
-      <a class="rel latest" href="https://music.apple.com/eg/album/%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-single/6838017016?uo=4" target="_blank" rel="noopener">
-        <img src="covers/6838017016.jpg" alt="البداية" loading="lazy" width="600" height="600">
-        <div class="rel-t">البداية</div>
-        <div class="rel-y">2026 <span class="dot">·</span> <span data-en="Latest" data-ar="الأحدث">Latest</span></div>
-      </a>
-      <a class="rel" href="https://music.apple.com/eg/album/%D8%AF%D9%88%D8%B4%D8%A9-single/6826965641?uo=4" target="_blank" rel="noopener">
-        <img src="covers/6826965641.jpg" alt="دوشة" loading="lazy" width="600" height="600">
-        <div class="rel-t">دوشة</div>
-        <div class="rel-y">2026</div>
-      </a>
-      <a class="rel" href="https://music.apple.com/eg/album/%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D9%81%D9%87%D9%85%D9%86%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D8%A7-%D8%AF%D9%8A-%D8%A7%D8%AA%D8%B9%D9%84%D9%85%D9%86%D8%A7-single/6775412457?uo=4" target="_blank" rel="noopener">
-        <img src="covers/6775412457.jpg" alt="مهرجان فهمنا ( من الدنيا دي اتعلمنا )" loading="lazy" width="600" height="600">
-        <div class="rel-t">مهرجان فهمنا ( من الدنيا دي اتعلمنا )</div>
-        <div class="rel-y">2026</div>
-      </a>
-      <a class="rel" href="https://music.apple.com/eg/album/%D9%84%D9%8A%D9%84-%D9%88-%D8%B3%D9%87%D8%B1-single/6772813612?uo=4" target="_blank" rel="noopener">
-        <img src="covers/6772813612.jpg" alt="ليل و سهر" loading="lazy" width="600" height="600">
-        <div class="rel-t">ليل و سهر</div>
-        <div class="rel-y">2026</div>
-      </a>
-      <a class="rel" href="https://music.apple.com/eg/album/%D8%B9%D8%A7%D9%84%D9%8A-%D9%81%D9%88%D9%82-%D8%B2%D9%8A-%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8-single/6770350260?uo=4" target="_blank" rel="noopener">
-        <img src="covers/6770350260.jpg" alt="عالي فوق ( زي السحاب )" loading="lazy" width="600" height="600">
-        <div class="rel-t">عالي فوق ( زي السحاب )</div>
-        <div class="rel-y">2026</div>
-      </a>
-      <a class="rel" href="https://music.apple.com/eg/album/%D9%82%D9%88%D9%84%D9%8A-%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%83%D8%A9-%D8%B6%D8%A7%D9%82%D8%AA-single/1891489538?uo=4" target="_blank" rel="noopener">
-        <img src="covers/1891489538.jpg" alt="قولي لية ( السكة ضاقت )" loading="lazy" width="600" height="600">
-        <div class="rel-t">قولي لية ( السكة ضاقت )</div>
-        <div class="rel-y">2026</div>
-      </a>
-      <a class="rel" href="https://music.apple.com/eg/album/%D9%85%D9%81%D9%8A%D8%B4-%D9%81%D8%A7%D9%8A%D8%AF%D8%A9-%D8%A8%D9%86%D9%84%D9%81-%D9%81%D9%8A-%D8%AF%D8%A7%D9%8A%D8%B1%D8%A9-%D9%81%D8%A7%D8%B6%D9%8A%D8%A9-single/6777501839?uo=4" target="_blank" rel="noopener">
-        <img src="covers/6777501839.jpg" alt="مفيش فايدة ( بنلف في دايرة فاضية )" loading="lazy" width="600" height="600">
-        <div class="rel-t">مفيش فايدة ( بنلف في دايرة فاضية )</div>
-        <div class="rel-y">2026</div>
-      </a>
-      <a class="rel" href="https://music.apple.com/eg/album/%D9%88%D8%B3%D8%B9-%D8%A7%D9%8A%D8%AF%D9%83-%D9%83%D8%AF%D8%A9-%D9%83%D8%AF%D8%A9-feat-super-mono-single/1842219197?uo=4" target="_blank" rel="noopener">
-        <img src="covers/1842219197.jpg" alt="وسع ايدك ( كدة كدة )" loading="lazy" width="600" height="600">
-        <div class="rel-t">وسع ايدك ( كدة كدة )</div>
-        <div class="rel-y">2025</div>
-      </a>
-  </div>
-  <h2 data-en="Music" data-ar="الموسيقى">Music</h2>
+  <p class="note" style="margin:-10px 0 12px"><span data-en="Top 10 on Spotify, most played first" data-ar="أكثر ١٠ أغاني استماعًا على Spotify">Top 10 on Spotify, most played first</span></p>
   <div class="tracks">
-      <a class="top-track" href="https://music.apple.com/eg/album/%D9%85%D8%B2%D9%85%D8%A7%D8%B1-%D8%B5%D8%B9%D9%8A%D8%AF%D9%8A-%D8%AD%D8%B8-%D8%B9%D9%84%D9%8A-%D8%A7%D9%84%D8%B3%D9%82%D9%81%D8%A9-single/1839955180?uo=4" target="_blank" rel="noopener"><span class="rank">1</span><span class="tt">مزمار صعيدي (حظ علي السقفة)</span><span class="yr">2025</span></a>
-      <a class="top-track" href="https://music.apple.com/eg/album/%D9%8A%D9%88%D9%85-%D8%B6%D9%85%D9%8A%D8%B1%D9%8A-%D9%85%D8%A7-%D8%B5%D8%AD%D9%8A-single/1789521745?uo=4" target="_blank" rel="noopener"><span class="rank">2</span><span class="tt">يوم ضميري ما صحي</span><span class="yr">2025</span></a>
-      <a class="top-track" href="https://music.apple.com/eg/album/%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-single/6838017016?uo=4" target="_blank" rel="noopener"><span class="rank">3</span><span class="tt">البداية</span><span class="yr">2026</span></a>
-      <a class="top-track" href="https://music.apple.com/eg/album/%D9%85%D8%B2%D9%85%D8%A7%D8%B1-%D8%B9%D9%84%D9%8A-%D8%A7%D9%84%D8%B3%D9%82%D9%81%D8%A9-%D8%A7%D9%86%D8%BA%D8%A7%D9%85-%D8%A8%D9%84%D8%AF%D9%8A-ep/1846603316?uo=4" target="_blank" rel="noopener"><span class="rank">4</span><span class="tt">مزمار بلدي - انغام بلدنا</span><span class="yr">2025</span></a>
-      <a class="top-track" href="https://music.apple.com/eg/album/%D8%AF%D9%88%D8%B4%D8%A9-single/6826965641?uo=4" target="_blank" rel="noopener"><span class="rank">5</span><span class="tt">دوشة</span><span class="yr">2026</span></a>
-      </div>
+      <a class="top-track" href="https://open.spotify.com/track/0PCEMt5rwTtnesE3XqKdVi" target="_blank" rel="noopener"><span class="rank">1</span><span class="tt">مزمار صعيدي - حظ علي السقفة</span><span class="yr">2025</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/4LRfpfRxYrEYcZxxVouC2V" target="_blank" rel="noopener"><span class="rank">2</span><span class="tt">يوم ضميري ما صحي</span><span class="yr">2025</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/6Rs2iiIyGmL16TvFkm2Trk" target="_blank" rel="noopener"><span class="rank">3</span><span class="tt">البداية</span><span class="yr">2026</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/4gtBTgPzH38TGr5lqY8ztV" target="_blank" rel="noopener"><span class="rank">4</span><span class="tt">مزمار بلدي - انغام بلدنا</span><span class="yr">2025</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/7Dq6hUAThr14DeeXYU3Qwu" target="_blank" rel="noopener"><span class="rank">5</span><span class="tt">دوشة</span><span class="yr">2026</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/6kgrBhZoDNybZhNPd4obth" target="_blank" rel="noopener"><span class="rank">6</span><span class="tt">انت تاني ( ابعد عني )</span><span class="yr">2025</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/0AfB26BH944My1QJK0rEEa" target="_blank" rel="noopener"><span class="rank">7</span><span class="tt">الفلوس و الشيطان</span><span class="yr">2025</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/1DVTqB2AsjlPkqa06gm10x" target="_blank" rel="noopener"><span class="rank">8</span><span class="tt">انا مش فاكر الكوبلية - مزيكا مهرجان</span><span class="yr">2025</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/2Daa91Yh26o249YGfW85cL" target="_blank" rel="noopener"><span class="rank">9</span><span class="tt">الدنيا مدرسة و دروس</span><span class="yr">2026</span></a>
+      <a class="top-track" href="https://open.spotify.com/track/0Rj103R9RuRVV2or4W2CGW" target="_blank" rel="noopener"><span class="rank">10</span><span class="tt">مهرجان فهمنا ( من الدنيا دي اتعلمنا )</span><span class="yr">2026</span></a>
+  </div>
   <div class="video-frame">
     <iframe src="https://www.youtube-nocookie.com/embed/qoOByGRvL60" title="AFROTO Beats - Al Bidaya" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
   </div>
