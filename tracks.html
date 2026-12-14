@@ -98,7 +98,9 @@
   .trk:hover{border-color:#4a3d55}
   .trk.playing{border-color:var(--accent);background:#1a131d}
   .trk .n{color:var(--accent-2);font-weight:800;font-size:12px;min-width:14px;font-variant-numeric:tabular-nums}
-  .trk .t{flex:1;font-weight:700;font-size:15px;line-height:1.4;word-break:break-word}
+  .trk .t{flex:1;font-weight:700;font-size:15px;line-height:1.4;word-break:break-word;text-align:start}
+  html[dir="ltr"] .trk .t,html[dir="ltr"] .rel-row .t{text-align:left}
+  html[dir="rtl"] .trk .t,html[dir="rtl"] .rel-row .t{text-align:right}
   .trk .d{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
   .trk .eq{width:16px;text-align:center;color:var(--accent);font-size:12px}
   .rel-list{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:8px}
