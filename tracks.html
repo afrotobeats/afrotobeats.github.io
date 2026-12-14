@@ -150,19 +150,19 @@
   </div>
 
   <ul class="list" id="list">
-    <li class="trk" data-src="media/tracks/albidaya.m4a" data-title="البداية" data-en-title="Al Bidaya" data-dur="1:46">
+    <li class="trk" role="button" tabindex="0" data-src="media/tracks/albidaya.m4a" data-title="البداية" data-en-title="Al Bidaya" data-dur="1:46">
       <span class="n">1</span>
       <span class="t" dir="rtl"><span data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span></span>
       <span class="d">1:46</span>
       <span class="eq"></span>
     </li>
-    <li class="trk" data-src="media/tracks/mizmar-saeedi.m4a" data-title="مزمار صعيدي - حظ علي السقفة" data-en-title="Mizmar Saidi - Haz Ala El Saqfa" data-dur="3:38">
+    <li class="trk" role="button" tabindex="0" data-src="media/tracks/mizmar-saeedi.m4a" data-title="مزمار صعيدي - حظ علي السقفة" data-en-title="Mizmar Saidi - Haz Ala El Saqfa" data-dur="3:38">
       <span class="n">2</span>
       <span class="t" dir="rtl"><span data-en="Mizmar Saidi - Haz Ala El Saqfa" data-ar="مزمار صعيدي - حظ علي السقفة">Mizmar Saidi - Haz Ala El Saqfa</span></span>
       <span class="d">3:38</span>
       <span class="eq"></span>
     </li>
-    <li class="trk" data-src="media/tracks/donia-madrasa.m4a" data-title="الدنيا مدرسة و دروس" data-en-title="El Donya Madrasa w Doros" data-dur="2:33">
+    <li class="trk" role="button" tabindex="0" data-src="media/tracks/donia-madrasa.m4a" data-title="الدنيا مدرسة و دروس" data-en-title="El Donya Madrasa w Doros" data-dur="2:33">
       <span class="n">3</span>
       <span class="t" dir="rtl"><span data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة و دروس">El Donya Madrasa w Doros</span></span>
       <span class="d">2:33</span>
@@ -310,6 +310,9 @@
   rows.forEach(function(row,i){
     row.addEventListener('click',function(){
       if(curIndex===i && !ap.paused){ ap.pause(); } else { play(i); }
+    });
+    row.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); row.click(); }
     });
   });
   playBtn.addEventListener('click',toggle);
