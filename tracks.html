@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracks - AFROTO Beats</title>
+<meta name="description" content="Play AFROTO Beats tracks right here on the site. No app, no redirect.">
+<meta property="og:title" content="AFROTO Beats - Tracks">
+<meta property="og:description" content="Play the tracks right here on the site.">
+<meta property="og:image" content="banner.jpg">
+<meta property="og:type" content="website">
+<script>
+(function(){
+  var KEY='afrotobeats-lang', lang=null;
+  try{ lang=localStorage.getItem(KEY); }catch(e){}
+  if(lang!=='ar' && lang!=='en'){
+    var list=(navigator.languages && navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){ if(/^ar\b/i.test(String(list[i]))){ lang='ar'; break; } }
+  }
+  var h=document.documentElement;
+  h.setAttribute('lang',lang);
+  h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  h.className='lang-'+lang;
+})();
+</script>
+<style>
+  :root{
+    --bg:#0c0a0e;
+    --panel:#141017;
+    --panel-2:#1b1620;
+    --line:#2a2331;
+    --text:#f4eff7;
+    --muted:#a99fb3;
+    --accent:#ff8a2b;
+    --accent-2:#ffb15c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  html[lang="ar"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;line-height:1.75}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .lang-btn{
+    position:fixed;inset-block-start:14px;inset-inline-end:14px;z-index:50;
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 18px;border-radius:999px;
+    background:rgba(20,16,23,.92);border:1px solid #5a4a68;
+    color:var(--text);font-weight:700;font-size:15px;font-family:inherit;
+    box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent-2)}
+  header{padding:56px 0 4px}
+  .back{font-size:13px;color:var(--muted);border-bottom:1px dotted #4a3d55;padding-bottom:1px}
+  .back:hover{color:var(--accent-2);border-color:var(--accent)}
+  h1{font-size:clamp(25px,6.4vw,38px);margin:16px 0 10px;font-weight:800;letter-spacing:.01em}
+  html[lang="ar"] h1{letter-spacing:0}
+  .lede{color:var(--muted);font-size:15px;margin:0 0 24px;max-width:56ch}
+  h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:0 0 14px;font-weight:700}
+  html[lang="ar"] h2.sec{letter-spacing:0;text-transform:none;font-size:15px}
+  .player{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px 14px;margin:0 0 18px;
+  }
+  .player.on{border-color:var(--accent)}
+  .np{font-size:16px;font-weight:800;margin:0 0 2px;line-height:1.4}
+  .np-sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .bar{position:relative;height:8px;border-radius:99px;background:#2a2331;cursor:pointer;
+    touch-action:none;margin:0 0 7px}
+  .bar:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;
+    background:linear-gradient(90deg,var(--accent),#ff6a00);border-radius:99px;pointer-events:none}
+  .times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);
+    font-variant-numeric:tabular-nums;margin:0 0 10px}
+  .ctrl{display:flex;align-items:center;gap:10px}
+  .ctrl button{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--text);font-size:17px;font-family:inherit;cursor:pointer;
+    transition:border-color .12s ease,transform .12s ease;
+  }
+  .ctrl button:hover{border-color:#4a3d55;transform:translateY(-1px)}
+  .ctrl button#playBtn{width:56px;height:56px;font-size:20px;
+    background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent;font-weight:800}
+  .ctrl .hint{font-size:12px;color:#6f6579;margin-inline-start:6px}
+  .list{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:8px}
+  .trk{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
+    background:var(--panel);border:1px solid var(--line);cursor:pointer;
+    transition:border-color .12s ease;
+  }
+  .trk:hover{border-color:#4a3d55}
+  .trk.playing{border-color:var(--accent);background:#1a131d}
+  .trk .n{color:var(--accent-2);font-weight:800;font-size:12px;min-width:14px;font-variant-numeric:tabular-nums}
+  .trk .t{flex:1;font-weight:700;font-size:15px;line-height:1.4;word-break:break-word}
+  .trk .d{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .trk .eq{width:16px;text-align:center;color:var(--accent);font-size:12px}
+  .rel-list{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:8px}
+  .rel-row{
+    display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;
+    background:var(--panel-2);border:1px solid var(--line);
+  }
+  .rel-row:hover{border-color:#4a3d55}
+  .rel-row .t{flex:1;font-weight:600;font-size:14px;line-height:1.4}
+  .rel-row .y{color:var(--muted);font-size:12px}
+  .rel-row .go{font-size:12px;font-weight:800;color:var(--accent-2);white-space:nowrap}
+  .note{color:#6f6579;font-size:12px;margin:0 0 34px}
+  footer{border-top:1px solid var(--line);margin-top:14px;padding:22px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+  .mail{color:var(--accent-2);font-weight:700;word-break:break-all}
+  @media(max-width:420px){
+    .lang-btn{inset-block-start:10px;inset-inline-end:10px;padding:9px 14px;font-size:14px}
+    header{padding-top:62px}
+    .trk .t{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<button id="langBtn" class="lang-btn" type="button" aria-label="Change language">العربية</button>
+
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html" data-en="← Back to AFROTO Beats" data-ar="→ رجوع لـ AFROTO Beats">← Back to AFROTO Beats</a>
+    <h1 data-en="Tracks" data-ar="التراكات">Tracks</h1>
+    <p class="lede" data-en="His own tracks, playing here on the site. Press play - no app, no redirect." data-ar="تراكاته، شغالة هنا على الموقع. اضغط شغل - من غير تطبيق ومن غير ما تروح لمنصة تانية.">His own tracks, playing here on the site. Press play - no app, no redirect.</p>
+  </header>
+
+  <h2 class="sec" data-en="Plays here" data-ar="بيشتغل هنا">Plays here</h2>
+
+  <div class="player" id="player">
+    <p class="np" id="np" data-en="Pick a track" data-ar="اختار تراك">Pick a track</p>
+    <p class="np-sub" id="npSub" data-en="Three tracks play right here." data-ar="٣ تراكات بتشتغل هنا على طول.">Three tracks play right here.</p>
+    <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="fill" id="fill"></div>
+    </div>
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    <div class="ctrl">
+      <button type="button" id="prevBtn" aria-label="Previous track">⏮</button>
+      <button type="button" id="playBtn" aria-label="Play">▶</button>
+      <button type="button" id="nextBtn" aria-label="Next track">⏭</button>
+      <span class="hint" id="hint" data-en="Plays on this page only" data-ar="بيشتغل على الصفحة دي بس">Plays on this page only</span>
+    </div>
+    <audio id="ap" preload="none"></audio>
+  </div>
+
+  <ul class="list" id="list">
+    <li class="trk" data-src="media/tracks/albidaya.m4a" data-title="البداية" data-en-title="Al Bidaya" data-dur="1:46">
+      <span class="n">1</span>
+      <span class="t" dir="rtl"><span data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span></span>
+      <span class="d">1:46</span>
+      <span class="eq"></span>
+    </li>
+    <li class="trk" data-src="media/tracks/mizmar-saeedi.m4a" data-title="مزمار صعيدي - حظ علي السقفة" data-en-title="Mizmar Saidi - Haz Ala El Saqfa" data-dur="3:38">
+      <span class="n">2</span>
+      <span class="t" dir="rtl"><span data-en="Mizmar Saidi - Haz Ala El Saqfa" data-ar="مزمار صعيدي - حظ علي السقفة">Mizmar Saidi - Haz Ala El Saqfa</span></span>
+      <span class="d">3:38</span>
+      <span class="eq"></span>
+    </li>
+    <li class="trk" data-src="media/tracks/donia-madrasa.m4a" data-title="الدنيا مدرسة و دروس" data-en-title="El Donya Madrasa w Doros" data-dur="2:33">
+      <span class="n">3</span>
+      <span class="t" dir="rtl"><span data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة و دروس">El Donya Madrasa w Doros</span></span>
+      <span class="d">2:33</span>
+      <span class="eq"></span>
+    </li>
+  </ul>
+
+  <h2 class="sec" data-en="More releases" data-ar="إصدارات تانية">More releases</h2>
+  <ul class="rel-list">
+    <li class="rel-row">
+      <span class="t" dir="rtl">يوم ضميري ما صحي</span>
+      <span class="y">2025</span>
+      <a class="go" href="https://open.spotify.com/track/4LRfpfRxYrEYcZxxVouC2V" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
+    </li>
+    <li class="rel-row">
+      <span class="t" dir="rtl">مزمار بلدي - انغام بلدنا</span>
+      <span class="y">2025</span>
+      <a class="go" href="https://open.spotify.com/track/4gtBTgPzH38TGr5lqY8ztV" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
+    </li>
+    <li class="rel-row">
+      <span class="t" dir="rtl">دوشة</span>
+      <span class="y">2026</span>
+      <a class="go" href="https://open.spotify.com/track/7Dq6hUAThr14DeeXYU3Qwu" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
+    </li>
+    <li class="rel-row">
+      <span class="t" dir="rtl">انت تاني ( ابعد عني )</span>
+      <span class="y">2025</span>
+      <a class="go" href="https://open.spotify.com/track/6kgrBhZoDNybZhNPd4obth" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
+    </li>
+    <li class="rel-row">
+      <span class="t" dir="rtl">الفلوس و الشيطان</span>
+      <span class="y">2025</span>
+      <a class="go" href="https://open.spotify.com/track/0AfB26BH944My1QJK0rEEa" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
+    </li>
+    <li class="rel-row">
+      <span class="t" dir="rtl">انا مش فاكر الكوبلية - مزيكا مهرجان</span>
+      <span class="y">2025</span>
+      <a class="go" href="https://open.spotify.com/track/1DVTqB2AsjlPkqa06gm10x" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
+    </li>
+    <li class="rel-row">
+      <span class="t" dir="rtl">مهرجان فهمنا ( من الدنيا دي اتعلمنا )</span>
+      <span class="y">2026</span>
+      <a class="go" href="https://open.spotify.com/track/0Rj103R9RuRVV2or4W2CGW" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
+    </li>
+  </ul>
+
+  <p class="note" data-en="These tracks play straight from the site. The rest link to the release on the streaming apps." data-ar="التراكات دي بتشتغل من الموقع على طول. الباقي بيوديك للإصدار على منصات الاستريمنج.">These tracks play straight from the site. The rest link to the release on the streaming apps.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="reels.html" data-en="Reels" data-ar="الريلز">Reels</a> &middot;
+    <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a> &middot;
+    <a href="https://li.sten.to/afroto" target="_blank" rel="noopener" data-en="All links" data-ar="كل اللينكات">All links</a> &middot;
+    <a href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='afrotobeats-lang';
+  var btn=document.getElementById('langBtn');
+  var TITLES={
+    en:'Tracks - AFROTO Beats',
+    ar:'التراكات - AFROTO Beats'
+  };
+  var DESCS={
+    en:'Play AFROTO Beats tracks right here on the site. No app, no redirect.',
+    ar:'شغل تراكات AFROTO Beats هنا على الموقع. من غير تطبيق ومن غير تحويل.'
+  };
+  function apply(lang){
+    var h=document.documentElement;
+    h.setAttribute('lang',lang);
+    h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+    h.className='lang-'+lang;
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var v=nodes[i].getAttribute('data-'+lang);
+      if(v!==null) nodes[i].textContent=v;
+    }
+    document.title=TITLES[lang]||TITLES.en;
+    var m=document.querySelector('meta[name="description"]');
+    if(m) m.setAttribute('content',DESCS[lang]||DESCS.en);
+    btn.textContent=(lang==='ar')?'English':'العربية';
+    btn.setAttribute('aria-label',(lang==='ar')?'Switch to English':'التبديل للعربية');
+    btn.setAttribute('lang',(lang==='ar')?'en':'ar');
+    if(curIndex>=0) setNowPlaying(curIndex);
+  }
+  btn.addEventListener('click',function(){
+    var next=(document.documentElement.getAttribute('lang')==='ar')?'en':'ar';
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+    apply(next);
+  });
+
+  var ap=document.getElementById('ap');
+  var rows=[].slice.call(document.querySelectorAll('.trk'));
+  var bar=document.getElementById('bar');
+  var fill=document.getElementById('fill');
+  var curEl=document.getElementById('cur');
+  var durEl=document.getElementById('dur');
+  var npEl=document.getElementById('np');
+  var npSub=document.getElementById('npSub');
+  var playBtn=document.getElementById('playBtn');
+  var playerEl=document.getElementById('player');
+  var curIndex=-1;
+  var seeking=false;
+
+  function lang(){ return document.documentElement.getAttribute('lang')==='ar'?'ar':'en'; }
+  function label(row){ return lang()==='ar'?row.getAttribute('data-title'):row.getAttribute('data-en-title'); }
+  function fmt(s){
+    if(!isFinite(s)||s<0) s=0;
+    s=Math.floor(s);
+    var m=Math.floor(s/60), r=s%60;
+    return m+':'+(r<10?'0':'')+r;
+  }
+  function setNowPlaying(i){
+    curIndex=i;
+    var row=rows[i];
+    npEl.textContent=label(row);
+    npSub.textContent=(lang()==='ar'?'شغال دلوقتي':'Now playing')+' · '+(row.getAttribute('data-dur')||'');
+    for(var j=0;j<rows.length;j++){
+      rows[j].classList.toggle('playing', j===i);
+      rows[j].querySelector('.eq').textContent=(j===i && !ap.paused)?'▮▮':'';
+    }
+  }
+  function play(i){
+    if(i<0||i>=rows.length) return;
+    var row=rows[i];
+    if(curIndex!==i){
+      ap.src=row.getAttribute('data-src');
+      curIndex=i;
+      fill.style.width='0%';
+      curEl.textContent='0:00';
+      durEl.textContent=row.getAttribute('data-dur')||'0:00';
+    }
+    setNowPlaying(i);
+    playerEl.classList.add('on');
+    var p=ap.play();
+    if(p&&p.catch){ p.catch(function(){ /* autoplay blocked or file missing */ }); }
+  }
+  function toggle(){
+    if(curIndex<0){ play(0); return; }
+    if(ap.paused){ play(curIndex); } else { ap.pause(); }
+  }
+  rows.forEach(function(row,i){
+    row.addEventListener('click',function(){
+      if(curIndex===i && !ap.paused){ ap.pause(); } else { play(i); }
+    });
+  });
+  playBtn.addEventListener('click',toggle);
+  document.getElementById('prevBtn').addEventListener('click',function(){
+    play(curIndex<=0?rows.length-1:curIndex-1);
+  });
+  document.getElementById('nextBtn').addEventListener('click',function(){
+    play(curIndex>=rows.length-1?0:curIndex+1);
+  });
+  ap.addEventListener('play',function(){
+    playBtn.textContent='❚❚';
+    playBtn.setAttribute('aria-label','Pause');
+    if(curIndex>=0) rows[curIndex].querySelector('.eq').textContent='▮▮';
+  });
+  ap.addEventListener('pause',function(){
+    playBtn.textContent='▶';
+    playBtn.setAttribute('aria-label','Play');
+    if(curIndex>=0) rows[curIndex].querySelector('.eq').textContent='';
+  });
+  ap.addEventListener('ended',function(){
+    if(curIndex>=0 && curIndex<rows.length-1){ play(curIndex+1); }
+    else { playBtn.textContent='▶'; fill.style.width='0%'; curEl.textContent='0:00'; }
+  });
+  ap.addEventListener('loadedmetadata',function(){
+    if(isFinite(ap.duration)) durEl.textContent=fmt(ap.duration);
+  });
+  ap.addEventListener('timeupdate',function(){
+    if(seeking) return;
+    var d=ap.duration;
+    if(isFinite(d)&&d>0){
+      fill.style.width=(ap.currentTime/d*100)+'%';
+      bar.setAttribute('aria-valuenow',String(Math.round(ap.currentTime/d*100)));
+      curEl.textContent=fmt(ap.currentTime);
+    }
+  });
+  function seekAt(clientX){
+    var rect=bar.getBoundingClientRect();
+    var ratio;
+    if(document.documentElement.getAttribute('dir')==='rtl'){ ratio=(rect.right-clientX)/rect.width; }
+    else { ratio=(clientX-rect.left)/rect.width; }
+    ratio=Math.max(0,Math.min(1,ratio));
+    if(isFinite(ap.duration)&&ap.duration>0){ ap.currentTime=ratio*ap.duration; fill.style.width=(ratio*100)+'%'; }
+  }
+  bar.addEventListener('pointerdown',function(e){
+    if(curIndex<0){ play(0); }
+    seeking=true;
+    seekAt(e.clientX);
+    if(bar.setPointerCapture){ try{ bar.setPointerCapture(e.pointerId); }catch(err){} }
+  });
+  bar.addEventListener('pointermove',function(e){ if(seeking) seekAt(e.clientX); });
+  bar.addEventListener('pointerup',function(){ seeking=false; });
+  bar.addEventListener('pointercancel',function(){ seeking=false; });
+  bar.addEventListener('keydown',function(e){
+    if(curIndex<0) return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      var step=5, dir=(e.key==='ArrowRight')?1:-1;
+      if(document.documentElement.getAttribute('dir')==='rtl') dir=-dir;
+      ap.currentTime=Math.max(0,Math.min((ap.duration||0),ap.currentTime+dir*step));
+    }
+  });
+
+  apply(document.documentElement.getAttribute('lang')||'en');
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77d1c2fc26d949ffaafd87c82bd8b279"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
