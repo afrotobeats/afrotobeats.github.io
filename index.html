@@ -496,13 +496,14 @@
   var bgm=document.getElementById('bgm');
   var abtn=document.getElementById('audioBtn');
   var started=false, mutedByUser=false;
+  if(bgm) bgm.volume=0.2;
   function paint(on){
     abtn.classList.toggle('on',!!on);
     abtn.setAttribute('aria-pressed', on?'true':'false');
   }
   function playQuiet(){
     if(!bgm) return;
-    bgm.volume=0.5;
+    bgm.volume=0.2;
     var pr=bgm.play();
     if(pr&&pr.catch) pr.catch(function(){ paint(false); });
     paint(true);
