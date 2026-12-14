@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFROTO Beats</title>
+<meta name="description" content="AFROTO Beats">
+<script>
+(function(){
+  var KEY='afrotobeats-lang', lang=null;
+  try{ lang=localStorage.getItem(KEY); }catch(e){}
+  if(lang!=='ar' && lang!=='en'){
+    var list=(navigator.languages && navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){ if(/^ar\b/i.test(String(list[i]))){ lang='ar'; break; } }
+  }
+  var h=document.documentElement;
+  h.setAttribute('lang',lang); h.setAttribute('dir',lang==='ar'?'rtl':'ltr'); h.className='lang-'+lang;
+})();
+</script>
+<style>
+  :root{--bg:#0c0a0e;--panel:#141017;--line:#2a2331;--text:#f4eff7;--muted:#a99fb3;--accent:#ff8a2b;--accent-2:#ffb15c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  html[lang="ar"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  .lang-btn{position:fixed;inset-block-start:14px;inset-inline-end:14px;z-index:50;min-height:44px;padding:10px 18px;
+    border-radius:999px;background:rgba(20,16,23,.92);border:1px solid #5a4a68;color:var(--text);
+    font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;backdrop-filter:blur(8px)}
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent-2)}
+  header{padding:64px 0 8px}
+  .back{font-size:13px;color:var(--muted);border-bottom:1px dotted #4a3d55}
+  .back:hover{color:var(--accent-2)}
+  h1{font-size:clamp(26px,7vw,40px);margin:18px 0 10px;letter-spacing:.02em;font-weight:800}
+  html[lang="ar"] h1{letter-spacing:0}
+  .lede{color:var(--muted);font-size:16px;margin:0 0 26px;max-width:56ch}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:34px 0 14px;font-weight:700}
+  html[lang="ar"] h2{letter-spacing:0;text-transform:none;font-size:15px}
+  .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    transition:border-color .12s ease,transform .12s ease}
+  .card:hover{border-color:#4a3d55;transform:translateY(-2px)}
+  .card .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  html[lang="ar"] .card .k{letter-spacing:0;text-transform:none;font-size:12px}
+  .card .v{font-weight:700;font-size:16px;word-break:break-word}
+  .card .n{font-size:13px;color:var(--muted);margin-top:4px}
+  .note{color:#6f6579;font-size:13px;margin-top:26px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:13px}
+  .mail{color:var(--accent-2);font-weight:700}
+</style>
+</head>
+<body>
+<button id="langBtn" class="lang-btn" type="button" aria-label="Change language">العربية</button>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html" data-en="← Back to AFROTO Beats" data-ar="→ رجوع لـ AFROTO Beats">← Back to AFROTO Beats</a>
+    <h1 id="roleTitle">AFROTO Beats</h1>
+    <p class="lede" id="roleLede"></p>
+  </header>
+  <main>
+    <h2 id="linksHeading" data-en="His own pages" data-ar="صفحاته">His own pages</h2>
+    <div class="cards" id="cards"></div>
+    <p class="note" id="note"></p>
+  </main>
+  <footer>
+    <span data-en="© 2026 AFROTO Beats" data-ar="© ٢٠٢٦ AFROTO Beats">© 2026 AFROTO Beats</span> &middot;
+    <a class="mail" href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var ROLES={
+    creator:{
+      title:{en:'Content Creator',ar:'صانع محتوى'},
+      lede:{en:'Short videos and behind-the-scenes clips for every release, posted as the track comes out.',
+            ar:'فيديوهات قصيرة وكواليس لكل إصدار، بتنزل مع الأغنية.'},
+      note:{en:'',ar:''},
+      links:[
+        {k:'TikTok',v:'@afrotobeats_official',n:{en:'Short videos for every release',ar:'فيديوهات قصيرة لكل إصدار'},u:'https://www.tiktok.com/@afrotobeats_official'},
+        {k:'Instagram',v:'@ahmeed_farid',n:{en:'Behind the scenes and new releases',ar:'كواليس وإصدارات جديدة'},u:'https://www.instagram.com/ahmeed_farid/'},
+        {k:'Tumblr',v:'afrotobeats.tumblr.com',n:{en:'New tracks and reels every week',ar:'أغاني وريلز جديدة كل أسبوع'},u:'https://afrotobeats.tumblr.com'},
+        {k:'Pinterest',v:'afrotobeats',n:{en:'Visual boards and artwork',ar:'بوردات وأعمال فنية'},u:'https://www.pinterest.com/afrotobeats/'}
+      ]
+    },
+    singer:{
+      title:{en:'Singer',ar:'مطرب'},
+      lede:{en:'Writes and performs his own vocals. Latest single is البداية, out 25 November 2026.',
+            ar:'بيكتب ويغني أغانيه بنفسه. آخر إصدار البداية، نزل ٢٥ نوفمبر ٢٠٢٦.'},
+      note:{en:'',ar:''},
+      links:[
+        {k:'YouTube',v:'البداية',n:{en:'The official video on his own channel',ar:'الفيديو الرسمي على قناته'},u:'https://youtu.be/qoOByGRvL60'},
+        {k:'Apple Music',v:'AFROTO Beats',n:{en:'The full catalogue, vocals included',ar:'الكاتالوج كامل بالغنا'},u:'https://music.apple.com/eg/artist/afroto-beats/1701730336'},
+        {k:'All links',v:'li.sten.to/afroto',n:{en:'Apple Music, Spotify, Anghami',ar:'Apple Music وSpotify وأنجامي'},u:'https://li.sten.to/afroto'}
+      ]
+    },
+    producer:{
+      title:{en:'Music Producer',ar:'منتج موسيقي'},
+      lede:{en:'Produces and mixes his own tracks, and releases instrumental albums of his own beats.',
+            ar:'بيعمل ويخلط تراكاته بنفسه، وبنزل ألبومات بيتس من غير غنا.'},
+      note:{en:'',ar:''},
+      links:[
+        {k:'Instrumental album',v:'Cool Keys (Dramatic Beat)',n:{en:'Seven instrumental beats',ar:'سبع بيتس من غير غنا'},u:'https://music.apple.com/eg/album/cool-keys-dramatic-beat/1847608229'},
+        {k:'Instrumental album',v:'Beats 2p (X Mix)',n:{en:'Fourteen beats',ar:'أربعتاشر بيت'},u:'https://music.apple.com/eg/album/beats-2p-x-mix/1846567944'},
+        {k:'Instrumental album',v:'Hot Beats (Noise Every Time)',n:{en:'Seven beats',ar:'سبع بيتس'},u:'https://music.apple.com/eg/album/hot-beats-noise-every-time/1847373472'},
+        {k:'Apple Music',v:'AFROTO Beats',n:{en:'Everything he has produced and released',ar:'كل اللي عمله ونزله'},u:'https://music.apple.com/eg/artist/afroto-beats/1701730336'}
+      ]
+    },
+    photographer:{
+      title:{en:'Photographer',ar:'مصور'},
+      lede:{en:'Photography and visual work. The photos themselves live on his Facebook page, so this page points there rather than copying them.',
+            ar:'تصوير وشغل بصري. الصور نفسها موجودة على صفحته على فيسبوك، فالصفحة دي بتوصلك هناك بدل ما تنسخها.'},
+      note:{en:'Photography is listed among his roles; there is no photo gallery of his on this site yet.',
+            ar:'التصوير مكتوب ضمن شغله، لكن مفيش معرض صور ليه على الموقع لحد دلوقتي.'},
+      links:[
+        {k:'Facebook',v:'Ahmed Farid Photography',n:{en:'His photography page',ar:'صفحة التصوير بتاعته'},u:'https://www.facebook.com/Ahmedfaridph/'}
+      ]
+    },
+    dj:{
+      title:{en:'DJ',ar:'دي جي'},
+      lede:{en:'Available for DJ sets. Bookings go through his Facebook page or the email below.',
+            ar:'متاح لدي جي سِتس. الحجز عن طريق صفحته على فيسبوك أو الإيميل تحت.'},
+      note:{en:'No recorded DJ set is published anywhere he owns, so there is nothing to link to here yet.',
+            ar:'مفيش تسجيل لدي جي سِت منشور على حساباته، فمفيش حاجة ننشرها هنا لحد دلوقتي.'},
+      links:[
+        {k:'Facebook',v:'Ahmed Farid',n:{en:'Message him for a booking',ar:'كلمه للحجز'},u:'https://www.facebook.com/Ahmedfaridph/'},
+        {k:'Email',v:'AFROTOBeats@proton.me',n:{en:'Bookings and availability',ar:'حجوزات ومعادلات'},u:'mailto:AFROTOBeats@proton.me'}
+      ]
+    }
+  };
+  var KEY='afrotobeats-lang';
+  var btn=document.getElementById('langBtn');
+  function lang(){ return document.documentElement.getAttribute('lang')==='ar'?'ar':'en'; }
+  function q(){ var m=/[?&]r=([a-z]+)/i.exec(location.search); var r=m?m[1].toLowerCase():'creator'; return ROLES[r]?r:'creator'; }
+  function render(){
+    var L=lang(), data=ROLES[q()], el;
+    document.title='AFROTO Beats - '+data.title[L];
+    document.getElementById('roleTitle').textContent=data.title[L];
+    document.getElementById('roleLede').textContent=data.lede[L];
+    document.getElementById('note').textContent=data.note[L]||'';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){ var v=nodes[i].getAttribute('data-'+L); if(v!==null) nodes[i].textContent=v; }
+    var cards=document.getElementById('cards');
+    cards.innerHTML='';
+    data.links.forEach(function(l){
+      var a=document.createElement('a');
+      a.className='card'; a.href=l.u; a.target='_blank'; a.rel='noopener';
+      var k=document.createElement('div'); k.className='k'; k.textContent=l.k;
+      var v=document.createElement('div'); v.className='v'; v.textContent=l.v;
+      var n=document.createElement('div'); n.className='n'; n.textContent=l.n[L];
+      a.appendChild(k); a.appendChild(v); a.appendChild(n); cards.appendChild(a);
+    });
+    btn.textContent = (L==='ar')?'English':'العربية';
+    btn.setAttribute('aria-label', (L==='ar')?'Switch to English':'التبديل للعربية');
+  }
+  btn.addEventListener('click',function(){
+    var next=(lang()==='ar')?'en':'ar';
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+    document.documentElement.setAttribute('lang',next);
+    document.documentElement.setAttribute('dir',next==='ar'?'rtl':'ltr');
+    document.documentElement.className='lang-'+next;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
