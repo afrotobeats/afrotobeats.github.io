@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book - AFROTO Beats</title>
+<meta name="description" content="Book AFROTO Beats for a DJ set or photography. Pick a date, write the place and a note, and it goes straight to him on WhatsApp.">
+<meta property="og:title" content="Book AFROTO Beats - DJ &amp; photography">
+<meta property="og:description" content="Pick a date, write the place, add a note. Straight to WhatsApp.">
+<meta property="og:image" content="banner.jpg">
+<meta property="og:type" content="website">
+<script>
+(function(){
+  var KEY='afrotobeats-lang', lang=null;
+  try{ lang=localStorage.getItem(KEY); }catch(e){}
+  if(lang!=='ar' && lang!=='en'){
+    var list=(navigator.languages && navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){ if(/^ar\b/i.test(String(list[i]))){ lang='ar'; break; } }
+  }
+  var h=document.documentElement;
+  h.setAttribute('lang',lang);
+  h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  h.className='lang-'+lang;
+})();
+</script>
+<style>
+  :root{
+    --bg:#0c0a0e;
+    --panel:#141017;
+    --panel-2:#1b1620;
+    --line:#2a2331;
+    --text:#f4eff7;
+    --muted:#a99fb3;
+    --accent:#ff8a2b;
+    --accent-2:#ffb15c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[lang="ar"] body{
+    font-family:"Noto Sans Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.75;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .lang-btn{
+    position:fixed;inset-block-start:14px;inset-inline-end:14px;z-index:50;
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 18px;border-radius:999px;
+    background:rgba(20,16,23,.92);border:1px solid #5a4a68;
+    color:var(--text);font-weight:700;font-size:15px;font-family:inherit;
+    box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent-2)}
+  header{padding:56px 0 4px}
+  .back{font-size:13px;color:var(--muted);border-bottom:1px dotted #4a3d55;padding-bottom:1px}
+  .back:hover{color:var(--accent-2);border-color:var(--accent)}
+  h1{font-size:clamp(25px,6.4vw,38px);margin:16px 0 10px;font-weight:800;letter-spacing:.01em}
+  html[lang="ar"] h1{letter-spacing:0}
+  .lede{color:var(--muted);font-size:15px;margin:0 0 24px;max-width:52ch}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px}
+  .row{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:14px}
+  .row.one{grid-template-columns:1fr}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:700;color:var(--accent-2);margin-bottom:6px}
+  label .req{color:#ff6a6a;padding-inline-start:3px}
+  input,textarea{
+    width:100%;font-family:inherit;font-size:16px;color:var(--text);
+    background:var(--panel-2);border:1px solid var(--line);border-radius:11px;
+    padding:13px 14px;min-height:48px;
+  }
+  input::placeholder,textarea::placeholder{color:#7a6f85}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,138,43,.14)}
+  textarea{min-height:110px;resize:vertical;line-height:1.6}
+  input[type="date"]{color-scheme:dark;min-height:48px}
+  html[dir="rtl"] input[type="date"]{text-align:right}
+  .hint{font-size:12px;color:#7a6f85;margin-top:5px}
+  .counter{font-size:12px;color:#7a6f85;margin-top:5px;text-align:end}
+  .actions{display:grid;gap:10px;margin-top:6px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:14px 22px;border-radius:999px;
+    font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;
+    border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+    transition:transform .12s ease,border-color .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px);border-color:#4a3d55}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
+  .btn.ghost{background:transparent}
+  .btn[disabled]{opacity:.55;cursor:default;transform:none}
+  .error{
+    display:none;margin:12px 0 0;padding:11px 14px;border-radius:11px;
+    background:rgba(255,106,106,.1);border:1px solid #6b2a2a;color:#ffb3b3;font-size:13px;font-weight:600;
+  }
+  .error.show{display:block}
+  .fallback{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .fallback[hidden]{display:none}
+  .fallback h2{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--accent-2);margin:0 0 8px;font-weight:700}
+  html[lang="ar"] .fallback h2{letter-spacing:0;text-transform:none;font-size:15px}
+  .fallback p{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .fallback textarea{min-height:170px;font-size:14px;line-height:1.7;user-select:text;-webkit-user-select:text}
+  .fallback .small{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .small a,.small button{
+    display:inline-flex;align-items:center;min-height:42px;padding:9px 15px;border-radius:999px;
+    background:var(--panel-2);border:1px solid var(--line);font-size:13px;font-weight:700;
+    color:var(--text);font-family:inherit;cursor:pointer;
+  }
+  .small a:hover,.small button:hover{border-color:var(--accent);color:var(--accent-2)}
+  section.contact{padding:32px 0 8px}
+  h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:0 0 14px;font-weight:700}
+  html[lang="ar"] h2.sec{letter-spacing:0;text-transform:none;font-size:15px}
+  .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card:hover{border-color:#4a3d55}
+  .card .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  html[lang="ar"] .card .k{letter-spacing:0;text-transform:none;font-size:12px}
+  .card .v{font-weight:700;font-size:16px;word-break:break-word}
+  .card .n{font-size:13px;color:var(--muted);margin-top:4px}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+  .mail{color:var(--accent-2);font-weight:700;word-break:break-all}
+  .toast{
+    position:fixed;inset-block-end:24px;inset-inline-start:50%;transform:translateX(-50%);
+    background:rgba(28,22,34,.96);border:1px solid var(--accent);color:var(--text);
+    padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:99;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s ease;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  html[dir="rtl"] .toast{transform:translateX(50%)}
+  .toast.show{opacity:1}
+  @media(max-width:420px){
+    .lang-btn{inset-block-start:10px;inset-inline-end:10px;padding:9px 14px;font-size:14px}
+    header{padding-top:62px}
+  }
+</style>
+</head>
+<body>
+
+<button id="langBtn" class="lang-btn" type="button" aria-label="Change language">العربية</button>
+
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html" data-en="&larr; Back to AFROTO Beats" data-ar="&rarr; رجوع لـ AFROTO Beats">&larr; Back to AFROTO Beats</a>
+    <h1 data-en="Book a DJ set or a shoot" data-ar="احجز دي جي أو تصوير">Book a DJ set or a shoot</h1>
+    <p class="lede" data-en="Pick the date, write the place and any details, then send it. It reaches Ahmed on WhatsApp straight away." data-ar="اختار التاريخ، اكتب المكان وأي تفاصيل، وبعتها. الطلب بيوصل لأحمد على واتساب على طول.">Pick the date, write the place and any details, then send it. It reaches Ahmed on WhatsApp straight away.</p>
+  </header>
+
+  <form id="bookingForm" novalidate>
+    <div class="row">
+      <div>
+        <label for="fName"><span data-en="Your name" data-ar="اسمك">Your name</span><span class="req">*</span></label>
+        <input id="fName" name="name" type="text" autocomplete="name" required
+               data-ph-en="Your full name" data-ph-ar="اسمك بالكامل" placeholder="Your full name">
+      </div>
+      <div>
+        <label for="fPhone"><span data-en="Phone / WhatsApp" data-ar="الموبايل / واتساب">Phone / WhatsApp</span><span class="req">*</span></label>
+        <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required
+               data-ph-en="01xxxxxxxxx" data-ph-ar="01xxxxxxxxx" placeholder="01xxxxxxxxx">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="fDate"><span data-en="Date" data-ar="التاريخ">Date</span><span class="req">*</span></label>
+        <input id="fDate" name="date" type="date" required>
+      </div>
+      <div>
+        <label for="fPlace"><span data-en="Place" data-ar="المكان">Place</span><span class="req">*</span></label>
+        <input id="fPlace" name="place" type="text" required
+               data-ph-en="Venue, city, or address" data-ph-ar="القاعة أو المدينة أو العنوان" placeholder="Venue, city, or address">
+      </div>
+    </div>
+    <div class="row one">
+      <div>
+        <label for="fNote"><span data-en="Notes" data-ar="ملاحظات">Notes</span></label>
+        <textarea id="fNote" name="note" maxlength="600"
+                  data-ph-en="Type of event, time, number of guests, what you need - DJ set, photography, or both."
+                  data-ph-ar="نوع المناسبة، الوقت، عدد الضيوف، إيه اللي محتاجه - دي جي، تصوير، أو الاتنين."
+                  placeholder="Type of event, time, number of guests, what you need - DJ set, photography, or both."></textarea>
+        <div class="counter" id="counter">0 / 600</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="submit" id="waBtn">
+        <span data-en="Send on WhatsApp" data-ar="ابعت على واتساب">Send on WhatsApp</span>
+      </button>
+      <button class="btn ghost" type="button" id="mailBtn">
+        <span data-en="Send by email instead" data-ar="أو ابعتها بالإيميل">Send by email instead</span>
+      </button>
+    </div>
+    <p class="error" id="errBox" role="alert" aria-live="assertive"></p>
+  </form>
+
+  <div class="fallback" id="fallback" hidden>
+    <h2 data-en="If nothing opened" data-ar="لو مفيش حاجة فتحت">If nothing opened</h2>
+    <p data-en="Copy the text below and send it to Ahmed on WhatsApp or by email. Nothing you typed is lost." data-ar="انسخ الكلام اللي تحت وابعته لأحمد على واتساب أو بالإيميل. مفيش حاجة كتبتها بتضيع.">Copy the text below and send it to Ahmed on WhatsApp or by email. Nothing you typed is lost.</p>
+    <textarea id="fallbackText" readonly aria-label="Booking details"></textarea>
+    <div class="small">
+      <button type="button" id="copyBtn" data-en="Copy the details" data-ar="انسخ التفاصيل">Copy the details</button>
+      <a href="https://wa.me/201032796565" target="_blank" rel="noopener" data-en="Open WhatsApp" data-ar="افتح واتساب">Open WhatsApp</a>
+      <a href="mailto:AFROTOBeats@proton.me" data-en="Open email" data-ar="افتح الإيميل">Open email</a>
+    </div>
+  </div>
+
+  <section class="contact">
+    <h2 class="sec" data-en="Or reach him directly" data-ar="أو كلمه على طول">Or reach him directly</h2>
+    <div class="cards">
+      <a class="card" href="https://wa.me/201032796565" target="_blank" rel="noopener">
+        <div class="k">WhatsApp</div>
+        <div class="v">+20 103 279 6565</div>
+        <div class="n" data-en="Fastest way to reach him" data-ar="أسرع طريقة توصله">Fastest way to reach him</div>
+      </a>
+      <a class="card" href="mailto:AFROTOBeats@proton.me">
+        <div class="k" data-en="Email" data-ar="إيميل">Email</div>
+        <div class="v">AFROTOBeats@proton.me</div>
+        <div class="n" data-en="Bookings, quotes, contracts" data-ar="حجوزات وعروض أسعار وتعاقدات">Bookings, quotes, contracts</div>
+      </a>
+      <div class="card">
+        <div class="k" data-en="Based in" data-ar="المكان">Based in</div>
+        <div class="v" data-en="Egypt" data-ar="مصر">Egypt</div>
+        <div class="n" data-en="Local and international bookings" data-ar="حجوزات محلية ودولية">Local and international bookings</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-en="&copy; 2026 AFROTO Beats" data-ar="&copy; ٢٠٢٦ AFROTO Beats">&copy; 2026 AFROTO Beats</span> &middot;
+    <a class="mail" href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY='afrotobeats-lang';
+  var WA_PHONE='201032796565';
+  var EMAIL='AFROTOBeats@proton.me';
+  var btn=document.getElementById('langBtn');
+  var form=document.getElementById('bookingForm');
+  var fName=document.getElementById('fName');
+  var fPhone=document.getElementById('fPhone');
+  var fDate=document.getElementById('fDate');
+  var fPlace=document.getElementById('fPlace');
+  var fNote=document.getElementById('fNote');
+  var counter=document.getElementById('counter');
+  var errBox=document.getElementById('errBox');
+  var fallback=document.getElementById('fallback');
+  var fallbackText=document.getElementById('fallbackText');
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+
+  var TITLES={en:'Book - AFROTO Beats', ar:'حجز - AFROTO Beats'};
+  var DESCS={
+    en:'Book AFROTO Beats for a DJ set or photography. Pick a date, write the place and a note, and it goes straight to him on WhatsApp.',
+    ar:'احجز AFROTO Beats لدي جي أو تصوير. اختار التاريخ، اكتب المكان والملاحظات، والطلب بيوصله على واتساب على طول.'
+  };
+  var T={
+    en:{
+      months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+      days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+      head:'Booking request from the AFROTO Beats site',
+      name:'Name', phone:'Phone', date:'Date', place:'Place', note:'Notes',
+      errFill:'Fill in the name, phone, date and place, then send.',
+      errDate:'Pick a date.',
+      copied:'Details copied', copyFail:'Select the text and copy it'
+    },
+    ar:{
+      months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+      days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
+      head:'طلب حجز من موقع AFROTO Beats',
+      name:'الاسم', phone:'الموبايل', date:'التاريخ', place:'المكان', note:'ملاحظات',
+      errFill:'اكتب الاسم والموبايل والتاريخ والمكان، وبعدين ابعت.',
+      errDate:'اختار التاريخ.',
+      copied:'تم نسخ التفاصيل', copyFail:'حدد الكلام وانسخه'
+    }
+  };
+
+  function lang(){ return document.documentElement.getAttribute('lang')==='ar'?'ar':'en'; }
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toastEl.classList.remove('show'); },2400);
+  }
+  function apply(lang){
+    var h=document.documentElement;
+    h.setAttribute('lang',lang);
+    h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+    h.className='lang-'+lang;
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var v=nodes[i].getAttribute('data-'+lang);
+      if(v!==null) nodes[i].innerHTML=v;
+    }
+    var ph=document.querySelectorAll('[data-ph-en]');
+    for(var j=0;j<ph.length;j++){
+      var p=ph[j].getAttribute('data-ph-'+lang);
+      if(p!==null) ph[j].setAttribute('placeholder',p);
+    }
+    document.title=TITLES[lang]||TITLES.en;
+    var m=document.querySelector('meta[name="description"]');
+    if(m) m.setAttribute('content',DESCS[lang]||DESCS.en);
+    btn.textContent=(lang==='ar')?'English':'العربية';
+    btn.setAttribute('aria-label',(lang==='ar')?'Switch to English':'التبديل للعربية');
+    btn.setAttribute('lang',(lang==='ar')?'en':'ar');
+    if(!fallback.hidden) fallbackText.value=buildMessage();
+  }
+  btn.addEventListener('click',function(){
+    var next=(lang()==='ar')?'en':'ar';
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+    apply(next);
+  });
+  apply(document.documentElement.getAttribute('lang')||'en');
+
+  function pad(n){ return n<10?('0'+n):(''+n); }
+  function todayISO(){
+    var d=new Date();
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  fDate.setAttribute('min', todayISO());
+
+  function prettyDate(iso){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');
+    if(!m) return iso||'';
+    var y=+m[1], mo=+m[2], d=+m[3];
+    var dt=new Date(y, mo-1, d);
+    var L=T[lang()];
+    return L.days[dt.getDay()]+' '+d+' '+L.months[mo-1]+' '+y;
+  }
+
+  function buildMessage(){
+    var L=T[lang()];
+    var lines=[L.head,''];
+    lines.push(L.name+': '+fName.value.trim());
+    lines.push(L.phone+': '+fPhone.value.trim());
+    lines.push(L.date+': '+(fDate.value?prettyDate(fDate.value):'-'));
+    lines.push(L.place+': '+fPlace.value.trim());
+    var note=fNote.value.trim();
+    if(note) lines.push(L.note+': '+note);
+    return lines.join('\n');
+  }
+
+  function validate(){
+    var missing=[];
+    if(!fName.value.trim()) missing.push(fName);
+    if(!fPhone.value.trim()) missing.push(fPhone);
+    if(!fDate.value) missing.push(fDate);
+    if(!fPlace.value.trim()) missing.push(fPlace);
+    var L=T[lang()];
+    if(missing.length){
+      errBox.textContent=L.errFill;
+      errBox.classList.add('show');
+      try{ missing[0].focus(); }catch(e){}
+      return false;
+    }
+    errBox.classList.remove('show');
+    return true;
+  }
+
+  function revealFallback(){
+    fallbackText.value=buildMessage();
+    fallback.hidden=false;
+    try{ fallback.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!validate()) return;
+    var msg=buildMessage();
+    var url='https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(msg);
+    var opened=null;
+    try{ opened=window.open(url,'_blank'); }catch(err){ opened=null; }
+    if(!opened){ try{ location.href=url; }catch(err2){} }
+    revealFallback();
+  });
+
+  document.getElementById('mailBtn').addEventListener('click', function(){
+    if(!validate()) return;
+    var msg=buildMessage();
+    var L=T[lang()];
+    var subject=(lang()==='ar')?'طلب حجز - AFROTO Beats':'Booking request - AFROTO Beats';
+    var url='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg);
+    try{ location.href=url; }catch(e){}
+    revealFallback();
+  });
+
+  function legacyCopy(){
+    fallbackText.focus();
+    fallbackText.select();
+    fallbackText.setSelectionRange(0, fallbackText.value.length);
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    if(ok){ showToast(T[lang()].copied); }
+    else { showToast(T[lang()].copyFail); }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(fallbackText.value).then(function(){ showToast(T[lang()].copied); }, legacyCopy);
+    } else { legacyCopy(); }
+  });
+
+  function updateCounter(){
+    counter.textContent = fNote.value.length + ' / 600';
+  }
+  fNote.addEventListener('input', updateCounter);
+  updateCounter();
+  ['input','change'].forEach(function(ev){
+    form.addEventListener(ev, function(){ if(errBox.classList.contains('show')) errBox.classList.remove('show'); });
+  });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77d1c2fc26d949ffaafd87c82bd8b279"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
