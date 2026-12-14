@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,21 @@
 <meta property="og:description" content="Egyptian music producer, singer, content creator, photographer and DJ.">
 <meta property="og:image" content="banner.jpg">
 <meta property="og:type" content="website">
+<script>
+(function(){
+  var KEY='afrotobeats-lang', lang=null;
+  try{ lang=localStorage.getItem(KEY); }catch(e){}
+  if(lang!=='ar' && lang!=='en'){
+    var list=(navigator.languages && navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){ if(/^ar\b/i.test(String(list[i]))){ lang='ar'; break; } }
+  }
+  var h=document.documentElement;
+  h.setAttribute('lang',lang);
+  h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  h.className='lang-'+lang;
+})();
+</script>
 <style>
   :root{
     --bg:#0c0a0e;
@@ -29,14 +44,28 @@
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
+  html[lang="ar"] body{
+    font-family:"Noto Sans Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.75;
+  }
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .lang-btn{
+    position:fixed;inset-block-start:14px;inset-inline-end:14px;z-index:50;
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 18px;border-radius:999px;
+    background:rgba(20,16,23,.92);border:1px solid #5a4a68;
+    color:var(--text);font-weight:700;font-size:15px;font-family:inherit;
+    box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent-2)}
   header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);display:flex;justify-content:center;background:#0c0a0e}
   header.hero img.banner{max-height:58vh;width:auto;max-width:100%;height:auto}
   header.hero .fade{
     position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(12,10,14,0) 45%,rgba(12,10,14,.55) 78%,var(--bg) 100%);
+    background:linear-gradient(180deg,rgba(12,10,14,0) 60%,rgba(12,10,14,.35) 85%,var(--bg) 100%);
     pointer-events:none;
   }
   .intro{padding:28px 0 8px;text-align:center}
@@ -70,6 +99,9 @@
     font-size:13px;text-transform:uppercase;letter-spacing:.22em;
     color:var(--accent-2);margin:0 0 18px;font-weight:700;
   }
+  html[lang="ar"] h2{letter-spacing:0;text-transform:none;font-size:16px}
+  html[lang="ar"] .roles{letter-spacing:0;text-transform:none;font-size:13px}
+  html[lang="ar"] .card .k{letter-spacing:0;text-transform:none;font-size:12px}
   .video-frame{
     position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
     border-radius:14px;border:1px solid var(--line);background:#000;
@@ -93,9 +125,14 @@
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   .mail{color:var(--accent-2);font-weight:700;word-break:break-all}
   .note{color:#6f6579;font-size:12px;margin-top:18px}
+  @media(max-width:420px){
+    .lang-btn{inset-block-start:10px;inset-inline-end:10px;padding:9px 14px;font-size:14px}
+  }
 </style>
 </head>
 <body>
+
+<button id="langBtn" class="lang-btn" type="button" aria-label="Change language">العربية</button>
 
 <header class="hero">
   <img class="banner" src="banner.jpg" alt="AFROTO Beats in the studio">
@@ -104,85 +141,125 @@
 
 <div class="wrap intro">
   <h1>AFROTO <span>BEATS</span></h1>
-  <p class="roles">Content Creator <i>|</i> Singer <i>|</i> Music Producer <i>|</i> Photographer <i>|</i> DJ</p>
+  <p class="roles"><span data-en="Content Creator" data-ar="صانع محتوى">Content Creator</span> <i>|</i> <span data-en="Singer" data-ar="مطرب">Singer</span> <i>|</i> <span data-en="Music Producer" data-ar="منتج موسيقي">Music Producer</span> <i>|</i> <span data-en="Photographer" data-ar="مصور">Photographer</span> <i>|</i> <span data-en="DJ" data-ar="دي جي">DJ</span></p>
   <div class="cta">
-    <a class="btn primary" href="https://li.sten.to/afroto" target="_blank" rel="noopener">Listen everywhere</a>
-    <a class="btn" href="mailto:AFROTOBeats@proton.me">Book / contact</a>
+    <a class="btn primary" href="https://li.sten.to/afroto" target="_blank" rel="noopener" data-en="Listen everywhere" data-ar="اسمع على كل المنصات">Listen everywhere</a>
+    <a class="btn" href="mailto:AFROTOBeats@proton.me" data-en="Book / contact" data-ar="حجز / تواصل">Book / contact</a>
   </div>
 </div>
 
 <section class="wrap">
-  <h2>Music</h2>
+  <h2 data-en="Music" data-ar="الموسيقى">Music</h2>
   <div class="video-frame">
     <iframe src="https://www.youtube-nocookie.com/embed/qoOByGRvL60" title="AFROTO Beats - Al Bidaya" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
   </div>
   <div class="release" style="margin-top:16px">
     <div>
-      <div class="t">Al Bidaya</div>
-      <div class="d">Latest single - 25 November 2026</div>
+      <div class="t">البداية</div>
+      <div class="d" data-en="Al Bidaya - latest single, 25 November 2026" data-ar="آخر إصدار - ٢٥ نوفمبر ٢٠٢٦">Al Bidaya - latest single, 25 November 2026</div>
     </div>
-    <a class="btn" href="https://music.apple.com/eg/artist/afroto-beats/1701730336" target="_blank" rel="noopener">All releases on Apple Music</a>
+    <a class="btn" href="https://music.apple.com/eg/artist/afroto-beats/1701730336" target="_blank" rel="noopener" data-en="All releases on Apple Music" data-ar="كل الإصدارات على Apple Music">All releases on Apple Music</a>
   </div>
-  <p class="note">Every release is on Apple Music, Spotify, Anghami and the rest - one link for all of them: <a class="mail" href="https://li.sten.to/afroto" target="_blank" rel="noopener">li.sten.to/afroto</a></p>
+  <p class="note"><span data-en="Every release is on Apple Music, Spotify, Anghami and the rest - one link for all of them:" data-ar="كل الإصدارات على Apple Music وSpotify وAnghami وغيرهم - لينك واحد لكلهم:">Every release is on Apple Music, Spotify, Anghami and the rest - one link for all of them:</span> <a class="mail" href="https://li.sten.to/afroto" target="_blank" rel="noopener">li.sten.to/afroto</a></p>
 </section>
 
 <section class="wrap">
-  <h2>Watch &amp; follow</h2>
+  <h2 data-en="Watch &amp; follow" data-ar="تابعني">Watch &amp; follow</h2>
   <div class="grid social">
     <a class="card" href="https://www.instagram.com/ahmeed_farid/" target="_blank" rel="noopener">
       <div class="k">Instagram</div>
       <div class="v">@ahmeed_farid</div>
-      <div class="n">Behind the scenes and new releases</div>
+      <div class="n" data-en="Behind the scenes and new releases" data-ar="كواليس وإصدارات جديدة">Behind the scenes and new releases</div>
     </a>
     <a class="card" href="https://www.tiktok.com/@afrotobeats_official" target="_blank" rel="noopener">
       <div class="k">TikTok</div>
       <div class="v">@afrotobeats_official</div>
-      <div class="n">Short videos for every release</div>
+      <div class="n" data-en="Short videos for every release" data-ar="فيديوهات قصيرة لكل إصدار">Short videos for every release</div>
     </a>
     <a class="card" href="https://vimeo.com/user266904165" target="_blank" rel="noopener">
       <div class="k">Vimeo</div>
       <div class="v">AFROTO Beats</div>
-      <div class="n">Music videos and visual work</div>
+      <div class="n" data-en="Music videos and visual work" data-ar="فيديوهات موسيقية وشغل بصري">Music videos and visual work</div>
     </a>
     <a class="card" href="https://afrotobeats.tumblr.com" target="_blank" rel="noopener">
       <div class="k">Tumblr</div>
       <div class="v">afrotobeats.tumblr.com</div>
-      <div class="n">New tracks and reels every week</div>
+      <div class="n" data-en="New tracks and reels every week" data-ar="أغاني وريلز جديدة كل أسبوع">New tracks and reels every week</div>
     </a>
     <a class="card" href="https://www.pinterest.com/afrotobeats/" target="_blank" rel="noopener">
       <div class="k">Pinterest</div>
       <div class="v">afrotobeats</div>
-      <div class="n">Visual boards and artwork</div>
+      <div class="n" data-en="Visual boards and artwork" data-ar="بوردات وأعمال فنية">Visual boards and artwork</div>
     </a>
   </div>
 </section>
 
 <section class="wrap">
-  <h2>Work with me</h2>
+  <h2 data-en="Work with me" data-ar="اشتغل معايا">Work with me</h2>
   <div class="grid">
     <a class="card" href="mailto:AFROTOBeats@proton.me?subject=Booking%20AFROTO%20Beats">
-      <div class="k">Email</div>
+      <div class="k" data-en="Email" data-ar="إيميل">Email</div>
       <div class="v">AFROTOBeats@proton.me</div>
-      <div class="n">Bookings, features, beats, licensing</div>
+      <div class="n" data-en="Bookings, features, beats, licensing" data-ar="حجوزات، فيتشرينج، بيتس، تراخيص">Bookings, features, beats, licensing</div>
     </a>
     <div class="card">
-      <div class="k">Based in</div>
-      <div class="v">Egypt</div>
-      <div class="n">Available for local and international work</div>
+      <div class="k" data-en="Based in" data-ar="المكان">Based in</div>
+      <div class="v" data-en="Egypt" data-ar="مصر">Egypt</div>
+      <div class="n" data-en="Available for local and international work" data-ar="متاح لشغل محلي ودولي">Available for local and international work</div>
     </div>
     <div class="card">
-      <div class="k">Services</div>
-      <div class="v">Production, vocals, DJ sets, photography</div>
-      <div class="n">Original beats, custom productions, events</div>
+      <div class="k" data-en="Services" data-ar="الخدمات">Services</div>
+      <div class="v" data-en="Production, vocals, DJ sets, photography" data-ar="إنتاج، غنا، دي جي، تصوير">Production, vocals, DJ sets, photography</div>
+      <div class="n" data-en="Original beats, custom productions, events" data-ar="بيتس أصلية، إنتاج مخصص، فعاليات">Original beats, custom productions, events</div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    &copy; 2026 AFROTO Beats &middot; <a href="https://li.sten.to/afroto" target="_blank" rel="noopener">All links</a> &middot; <a href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
+    <span data-en="© 2026 AFROTO Beats" data-ar="© ٢٠٢٦ AFROTO Beats">© 2026 AFROTO Beats</span> &middot;
+    <a href="https://li.sten.to/afroto" target="_blank" rel="noopener" data-en="All links" data-ar="كل اللينكات">All links</a> &middot;
+    <a href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
   </div>
 </footer>
+
+<script>
+(function(){
+  var KEY='afrotobeats-lang';
+  var btn=document.getElementById('langBtn');
+  var TITLES={
+    en:'AFROTO Beats - Music Producer, Singer & DJ',
+    ar:'AFROTO Beats - منتج ومطرب ودي جي'
+  };
+  var DESCS={
+    en:'AFROTO Beats - Egyptian music producer, singer, content creator, photographer and DJ. Listen to the releases, watch the videos, get in touch.',
+    ar:'AFROTO Beats - منتج موسيقي ومطرب وصانع محتوى ومصور ودي جي مصري. اسمع الإصدارات، شوف الفيديوهات، وتواصل معايا.'
+  };
+  function apply(lang){
+    var h=document.documentElement;
+    h.setAttribute('lang',lang);
+    h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+    h.className='lang-'+lang;
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var v=nodes[i].getAttribute('data-'+lang);
+      if(v!==null) nodes[i].textContent=v;
+    }
+    document.title=TITLES[lang]||TITLES.en;
+    var m=document.querySelector('meta[name="description"]');
+    if(m) m.setAttribute('content',DESCS[lang]||DESCS.en);
+    btn.textContent = (lang==='ar') ? 'English' : 'العربية';
+    btn.setAttribute('aria-label', (lang==='ar') ? 'Switch to English' : 'التبديل للعربية');
+    btn.setAttribute('lang', (lang==='ar') ? 'en' : 'ar');
+  }
+  btn.addEventListener('click',function(){
+    var next=(document.documentElement.getAttribute('lang')==='ar')?'en':'ar';
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+    apply(next);
+  });
+  apply(document.documentElement.getAttribute('lang')||'en');
+})();
+</script>
 
 </body>
 </html>
