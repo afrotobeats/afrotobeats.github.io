@@ -147,6 +147,18 @@
     background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .release .t{font-weight:800;font-size:18px}
   .release .d{color:var(--muted);font-size:13px}
+  .mail-text{user-select:text;-webkit-user-select:text;cursor:pointer}
+  .copy-card{cursor:pointer}
+  .mail-alt{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent-2);border-bottom:1px dotted #6b5a7a}
+  .toast{
+    position:fixed;inset-block-end:24px;inset-inline-start:50%;transform:translateX(-50%);
+    background:rgba(28,22,34,.96);border:1px solid var(--accent);color:var(--text);
+    padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:99;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s ease;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  html[dir="rtl"] .toast{transform:translateX(50%)}
+  .toast.show{opacity:1}
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   .mail{color:var(--accent-2);font-weight:700;word-break:break-all}
   .note{color:#6f6579;font-size:12px;margin-top:18px}
@@ -348,11 +360,12 @@
 <section class="wrap">
   <h2 data-en="Work with me" data-ar="اشتغل معايا">Work with me</h2>
   <div class="grid">
-    <a class="card" href="mailto:AFROTOBeats@proton.me?subject=Booking%20AFROTO%20Beats">
+    <div class="card copy-card" id="mailCard" role="button" tabindex="0" aria-label="Copy email address">
       <div class="k" data-en="Email" data-ar="إيميل">Email</div>
-      <div class="v">AFROTOBeats@proton.me</div>
-      <div class="n" data-en="Bookings, features, beats, licensing" data-ar="حجوزات، فيتشرينج، بيتس، تراخيص">Bookings, features, beats, licensing</div>
-    </a>
+      <div class="v mail-text" id="mailText">AFROTOBeats@proton.me</div>
+      <div class="n" data-en="Tap the address to copy it. Bookings, features, beats, licensing" data-ar="اضغط على الإيميل عشان تنسخه. حجوزات، فيتشرينج، بيتس، تراخيص">Tap the address to copy it. Bookings, features, beats, licensing</div>
+      <a class="mail-alt" href="mailto:AFROTOBeats@proton.me" data-en="or open your mail app" data-ar="أو افتح تطبيق الإيميل">or open your mail app</a>
+    </div>
     <div class="card">
       <div class="k" data-en="Based in" data-ar="المكان">Based in</div>
       <div class="v" data-en="Egypt" data-ar="مصر">Egypt</div>
@@ -373,6 +386,8 @@
     <a href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
   </div>
 </footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -409,6 +424,51 @@
     apply(next);
   });
   apply(document.documentElement.getAttribute('lang')||'en');
+
+  var ADDR='AFROTOBeats@proton.me';
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toastEl.classList.remove('show'); },2400);
+  }
+  function currentLang(){ return document.documentElement.getAttribute('lang')==='ar'?'ar':'en'; }
+  function copiedMsg(){ return currentLang()==='ar'?'تم نسخ الإيميل':'Email copied'; }
+  function selectAddress(){
+    var el=document.getElementById('mailText');
+    if(!el) return;
+    var r=document.createRange(); r.selectNodeContents(el);
+    var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+  function legacyCopy(){
+    var ta=document.createElement('textarea');
+    ta.value=ADDR; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ADDR.length);
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok){ showToast(copiedMsg()); }
+    else { selectAddress(); showToast(currentLang()==='ar'?'حدد الإيميل وانسخه':'Select the address and copy it'); }
+  }
+  function copyEmail(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ADDR).then(function(){ showToast(copiedMsg()); }, legacyCopy);
+    } else { legacyCopy(); }
+  }
+  var mailCard=document.getElementById('mailCard');
+  if(mailCard){
+    mailCard.addEventListener('click', function(e){
+      if(e.target && e.target.tagName==='A') return;
+      copyEmail();
+    });
+    mailCard.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); copyEmail(); }
+    });
+  }
 
   var bgm=document.getElementById('bgm');
   var abtn=document.getElementById('audioBtn');
