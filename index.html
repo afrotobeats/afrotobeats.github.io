@@ -441,22 +441,33 @@
   function fitRoles(){
     var box=document.querySelector('.hero-roles');
     var line=box && box.querySelector('.roles');
-    if(!line) return;
-    line.style.fontSize='100px';
-    var w=Math.max(line.scrollWidth,line.offsetWidth);
+    if(!box || !line) return;
     var cs=getComputedStyle(box);
     var avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-    if(!w || avail<=0){ line.style.fontSize=''; return; }
+    if(avail<=0) return;
+    line.style.fontSize='100px';
+    var w=Math.max(line.scrollWidth,line.offsetWidth);
+    if(!w){ line.style.fontSize=''; return; }
     var size=avail/w*100*0.985;
     line.style.fontSize=size.toFixed(2)+'px';
+    for(var i=0;i<3;i++){
+      var need=Math.max(line.scrollWidth,line.offsetWidth);
+      if(need<=avail) break;
+      size=size*avail/need*0.985;
+      line.style.fontSize=size.toFixed(2)+'px';
+    }
     var h=line.offsetHeight, hmax=box.clientHeight;
-    if(h>hmax && h>0){ line.style.fontSize=(size*hmax/h*0.96).toFixed(2)+'px'; }
+    if(h>hmax && h>0){ line.style.fontSize=(parseFloat(line.style.fontSize)*hmax/h*0.96).toFixed(2)+'px'; }
   }
   apply(document.documentElement.getAttribute('lang')||'en');
   fitRoles();
   window.addEventListener('resize',fitRoles);
   window.addEventListener('load',fitRoles);
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitRoles); }
+  setTimeout(fitRoles,300); setTimeout(fitRoles,1200); setTimeout(fitRoles,2500);
+  if(document.fonts){
+    if(document.fonts.ready){ document.fonts.ready.then(fitRoles); }
+    if(document.fonts.addEventListener){ document.fonts.addEventListener('loadingdone',fitRoles); }
+  }
 
   var ADDR='AFROTOBeats@proton.me';
   var toastEl=document.getElementById('toast');
