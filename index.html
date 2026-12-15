@@ -89,21 +89,23 @@
   .role-link{border-bottom:1px dotted #4a3d55;padding-bottom:1px}
   .role-link:hover{color:var(--accent-2);border-color:var(--accent)}
   .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:10px}
-  .hero-media{position:relative;display:block;width:100%;container-type:inline-size}
-  .hero-media .banner{display:block;margin:0 auto;width:auto;max-width:100%;max-height:72vh;height:auto}
-  .hero-roles{position:absolute;left:0;right:0;top:67.1%;height:4.7%;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(to bottom,rgba(10,8,12,0) 0%,rgba(10,8,12,.9) 32%,rgba(10,8,12,.9) 68%,rgba(10,8,12,0) 100%)}
-  .hero-roles .roles{margin:0;text-align:center;font-size:1.62cqw;letter-spacing:.13em;font-weight:800;color:#fff;
+  .hero-media{display:flex;justify-content:center;width:100%}
+  .hero-frame{position:relative;display:inline-block;line-height:0;max-width:100%;container-type:inline-size}
+  .hero-frame .banner{display:block;width:auto;max-width:100%;max-height:72vh;height:auto}
+  .hero-roles{position:absolute;left:0;right:0;top:65.9%;height:7%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(to bottom,rgba(30,27,29,0) 0%,rgba(30,27,29,.97) 26%,rgba(30,27,29,.97) 74%,rgba(30,27,29,0) 100%)}
+  .hero-roles .roles{margin:0;text-align:center;font-size:1.95cqw;letter-spacing:.128em;font-weight:800;color:#fff;
     text-transform:uppercase;white-space:nowrap;line-height:1}
   .hero-roles .role-link{border:0;padding:0;color:#fff}
   .hero-roles .role-link:hover{color:var(--accent-2)}
-  html[lang="ar"] .hero-roles .roles{font-size:1.95cqw;letter-spacing:0;text-transform:none}
+  html[lang="ar"] .hero-roles .roles{font-size:2.3cqw;letter-spacing:0;text-transform:none}
   .hero-bottom{position:absolute;inset-inline:0;inset-block-end:0;display:flex;flex-direction:column;align-items:center;
     gap:10px;padding:46px 14px 14px;
     background:linear-gradient(to top,rgba(8,6,10,.95) 0%,rgba(8,6,10,.78) 40%,rgba(8,6,10,.25) 76%,rgba(8,6,10,0) 100%)}
   .hero-bottom .cta{margin:2px 0 0}
   @media(max-width:760px){
-    header.hero img.banner{width:100%;height:auto;max-height:none}
+    .hero-frame{display:block}
+    .hero-frame .banner{width:100%;height:auto;max-height:none}
     .hero-bottom{gap:8px;padding:30px 10px 12px}
     .hero-bottom .cta .btn{font-size:14px;min-height:44px;padding:10px 16px}
   }
@@ -224,12 +226,12 @@
 <button id="langBtn" class="lang-btn" type="button" aria-label="Change language">العربية</button>
 
 <header class="hero">
-  <div class="hero-media">
+  <div class="hero-media"><div class="hero-frame">
     <img class="banner" src="banner.jpg" alt="AFROTO Beats in the studio">
     <div class="hero-roles">
       <p class="roles"><a class="role-link" href="role.html?r=creator" data-en="Content Creator" data-ar="صانع محتوى">Content Creator</a> <i>|</i> <a class="role-link" href="role.html?r=singer" data-en="Singer" data-ar="مطرب">Singer</a> <i>|</i> <a class="role-link" href="role.html?r=producer" data-en="Music Producer" data-ar="منتج موسيقي">Music Producer</a> <i>|</i> <a class="role-link" href="role.html?r=photographer" data-en="Photographer" data-ar="مصور">Photographer</a> <i>|</i> <a class="role-link" href="role.html?r=dj" data-en="DJ" data-ar="دي جي">DJ</a></p>
     </div>
-  </div>
+  </div></div>
   <div class="fade"></div>
   <div class="hero-bottom">
     <div class="cta">
