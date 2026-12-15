@@ -89,6 +89,12 @@
   .role-link{border-bottom:1px dotted #4a3d55;padding-bottom:1px}
   .role-link:hover{color:var(--accent-2);border-color:var(--accent)}
   .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:10px}
+  .herocta{position:absolute;inset-inline:0;inset-block-end:0;display:flex;flex-direction:column;align-items:center;
+    gap:8px;padding:34px 16px 16px;
+    background:linear-gradient(to top,rgba(8,6,10,.86) 0%,rgba(8,6,10,.62) 45%,rgba(8,6,10,0) 100%)}
+  .herocta .btn{width:min(340px,88vw);justify-content:center;text-align:center;backdrop-filter:blur(2px)}
+  @media(max-width:420px){.herocta{gap:6px;padding:26px 12px 12px}.herocta .btn{font-size:14px;min-height:44px;width:min(320px,92vw)}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .btn{
     display:inline-block;padding:13px 24px;border-radius:999px;
     font-weight:700;font-size:15px;border:1px solid var(--line);
@@ -207,15 +213,17 @@
 <header class="hero">
   <img class="banner" src="banner.jpg" alt="AFROTO Beats in the studio">
   <div class="fade"></div>
+  <div class="herocta">
+    <a class="btn primary" href="https://li.sten.to/afroto" target="_blank" rel="noopener">اسمع على كل المنصات</a>
+    <a class="btn primary" href="https://li.sten.to/afroto" target="_blank" rel="noopener">Listen everywhere</a>
+    <a class="btn" href="booking.html">حجز / تواصل</a>
+    <a class="btn" href="booking.html">Book / contact</a>
+  </div>
 </header>
 
 <div class="wrap intro">
-  <h1>AFROTO <span>BEATS</span></h1>
+  <h1 class="sr-only">AFROTO BEATS</h1>
   <p class="roles"><a class="role-link" href="role.html?r=creator" data-en="Content Creator" data-ar="صانع محتوى">Content Creator</a> <i>|</i> <a class="role-link" href="role.html?r=singer" data-en="Singer" data-ar="مطرب">Singer</a> <i>|</i> <a class="role-link" href="role.html?r=producer" data-en="Music Producer" data-ar="منتج موسيقي">Music Producer</a> <i>|</i> <a class="role-link" href="role.html?r=photographer" data-en="Photographer" data-ar="مصور">Photographer</a> <i>|</i> <a class="role-link" href="role.html?r=dj" data-en="DJ" data-ar="دي جي">DJ</a></p>
-  <div class="cta">
-    <a class="btn primary" href="https://li.sten.to/afroto" target="_blank" rel="noopener" data-en="Listen everywhere" data-ar="اسمع على كل المنصات">Listen everywhere</a>
-    <a class="btn" href="booking.html" data-en="Book / contact" data-ar="حجز / تواصل">Book / contact</a>
-  </div>
 </div>
 
 
