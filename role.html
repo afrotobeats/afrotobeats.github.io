@@ -71,6 +71,9 @@
     background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;text-align:center;
     box-shadow:0 10px 28px rgba(255,138,43,.22);margin:0 0 16px}
   .bigbtn:hover{transform:translateY(-1px)}
+  .bigbtn.ghost{background:transparent;border:1.5px solid var(--accent);color:var(--accent-2);margin-top:10px;
+    box-shadow:none;font-weight:700}
+  .bigbtn.ghost:hover{background:rgba(255,138,43,.10)}
   .photos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:0 0 10px}
   .photos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;
     border:1px solid var(--line);background:#221b28}
@@ -185,6 +188,7 @@
       note:{en:'The photos below are his own work, shot with his camera.',ar:'الصور اللي تحت من شغله هو، متصورة بكاميرته.'},
       primary:{u:'https://www.facebook.com/Shot.phx',
         en:'Shot Photography on Facebook', ar:'Shot Photography على فيسبوك'},
+      book:{u:'booking.html',en:'Book / contact',ar:'حجز / تواصل'},
       links:[
         {k:'Instagram',v:'@ahmeed_farid',n:{en:'His Instagram',ar:'الإنستجرام بتاعه'},u:'https://www.instagram.com/ahmeed_farid/'}
       ],
@@ -208,6 +212,7 @@
             ar:'مفيش تسجيل لدي جي سِت منشور على حساباته، فمفيش حاجة ننشرها هنا لحد دلوقتي.'},
       primary:{u:'https://www.facebook.com/Ahmedfaridph/',
         en:'Ahmed Farid on Facebook', ar:'أحمد فريد على فيسبوك'},
+      book:{u:'booking.html',en:'Book / contact',ar:'حجز / تواصل'},
       videos:[
         {u:'https://www.facebook.com/reel/1115114864546953/',p:'media/reels/fb1.jpg'},
         {u:'https://www.facebook.com/reel/2870767436655090/',p:'media/reels/fb2.jpg'},
@@ -245,11 +250,18 @@
     cards.innerHTML='';
     var oldP=document.getElementById('primaryWrap'); if(oldP) oldP.remove();
     var oldG=document.getElementById('photoWrap'); if(oldG) oldG.remove();
-    if(data.primary){
+    if(data.primary||data.book){
       var pw=document.createElement('div'); pw.id='primaryWrap';
-      var pa=document.createElement('a'); pa.className='bigbtn'; pa.href=data.primary.u;
-      pa.target='_blank'; pa.rel='noopener'; pa.textContent=data.primary[L];
-      pw.appendChild(pa); cards.parentNode.insertBefore(pw, cards);
+      if(data.primary){
+        var pa=document.createElement('a'); pa.className='bigbtn'; pa.href=data.primary.u;
+        pa.target='_blank'; pa.rel='noopener'; pa.textContent=data.primary[L];
+        pw.appendChild(pa);
+      }
+      if(data.book){
+        var bk=document.createElement('a'); bk.className='bigbtn ghost'; bk.href=data.book.u;
+        bk.textContent=data.book[L]; pw.appendChild(bk);
+      }
+      cards.parentNode.insertBefore(pw, cards);
     }
     var oldLogo=document.getElementById('shotLogo'); if(oldLogo) oldLogo.remove();
     if(data.logo){
