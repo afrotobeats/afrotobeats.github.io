@@ -87,6 +87,16 @@
   .bottomnav a.active{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
   body{padding-block-end:78px}
   @media(max-width:420px){.bottomnav a{font-size:14px;min-height:46px}}
+  .shotlogo{width:min(280px,64vw);height:auto;display:block;margin:18px 0 14px}
+  .gallery{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:0 0 10px}
+  @media(max-width:560px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}}
+  .gallery button{padding:0;border:0;background:#100d13;border-radius:12px;overflow:hidden;cursor:zoom-in;display:block;width:100%;aspect-ratio:1/1}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+  .gallery .soon{aspect-ratio:1/1;border:1px dashed #4a3d55;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#a99fb3;font-size:13px;line-height:1.5;background:#100d13}
+  .lb{position:fixed;inset:0;background:rgba(8,6,10,.97);display:none;align-items:center;justify-content:center;z-index:90;padding:14px}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:10px}
+  .lb .lbx{position:absolute;top:12px;inset-inline-end:12px;min-height:44px;min-width:44px;border-radius:999px;background:rgba(20,16,23,.95);border:1px solid #5a4a68;color:#f4eff7;font-size:20px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -166,12 +176,16 @@
       links:[
         {k:'Instagram',v:'@ahmeed_farid',n:{en:'His Instagram',ar:'الإنستجرام بتاعه'},u:'https://www.instagram.com/ahmeed_farid/'}
       ],
+      logo:'media/photos/shot-logo.png',
+      soon:{en:'Photos and videos coming soon.',ar:'صور وفيديوهات قريب.'},
       photos:[
-        {src:'media/photos/shot-3.jpg',alt:{en:'Event portrait, shot by Shot Photography',ar:'بورتريه في حفل، تصوير Shot Photography'}},
-        {src:'media/photos/shot-4.jpg',alt:{en:'Street portrait, shot by Shot Photography',ar:'بورتريه في الشارع، تصوير Shot Photography'}},
-        {src:'media/photos/shot-5.jpg',alt:{en:'Portrait with bokeh, shot by Shot Photography',ar:'بورتريه بخلفية ضبابية، تصوير Shot Photography'}},
-        {src:'media/photos/shot-1.jpg',alt:{en:'Gold necklace, product photography',ar:'عقد دهب، تصوير منتجات'}},
-        {src:'media/photos/shot-2.jpg',alt:{en:'Gold bracelet and ring, product photography',ar:'إسورة وخاتم دهب، تصوير منتجات'}}
+        {t:'media/photos/p1t.jpg',f:'media/photos/p1f.jpg',alt:{en:'Night shoot portrait',ar:'بورتريه في تصوير ليلي'}},
+        {t:'media/photos/p2t.jpg',f:'media/photos/p2f.jpg',alt:{en:'Street portrait',ar:'بورتريه في الشارع'}},
+        {t:'media/photos/p3t.jpg',f:'media/photos/p3f.jpg',alt:{en:'Portrait in a lounge',ar:'بورتريه في كافيه'}},
+        {t:'media/photos/p4t.jpg',f:'media/photos/p4f.jpg',alt:{en:'At the decks',ar:'على الديك'}},
+        {t:'media/photos/p5t.jpg',f:'media/photos/p5f.jpg',alt:{en:'In the studio',ar:'في الاستوديو'}},
+        {t:'media/photos/p6t.jpg',f:'media/photos/p6f.jpg',alt:{en:'Gold necklace, product shoot',ar:'عقد دهب، تصوير منتجات'}},
+        {t:'media/photos/p7t.jpg',f:'media/photos/p7f.jpg',alt:{en:'Gold bracelet and ring, product shoot',ar:'إسورة وخاتم دهب، تصوير منتجات'}}
       ]
     },
     dj:{
@@ -187,6 +201,15 @@
     }
   };
   var KEY='afrotobeats-lang';
+  var lb=document.createElement('div'); lb.className='lb'; lb.id='lightbox';
+  var lbi=document.createElement('img'); lbi.alt='';
+  var lbx=document.createElement('button'); lbx.type='button'; lbx.className='lbx'; lbx.textContent='\u2715';
+  lb.appendChild(lbi); lb.appendChild(lbx); document.body.appendChild(lb);
+  function openLB(src,alt){ lbi.src=src; lbi.alt=alt||''; lb.classList.add('on'); }
+  function closeLB(){ lb.classList.remove('on'); lbi.removeAttribute('src'); }
+  lbx.addEventListener('click',function(e){ e.stopPropagation(); closeLB(); });
+  lb.addEventListener('click',closeLB);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLB(); });
   var btn=document.getElementById('langBtn');
   function lang(){ return document.documentElement.getAttribute('lang')==='ar'?'ar':'en'; }
   function q(){ var m=/[?&]r=([a-z]+)/i.exec(location.search); var r=m?m[1].toLowerCase():'creator'; return ROLES[r]?r:'creator'; }
@@ -208,15 +231,26 @@
       pa.target='_blank'; pa.rel='noopener'; pa.textContent=data.primary[L];
       pw.appendChild(pa); cards.parentNode.insertBefore(pw, cards);
     }
+    var oldLogo=document.getElementById('shotLogo'); if(oldLogo) oldLogo.remove();
+    if(data.logo){
+      var lg=document.createElement('img'); lg.id='shotLogo'; lg.className='shotlogo';
+      lg.src=data.logo; lg.alt='Shot Photography';
+      var h1=document.getElementById('roleTitle'); h1.parentNode.insertBefore(lg,h1);
+    }
     if(data.photos){
       var gw=document.createElement('div'); gw.id='photoWrap';
       var gh=document.createElement('h2'); gh.textContent=(L==='ar')?'من شغله':'From his work';
       gh.style.gridColumn='1 / -1'; gh.style.margin='26px 0 2px';
-      var grid=document.createElement('div'); grid.className='photos';
+      var grid=document.createElement('div'); grid.className='gallery';
       data.photos.forEach(function(ph){
-        var im=document.createElement('img'); im.src=ph.src; im.alt=ph.alt[L];
-        im.loading='lazy'; im.width=800; im.height=1000; grid.appendChild(im);
+        var b=document.createElement('button'); b.type='button';
+        var im=document.createElement('img'); im.src=ph.t; im.alt=ph.alt[L];
+        im.loading='lazy'; im.decoding='async'; im.width=640; im.height=640;
+        b.appendChild(im);
+        b.addEventListener('click',function(){ openLB(ph.f, ph.alt[L]); });
+        grid.appendChild(b);
       });
+      if(data.soon){ var sn=document.createElement('div'); sn.className='soon'; sn.textContent=data.soon[L]; grid.appendChild(sn); }
       gw.appendChild(gh); gw.appendChild(grid); cards.parentNode.insertBefore(gw, cards.nextSibling);
     }
     var head=document.getElementById('linksHeading');
