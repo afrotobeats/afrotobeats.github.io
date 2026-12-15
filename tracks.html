@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tracks - AFROTO Beats</title>
-<meta name="description" content="Play AFROTO Beats tracks right here on the site. No app, no redirect.">
+<meta name="description" content="Every AFROTO Beats release and track on Spotify, playing right here on the site.">
 <meta property="og:title" content="AFROTO Beats - Tracks">
-<meta property="og:description" content="Play the tracks right here on the site.">
+<meta property="og:description" content="Every release and track on Spotify, playing right here.">
 <meta property="og:image" content="banner.jpg">
 <meta property="og:type" content="website">
 <script>
@@ -56,162 +56,186 @@
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
   .lang-btn:hover{border-color:var(--accent);color:var(--accent-2)}
-  header{padding:56px 0 4px}
+  .topnav{
+    position:fixed;inset-block-start:14px;inset-inline-start:14px;z-index:50;
+    display:flex;gap:8px;
+  }
+  .navbtn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 18px;border-radius:999px;
+    background:rgba(20,16,23,.92);border:1px solid #5a4a68;color:var(--text);
+    font-weight:800;font-size:15px;font-family:inherit;
+    box-shadow:0 4px 18px rgba(0,0,0,.45);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:border-color .12s ease,color .12s ease;
+  }
+  .navbtn:hover{border-color:var(--accent);color:var(--accent-2)}
+  .navbtn.active{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
+  header{padding:64px 0 4px}
   .back{font-size:13px;color:var(--muted);border-bottom:1px dotted #4a3d55;padding-bottom:1px}
   .back:hover{color:var(--accent-2);border-color:var(--accent)}
   h1{font-size:clamp(25px,6.4vw,38px);margin:16px 0 10px;font-weight:800;letter-spacing:.01em}
   html[lang="ar"] h1{letter-spacing:0}
-  .lede{color:var(--muted);font-size:15px;margin:0 0 24px;max-width:56ch}
-  h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:0 0 14px;font-weight:700}
-  html[lang="ar"] h2.sec{letter-spacing:0;text-transform:none;font-size:15px}
+  .lede{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:56ch}
   .player{
     background:var(--panel);border:1px solid var(--line);border-radius:16px;
-    padding:16px 18px 14px;margin:0 0 18px;
+    padding:14px 14px 10px;margin:0 0 24px;
   }
-  .player.on{border-color:var(--accent)}
-  .np{font-size:16px;font-weight:800;margin:0 0 2px;line-height:1.4}
-  .np-sub{font-size:12px;color:var(--muted);margin:0 0 12px}
-  .bar{position:relative;height:8px;border-radius:99px;background:#2a2331;cursor:pointer;
-    touch-action:none;margin:0 0 7px}
-  .bar:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;
-    background:linear-gradient(90deg,var(--accent),#ff6a00);border-radius:99px;pointer-events:none}
-  .times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);
-    font-variant-numeric:tabular-nums;margin:0 0 10px}
-  .ctrl{display:flex;align-items:center;gap:10px}
-  .ctrl button{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:46px;height:46px;border-radius:999px;border:1px solid var(--line);
-    background:var(--panel-2);color:var(--text);font-size:17px;font-family:inherit;cursor:pointer;
+  .pl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 10px;flex-wrap:wrap}
+  .pl-name{font-size:15px;font-weight:800;line-height:1.4}
+  .pl-hint{font-size:12px;color:#6f6579}
+  .embed{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:152px}
+  .embed iframe{display:block;width:100%;border:0}
+  h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:0 0 6px;font-weight:700}
+  html[lang="ar"] h2.sec{letter-spacing:0;text-transform:none;font-size:15px}
+  .sec-note{font-size:12px;color:#6f6579;margin:0 0 14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:0 0 30px}
+  .card{
+    display:flex;flex-direction:column;gap:0;padding:0;text-align:start;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    color:inherit;font-family:inherit;cursor:pointer;
     transition:border-color .12s ease,transform .12s ease;
   }
-  .ctrl button:hover{border-color:#4a3d55;transform:translateY(-1px)}
-  .ctrl button#playBtn{width:56px;height:56px;font-size:20px;
-    background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent;font-weight:800}
-  .ctrl .hint{font-size:12px;color:#6f6579;margin-inline-start:6px}
-  .list{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:8px}
-  .trk{
-    display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
-    background:var(--panel);border:1px solid var(--line);cursor:pointer;
-    transition:border-color .12s ease;
-  }
-  .trk:hover{border-color:#4a3d55}
-  .trk.playing{border-color:var(--accent);background:#1a131d}
-  .trk .n{color:var(--accent-2);font-weight:800;font-size:12px;min-width:14px;font-variant-numeric:tabular-nums}
-  .trk .t{flex:1;font-weight:700;font-size:15px;line-height:1.4;word-break:break-word;text-align:start}
-  html[dir="ltr"] .trk .t,html[dir="ltr"] .rel-row .t{text-align:left}
-  html[dir="rtl"] .trk .t,html[dir="rtl"] .rel-row .t{text-align:right}
-  .trk .d{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-  .trk .eq{width:16px;text-align:center;color:var(--accent);font-size:12px}
-  .rel-list{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:8px}
-  .rel-row{
-    display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;
-    background:var(--panel-2);border:1px solid var(--line);
-  }
-  .rel-row:hover{border-color:#4a3d55}
-  .rel-row .t{flex:1;font-weight:600;font-size:14px;line-height:1.4}
-  .rel-row .y{color:var(--muted);font-size:12px}
-  .rel-row .go{font-size:12px;font-weight:800;color:var(--accent-2);white-space:nowrap}
-  .note{color:#6f6579;font-size:12px;margin:0 0 34px}
+  .card:hover{border-color:#4a3d55;transform:translateY(-2px)}
+  .card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .card .art{display:block;position:relative;background:#221b28}
+  .card .art img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .card .c-t{font-size:13px;font-weight:800;line-height:1.4;padding:10px 11px 0;word-break:break-word}
+  .card .c-m{font-size:11px;color:var(--muted);padding:2px 11px 0;line-height:1.35;word-break:break-word}
+  .card .c-y{font-size:11px;color:#6f6579;padding:2px 11px 11px}
+  .card.on .c-y::after{content:" ▸";color:var(--accent)}
   footer{border-top:1px solid var(--line);margin-top:14px;padding:22px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   .mail{color:var(--accent-2);font-weight:700;word-break:break-all}
   @media(max-width:420px){
-    .lang-btn{inset-block-start:10px;inset-inline-end:10px;padding:9px 14px;font-size:14px}
-    header{padding-top:62px}
-    .trk .t{font-size:14px}
+    .lang-btn{inset-block-start:10px;inset-inline-end:10px;padding:9px 13px;font-size:14px}
+    .topnav{inset-block-start:10px;inset-inline-start:10px;gap:6px}
+    .navbtn{padding:9px 12px;font-size:14px;min-height:42px}
+    header{padding-top:66px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+    .card .c-t{font-size:12px;padding:9px 9px 0}
+    .card .c-m{font-size:10px;padding:2px 9px 0}
+    .card .c-y{font-size:10px;padding:2px 9px 10px}
   }
 </style>
 </head>
 <body>
 
+<nav class="topnav" aria-label="Pages">
+  <a class="navbtn" href="reels.html" data-en="Reels" data-ar="الريلز">Reels</a>
+  <a class="navbtn active" href="tracks.html" data-en="Tracks" data-ar="التراكات">Tracks</a>
+</nav>
 <button id="langBtn" class="lang-btn" type="button" aria-label="Change language">العربية</button>
 
 <div class="wrap">
   <header>
     <a class="back" href="index.html" data-en="← Back to AFROTO Beats" data-ar="→ رجوع لـ AFROTO Beats">← Back to AFROTO Beats</a>
     <h1 data-en="Tracks" data-ar="التراكات">Tracks</h1>
-    <p class="lede" data-en="His own tracks, playing here on the site. Press play - no app, no redirect." data-ar="تراكاته، شغالة هنا على الموقع. اضغط شغل - من غير تطبيق ومن غير ما تروح لمنصة تانية.">His own tracks, playing here on the site. Press play - no app, no redirect.</p>
+    <p class="lede" data-en="Every release and track on Spotify, playing right here. Pick any cover and it plays on this page." data-ar="كل الإصدارات والتراكات اللي على Spotify، وبتشتغل هنا على طول. اختار أي كوفر وبيشتغل على الصفحة دي.">Every release and track on Spotify, playing right here. Pick any cover and it plays on this page.</p>
   </header>
 
-  <h2 class="sec" data-en="Plays here" data-ar="بيشتغل هنا">Plays here</h2>
-
-  <div class="player" id="player">
-    <p class="np" id="np" data-en="Pick a track" data-ar="اختار تراك">Pick a track</p>
-    <p class="np-sub" id="npSub" data-en="Three tracks play right here." data-ar="٣ تراكات بتشتغل هنا على طول.">Three tracks play right here.</p>
-    <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="fill" id="fill"></div>
+  <div class="player">
+    <div class="pl-head">
+      <span class="pl-name" id="np" dir="rtl">البداية</span>
+      <span class="pl-hint" id="npHint" data-en="Playing from Spotify · pick any cover below to switch" data-ar="شغال من Spotify · اختار أي كوفر تحت عشان تغيّر">Playing from Spotify · pick any cover below to switch</span>
     </div>
-    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-    <div class="ctrl">
-      <button type="button" id="prevBtn" aria-label="Previous track">⏮</button>
-      <button type="button" id="playBtn" aria-label="Play">▶</button>
-      <button type="button" id="nextBtn" aria-label="Next track">⏭</button>
-      <span class="hint" id="hint" data-en="Plays on this page only" data-ar="بيشتغل على الصفحة دي بس">Plays on this page only</span>
+    <div class="embed" id="embedBox">
+      <iframe id="sp" src="https://open.spotify.com/embed/album/2cBfVJ4h5uGJQnmTpEwR4I?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>
     </div>
-    <audio id="ap" preload="none"></audio>
   </div>
 
-  <ul class="list" id="list">
-    <li class="trk" role="button" tabindex="0" data-src="media/tracks/albidaya.m4a" data-title="البداية" data-en-title="Al Bidaya" data-dur="1:46">
-      <span class="n">1</span>
-      <span class="t" dir="rtl"><span data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span></span>
-      <span class="d">1:46</span>
-      <span class="eq"></span>
-    </li>
-    <li class="trk" role="button" tabindex="0" data-src="media/tracks/mizmar-saeedi.m4a" data-title="مزمار صعيدي - حظ علي السقفة" data-en-title="Mizmar Saidi - Haz Ala El Saqfa" data-dur="3:38">
-      <span class="n">2</span>
-      <span class="t" dir="rtl"><span data-en="Mizmar Saidi - Haz Ala El Saqfa" data-ar="مزمار صعيدي - حظ علي السقفة">Mizmar Saidi - Haz Ala El Saqfa</span></span>
-      <span class="d">3:38</span>
-      <span class="eq"></span>
-    </li>
-    <li class="trk" role="button" tabindex="0" data-src="media/tracks/donia-madrasa.m4a" data-title="الدنيا مدرسة و دروس" data-en-title="El Donya Madrasa w Doros" data-dur="2:33">
-      <span class="n">3</span>
-      <span class="t" dir="rtl"><span data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة و دروس">El Donya Madrasa w Doros</span></span>
-      <span class="d">2:33</span>
-      <span class="eq"></span>
-    </li>
-  </ul>
+  <h2 class="sec" data-en="Releases" data-ar="الإصدارات">Releases</h2>
+  <p class="sec-note" data-en="Albums and singles on Spotify." data-ar="الألبومات والسينجلز على Spotify.">Albums and singles on Spotify.</p>
+  <div class="grid" id="relGrid">
+      <button class="card" type="button" data-kind="album" data-id="2cBfVJ4h5uGJQnmTpEwR4I" data-ar="البداية" data-en="Al Bidaya">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e214561fc32006cc6509d4a0" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">البداية</span>
+        <span class="c-m" data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span>
+        <span class="c-y">2026</span>
+      </button>
+      <button class="card" type="button" data-kind="album" data-id="1FkoPKhodG6NsFLfZxKfb5" data-ar="دوشة" data-en="Dosha">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026f60384ade5d205711834455" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">دوشة</span>
+        <span class="c-m" data-en="Dosha" data-ar="دوشة">Dosha</span>
+        <span class="c-y">2026</span>
+      </button>
+      <button class="card" type="button" data-kind="album" data-id="5JonA6eX9nY6dzVXDk7kxd" data-ar="الدنيا مدرسة و دروس" data-en="El Donya Madrasa w Doros">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02db88f363e732389dc156c97c" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">الدنيا مدرسة و دروس</span>
+        <span class="c-m" data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة و دروس">El Donya Madrasa w Doros</span>
+        <span class="c-y">2026</span>
+      </button>
+      <button class="card" type="button" data-kind="album" data-id="219Z5seEkmWG1CaFW6hQz2" data-ar="سكة مسدودة" data-en="Sekka Masdouda">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c5ac23fd86e7fc36075ff94a" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">سكة مسدودة</span>
+        <span class="c-m" data-en="Sekka Masdouda" data-ar="سكة مسدودة">Sekka Masdouda</span>
+        <span class="c-y">2026</span>
+      </button>
+  </div>
 
-  <h2 class="sec" data-en="More releases" data-ar="إصدارات تانية">More releases</h2>
-  <ul class="rel-list">
-    <li class="rel-row">
-      <span class="t" dir="rtl">يوم ضميري ما صحي</span>
-      <span class="y">2025</span>
-      <a class="go" href="https://open.spotify.com/track/4LRfpfRxYrEYcZxxVouC2V" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
-    </li>
-    <li class="rel-row">
-      <span class="t" dir="rtl">مزمار بلدي - انغام بلدنا</span>
-      <span class="y">2025</span>
-      <a class="go" href="https://open.spotify.com/track/4gtBTgPzH38TGr5lqY8ztV" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
-    </li>
-    <li class="rel-row">
-      <span class="t" dir="rtl">دوشة</span>
-      <span class="y">2026</span>
-      <a class="go" href="https://open.spotify.com/track/7Dq6hUAThr14DeeXYU3Qwu" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
-    </li>
-    <li class="rel-row">
-      <span class="t" dir="rtl">انت تاني ( ابعد عني )</span>
-      <span class="y">2025</span>
-      <a class="go" href="https://open.spotify.com/track/6kgrBhZoDNybZhNPd4obth" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
-    </li>
-    <li class="rel-row">
-      <span class="t" dir="rtl">الفلوس و الشيطان</span>
-      <span class="y">2025</span>
-      <a class="go" href="https://open.spotify.com/track/0AfB26BH944My1QJK0rEEa" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
-    </li>
-    <li class="rel-row">
-      <span class="t" dir="rtl">انا مش فاكر الكوبلية - مزيكا مهرجان</span>
-      <span class="y">2025</span>
-      <a class="go" href="https://open.spotify.com/track/1DVTqB2AsjlPkqa06gm10x" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
-    </li>
-    <li class="rel-row">
-      <span class="t" dir="rtl">مهرجان فهمنا ( من الدنيا دي اتعلمنا )</span>
-      <span class="y">2026</span>
-      <a class="go" href="https://open.spotify.com/track/0Rj103R9RuRVV2or4W2CGW" target="_blank" rel="noopener" data-en="Release →" data-ar="الإصدار ←">Release →</a>
-    </li>
-  </ul>
-
-  <p class="note" data-en="These tracks play straight from the site. The rest link to the release on the streaming apps." data-ar="التراكات دي بتشتغل من الموقع على طول. الباقي بيوديك للإصدار على منصات الاستريمنج.">These tracks play straight from the site. The rest link to the release on the streaming apps.</p>
+  <h2 class="sec" data-en="Tracks" data-ar="التراكات">Tracks</h2>
+  <p class="sec-note" data-en="His most played tracks on Spotify." data-ar="أكتر تراكاته استماعًا على Spotify.">His most played tracks on Spotify.</p>
+  <div class="grid" id="trkGrid">
+      <button class="card" type="button" data-kind="track" data-id="0PCEMt5rwTtnesE3XqKdVi" data-ar="مزمار صعيدي - حظ علي السقفة" data-en="Mizmar Saidi - Haz Ala El Saqfa">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0269fb712c318d86762731fc60" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">مزمار صعيدي - حظ علي السقفة</span>
+        <span class="c-m" data-en="Mizmar Saidi - Haz Ala El Saqfa" data-ar="مزمار صعيدي - حظ علي السقفة">Mizmar Saidi - Haz Ala El Saqfa</span>
+        <span class="c-y">2025</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="4LRfpfRxYrEYcZxxVouC2V" data-ar="يوم ضميري ما صحي" data-en="Yom Damiri Ma Sehi">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e53c49cb8d18630cfd1ad3fe" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">يوم ضميري ما صحي</span>
+        <span class="c-m" data-en="Yom Damiri Ma Sehi" data-ar="يوم ضميري ما صحي">Yom Damiri Ma Sehi</span>
+        <span class="c-y">2025</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="6Rs2iiIyGmL16TvFkm2Trk" data-ar="البداية" data-en="Al Bidaya">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e214561fc32006cc6509d4a0" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">البداية</span>
+        <span class="c-m" data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span>
+        <span class="c-y">2026</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="4gtBTgPzH38TGr5lqY8ztV" data-ar="مزمار بلدي - انغام بلدنا" data-en="Mizmar Baladi - Angham Baladna">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e6340b8040395f310f9ad1bb" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">مزمار بلدي - انغام بلدنا</span>
+        <span class="c-m" data-en="Mizmar Baladi - Angham Baladna" data-ar="مزمار بلدي - انغام بلدنا">Mizmar Baladi - Angham Baladna</span>
+        <span class="c-y">2025</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="7Dq6hUAThr14DeeXYU3Qwu" data-ar="دوشة" data-en="Dosha">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026f60384ade5d205711834455" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">دوشة</span>
+        <span class="c-m" data-en="Dosha" data-ar="دوشة">Dosha</span>
+        <span class="c-y">2026</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="6kgrBhZoDNybZhNPd4obth" data-ar="انت تاني ( ابعد عني )" data-en="Enta Tani (Eb3ed Anni)">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02cf08e93f936bf06c146689a1" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">انت تاني ( ابعد عني )</span>
+        <span class="c-m" data-en="Enta Tani (Eb3ed Anni)" data-ar="انت تاني ( ابعد عني )">Enta Tani (Eb3ed Anni)</span>
+        <span class="c-y">2025</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="0AfB26BH944My1QJK0rEEa" data-ar="الفلوس و الشيطان" data-en="El Felous w El Shaytan">
+        <span class="art"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0242d9ef7b323ba8661e89e0f5" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">الفلوس و الشيطان</span>
+        <span class="c-m" data-en="El Felous w El Shaytan" data-ar="الفلوس و الشيطان">El Felous w El Shaytan</span>
+        <span class="c-y">2025</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="1DVTqB2AsjlPkqa06gm10x" data-ar="انا مش فاكر الكوبلية - مزيكا مهرجان" data-en="Ana Mesh Faker El Copla">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0203323e84c585c2c4e17283b1" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">انا مش فاكر الكوبلية - مزيكا مهرجان</span>
+        <span class="c-m" data-en="Ana Mesh Faker El Copla" data-ar="انا مش فاكر الكوبلية - مزيكا مهرجان">Ana Mesh Faker El Copla</span>
+        <span class="c-y">2025</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="2Daa91Yh26o249YGfW85cL" data-ar="الدنيا مدرسة و دروس" data-en="El Donya Madrasa w Doros">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02db88f363e732389dc156c97c" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">الدنيا مدرسة و دروس</span>
+        <span class="c-m" data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة و دروس">El Donya Madrasa w Doros</span>
+        <span class="c-y">2026</span>
+      </button>
+      <button class="card" type="button" data-kind="track" data-id="0Rj103R9RuRVV2or4W2CGW" data-ar="مهرجان فهمنا ( من الدنيا دي اتعلمنا )" data-en="Mahragan Fahmna">
+        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0202462ab9d3017e1d4cc821b2" alt="" loading="lazy" width="300" height="300"></span>
+        <span class="c-t" dir="rtl">مهرجان فهمنا ( من الدنيا دي اتعلمنا )</span>
+        <span class="c-m" data-en="Mahragan Fahmna" data-ar="مهرجان فهمنا ( من الدنيا دي اتعلمنا )">Mahragan Fahmna</span>
+        <span class="c-y">2026</span>
+      </button>
+  </div>
 </div>
 
 <footer>
@@ -227,13 +251,10 @@
 (function(){
   var KEY='afrotobeats-lang';
   var btn=document.getElementById('langBtn');
-  var TITLES={
-    en:'Tracks - AFROTO Beats',
-    ar:'التراكات - AFROTO Beats'
-  };
+  var TITLES={en:'Tracks - AFROTO Beats',ar:'التراكات - AFROTO Beats'};
   var DESCS={
-    en:'Play AFROTO Beats tracks right here on the site. No app, no redirect.',
-    ar:'شغل تراكات AFROTO Beats هنا على الموقع. من غير تطبيق ومن غير تحويل.'
+    en:'Every AFROTO Beats release and track on Spotify, playing right here on the site.',
+    ar:'كل إصدارات وتراكات AFROTO Beats على Spotify، شغالة هنا على الموقع.'
   };
   function apply(lang){
     var h=document.documentElement;
@@ -251,7 +272,7 @@
     btn.textContent=(lang==='ar')?'English':'العربية';
     btn.setAttribute('aria-label',(lang==='ar')?'Switch to English':'التبديل للعربية');
     btn.setAttribute('lang',(lang==='ar')?'en':'ar');
-    if(curIndex>=0) setNowPlaying(curIndex);
+    if(current) setNow(current);
   }
   btn.addEventListener('click',function(){
     var next=(document.documentElement.getAttribute('lang')==='ar')?'en':'ar';
@@ -259,124 +280,29 @@
     apply(next);
   });
 
-  var ap=document.getElementById('ap');
-  var rows=[].slice.call(document.querySelectorAll('.trk'));
-  var bar=document.getElementById('bar');
-  var fill=document.getElementById('fill');
-  var curEl=document.getElementById('cur');
-  var durEl=document.getElementById('dur');
-  var npEl=document.getElementById('np');
-  var npSub=document.getElementById('npSub');
-  var playBtn=document.getElementById('playBtn');
-  var playerEl=document.getElementById('player');
-  var curIndex=-1;
-  var seeking=false;
+  var frame=document.getElementById('sp');
+  var np=document.getElementById('np');
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var current=null;
 
   function lang(){ return document.documentElement.getAttribute('lang')==='ar'?'ar':'en'; }
-  function label(row){ return lang()==='ar'?row.getAttribute('data-title'):row.getAttribute('data-en-title'); }
-  function fmt(s){
-    if(!isFinite(s)||s<0) s=0;
-    s=Math.floor(s);
-    var m=Math.floor(s/60), r=s%60;
-    return m+':'+(r<10?'0':'')+r;
+  function setNow(card){
+    var name=card.getAttribute('data-'+lang())||card.getAttribute('data-en');
+    np.textContent=name;
+    np.setAttribute('dir','rtl');
   }
-  function setNowPlaying(i){
-    curIndex=i;
-    var row=rows[i];
-    npEl.textContent=label(row);
-    npSub.textContent=(lang()==='ar'?'شغال دلوقتي':'Now playing')+' · '+(row.getAttribute('data-dur')||'');
-    for(var j=0;j<rows.length;j++){
-      rows[j].classList.toggle('playing', j===i);
-      rows[j].querySelector('.eq').textContent=(j===i && !ap.paused)?'▮▮':'';
-    }
+  function play(card){
+    var kind=card.getAttribute('data-kind');
+    var id=card.getAttribute('data-id');
+    frame.height=(kind==='album')?'352':'152';
+    frame.src='https://open.spotify.com/embed/'+kind+'/'+id+'?utm_source=generator';
+    for(var i=0;i<cards.length;i++) cards[i].classList.toggle('on', cards[i]===card);
+    current=card;
+    setNow(card);
   }
-  function play(i){
-    if(i<0||i>=rows.length) return;
-    var row=rows[i];
-    if(curIndex!==i){
-      ap.src=row.getAttribute('data-src');
-      curIndex=i;
-      fill.style.width='0%';
-      curEl.textContent='0:00';
-      durEl.textContent=row.getAttribute('data-dur')||'0:00';
-    }
-    setNowPlaying(i);
-    playerEl.classList.add('on');
-    var p=ap.play();
-    if(p&&p.catch){ p.catch(function(){ /* autoplay blocked or file missing */ }); }
+  for(var i=0;i<cards.length;i++){
+    cards[i].addEventListener('click', function(){ play(this); });
   }
-  function toggle(){
-    if(curIndex<0){ play(0); return; }
-    if(ap.paused){ play(curIndex); } else { ap.pause(); }
-  }
-  rows.forEach(function(row,i){
-    row.addEventListener('click',function(){
-      if(curIndex===i && !ap.paused){ ap.pause(); } else { play(i); }
-    });
-    row.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); row.click(); }
-    });
-  });
-  playBtn.addEventListener('click',toggle);
-  document.getElementById('prevBtn').addEventListener('click',function(){
-    play(curIndex<=0?rows.length-1:curIndex-1);
-  });
-  document.getElementById('nextBtn').addEventListener('click',function(){
-    play(curIndex>=rows.length-1?0:curIndex+1);
-  });
-  ap.addEventListener('play',function(){
-    playBtn.textContent='❚❚';
-    playBtn.setAttribute('aria-label','Pause');
-    if(curIndex>=0) rows[curIndex].querySelector('.eq').textContent='▮▮';
-  });
-  ap.addEventListener('pause',function(){
-    playBtn.textContent='▶';
-    playBtn.setAttribute('aria-label','Play');
-    if(curIndex>=0) rows[curIndex].querySelector('.eq').textContent='';
-  });
-  ap.addEventListener('ended',function(){
-    if(curIndex>=0 && curIndex<rows.length-1){ play(curIndex+1); }
-    else { playBtn.textContent='▶'; fill.style.width='0%'; curEl.textContent='0:00'; }
-  });
-  ap.addEventListener('loadedmetadata',function(){
-    if(isFinite(ap.duration)) durEl.textContent=fmt(ap.duration);
-  });
-  ap.addEventListener('timeupdate',function(){
-    if(seeking) return;
-    var d=ap.duration;
-    if(isFinite(d)&&d>0){
-      fill.style.width=(ap.currentTime/d*100)+'%';
-      bar.setAttribute('aria-valuenow',String(Math.round(ap.currentTime/d*100)));
-      curEl.textContent=fmt(ap.currentTime);
-    }
-  });
-  function seekAt(clientX){
-    var rect=bar.getBoundingClientRect();
-    var ratio;
-    if(document.documentElement.getAttribute('dir')==='rtl'){ ratio=(rect.right-clientX)/rect.width; }
-    else { ratio=(clientX-rect.left)/rect.width; }
-    ratio=Math.max(0,Math.min(1,ratio));
-    if(isFinite(ap.duration)&&ap.duration>0){ ap.currentTime=ratio*ap.duration; fill.style.width=(ratio*100)+'%'; }
-  }
-  bar.addEventListener('pointerdown',function(e){
-    if(curIndex<0){ play(0); }
-    seeking=true;
-    seekAt(e.clientX);
-    if(bar.setPointerCapture){ try{ bar.setPointerCapture(e.pointerId); }catch(err){} }
-  });
-  bar.addEventListener('pointermove',function(e){ if(seeking) seekAt(e.clientX); });
-  bar.addEventListener('pointerup',function(){ seeking=false; });
-  bar.addEventListener('pointercancel',function(){ seeking=false; });
-  bar.addEventListener('keydown',function(e){
-    if(curIndex<0) return;
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-      e.preventDefault();
-      var step=5, dir=(e.key==='ArrowRight')?1:-1;
-      if(document.documentElement.getAttribute('dir')==='rtl') dir=-dir;
-      ap.currentTime=Math.max(0,Math.min((ap.duration||0),ap.currentTime+dir*step));
-    }
-  });
-
   apply(document.documentElement.getAttribute('lang')||'en');
 })();
 </script>
