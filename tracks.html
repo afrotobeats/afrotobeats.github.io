@@ -77,14 +77,18 @@
   h1{font-size:clamp(25px,6.4vw,38px);margin:16px 0 10px;font-weight:800;letter-spacing:.01em}
   html[lang="ar"] h1{letter-spacing:0}
   .lede{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:56ch}
-  .player{
-    background:var(--panel);border:1px solid var(--line);border-radius:16px;
-    padding:14px 14px 10px;margin:0 0 24px;
-  }
-  .pl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 10px;flex-wrap:wrap}
-  .pl-name{font-size:15px;font-weight:800;line-height:1.4}
-  .pl-hint{font-size:12px;color:#6f6579}
-  .embed{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:152px}
+  .play-hint{font-size:13px;color:#8d8296;margin:0 0 18px;max-width:52ch}
+  .floatplay{position:fixed;inset-block-end:86px;inset-inline:12px;z-index:70;display:none;
+    background:rgba(20,16,23,.97);border:1px solid var(--accent);border-radius:16px;
+    box-shadow:0 18px 44px rgba(0,0,0,.6);padding:10px 10px 8px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:620px;margin-inline:auto}
+  .floatplay.show{display:block}
+  .fp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px}
+  .fp-name{font-size:14px;font-weight:800;line-height:1.35;word-break:break-word}
+  .fp-close{width:36px;height:36px;flex:0 0 36px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--text);font-size:15px;cursor:pointer;font-family:inherit}
+  .fp-close:hover{border-color:var(--accent);color:var(--accent-2)}
+  .embed{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#000}
   .embed iframe{display:block;width:100%;border:0}
   h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:0 0 6px;font-weight:700}
   html[lang="ar"] h2.sec{letter-spacing:0;text-transform:none;font-size:15px}
@@ -116,7 +120,6 @@
     .card .c-m{font-size:10px;padding:2px 9px 0}
     .card .c-y{font-size:10px;padding:2px 9px 10px}
   }
-
   .bottomnav{position:fixed;inset-block-end:0;inset-inline:0;z-index:60;display:flex;gap:8px;
     padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
     background:rgba(12,10,14,.94);border-block-start:1px solid var(--line);
@@ -145,15 +148,7 @@
     <p class="lede" data-en="Every release and track on Spotify, playing right here. Pick any cover and it plays on this page." data-ar="كل الإصدارات والتراكات اللي على Spotify، وبتشتغل هنا على طول. اختار أي كوفر وبيشتغل على الصفحة دي.">Every release and track on Spotify, playing right here. Pick any cover and it plays on this page.</p>
   </header>
 
-  <div class="player">
-    <div class="pl-head">
-      <span class="pl-name" id="np" dir="rtl">البداية</span>
-      <span class="pl-hint" id="npHint" data-en="Playing from Spotify · pick any cover below to switch" data-ar="شغال من Spotify · اختار أي كوفر تحت عشان تغيّر">Playing from Spotify · pick any cover below to switch</span>
-    </div>
-    <div class="embed" id="embedBox">
-      <iframe id="sp" src="https://open.spotify.com/embed/album/2cBfVJ4h5uGJQnmTpEwR4I?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>
-    </div>
-  </div>
+  <p class="play-hint" data-en="Pick any cover and it opens in a small player that floats over the page. Close it whenever you like." data-ar="اختار أي كوفر وبيتفتح في مشغل صغير عايم فوق الصفحة. اقفله وقت ما تحب.">Pick any cover and it opens in a small player that floats over the page. Close it whenever you like.</p>
 
   <h2 class="sec" data-en="Releases" data-ar="الإصدارات">Releases</h2>
   <p class="sec-note" data-en="Albums and singles on Spotify." data-ar="الألبومات والسينجلز على Spotify.">Albums and singles on Spotify.</p>
@@ -256,6 +251,7 @@
     <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a> &middot;
     <a href="https://li.sten.to/afroto" target="_blank" rel="noopener" data-en="All links" data-ar="كل اللينكات">All links</a> &middot;
     <a href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
+    <div data-email-note style="margin-top:6px;font-size:12px;color:#7f7489" data-en="For company inquiries and collaborations" data-ar="لاستفسارات الشركات والتعاون">For company inquiries and collaborations</div>
   </div>
 </footer>
 
@@ -293,6 +289,7 @@
   });
 
   var frame=document.getElementById('sp');
+  var playerEl=document.getElementById('player');
   var np=document.getElementById('np');
   var cards=[].slice.call(document.querySelectorAll('.card'));
   var current=null;
@@ -311,10 +308,19 @@
     for(var i=0;i<cards.length;i++) cards[i].classList.toggle('on', cards[i]===card);
     current=card;
     setNow(card);
+    playerEl.classList.add('show');
   }
   for(var i=0;i<cards.length;i++){
     cards[i].addEventListener('click', function(){ play(this); });
   }
+  document.getElementById('closeBtn').addEventListener('click', function(){
+    playerEl.classList.remove('show');
+    frame.removeAttribute('src');
+    frame.src='about:blank';
+    for(var i=0;i<cards.length;i++) cards[i].classList.remove('on');
+    current=null;
+  });
+
   apply(document.documentElement.getAttribute('lang')||'en');
 })();
 </script>
