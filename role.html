@@ -225,6 +225,7 @@
     if(groups.length>1){ head.style.display='none'; } else { head.style.display=''; }
     flat.forEach(function(item){
       if(item.group){
+        if(groups.length<2) return;
         var h2=document.createElement('h2'); h2.textContent=item.group[L]; h2.style.gridColumn='1 / -1'; h2.style.margin='22px 0 2px';
         cards.appendChild(h2); return;
       }
