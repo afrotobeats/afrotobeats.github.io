@@ -64,7 +64,7 @@
   header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);display:flex;justify-content:center;background:#0c0a0e}
   header.hero img.banner{max-height:72vh;width:auto;max-width:100%;height:auto}
   header.hero .fade{
-    position:absolute;inset:0;
+    position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(12,10,14,0) 60%,rgba(12,10,14,.35) 85%,var(--bg) 100%);
     pointer-events:none;
   }
@@ -90,7 +90,7 @@
   .role-link:hover{color:var(--accent-2);border-color:var(--accent)}
   .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:10px}
   .hero-media{display:flex;justify-content:center;width:100%}
-  .hero-frame{position:relative;display:inline-block;line-height:0;max-width:100%}
+  .hero-frame{position:relative;z-index:2;display:inline-block;line-height:0;max-width:100%}
   .hero-frame .banner{display:block;width:auto;max-width:100%;max-height:72vh;height:auto}
   .hero-roles{position:absolute;left:0;right:0;top:65.9%;height:7%;display:flex;align-items:center;justify-content:flex-start;padding-inline:14.8% 3%;overflow:hidden;
     background:linear-gradient(to bottom,rgba(30,27,29,0) 0%,rgba(30,27,29,.97) 26%,rgba(30,27,29,.97) 74%,rgba(30,27,29,0) 100%)}
