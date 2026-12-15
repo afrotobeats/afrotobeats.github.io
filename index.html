@@ -431,13 +431,31 @@
     btn.textContent = (lang==='ar') ? 'English' : 'العربية';
     btn.setAttribute('aria-label', (lang==='ar') ? 'Switch to English' : 'التبديل للعربية');
     btn.setAttribute('lang', (lang==='ar') ? 'en' : 'ar');
+    if(typeof fitRoles==='function') setTimeout(fitRoles,0);
   }
   btn.addEventListener('click',function(){
     var next=(document.documentElement.getAttribute('lang')==='ar')?'en':'ar';
     try{ localStorage.setItem(KEY,next); }catch(e){}
     apply(next);
   });
+  function fitRoles(){
+    var box=document.querySelector('.hero-roles');
+    var line=box && box.querySelector('.roles');
+    if(!line) return;
+    line.style.fontSize='';
+    var cs=getComputedStyle(box);
+    var avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var needed=Math.max(line.scrollWidth,line.offsetWidth);
+    if(avail>0 && needed>avail+1){
+      var base=parseFloat(getComputedStyle(line).fontSize);
+      line.style.fontSize=(base*(avail/needed)*0.985).toFixed(2)+'px';
+    }
+  }
   apply(document.documentElement.getAttribute('lang')||'en');
+  fitRoles();
+  window.addEventListener('resize',fitRoles);
+  window.addEventListener('load',fitRoles);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitRoles); }
 
   var ADDR='AFROTOBeats@proton.me';
   var toastEl=document.getElementById('toast');
