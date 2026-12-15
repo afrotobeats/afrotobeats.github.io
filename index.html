@@ -442,14 +442,15 @@
     var box=document.querySelector('.hero-roles');
     var line=box && box.querySelector('.roles');
     if(!line) return;
-    line.style.fontSize='';
+    line.style.fontSize='100px';
+    var w=Math.max(line.scrollWidth,line.offsetWidth);
     var cs=getComputedStyle(box);
     var avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-    var needed=Math.max(line.scrollWidth,line.offsetWidth);
-    if(avail>0 && needed>avail+1){
-      var base=parseFloat(getComputedStyle(line).fontSize);
-      line.style.fontSize=(base*(avail/needed)*0.985).toFixed(2)+'px';
-    }
+    if(!w || avail<=0){ line.style.fontSize=''; return; }
+    var size=avail/w*100*0.985;
+    line.style.fontSize=size.toFixed(2)+'px';
+    var h=line.offsetHeight, hmax=box.clientHeight;
+    if(h>hmax && h>0){ line.style.fontSize=(size*hmax/h*0.96).toFixed(2)+'px'; }
   }
   apply(document.documentElement.getAttribute('lang')||'en');
   fitRoles();
