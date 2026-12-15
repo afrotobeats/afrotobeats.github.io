@@ -157,10 +157,9 @@
     .navbtn{padding:9px 12px;font-size:14px;min-height:42px}
   }
 
-  .bottomnav{position:fixed;inset-block-end:0;inset-inline:0;z-index:60;display:flex;gap:8px;
-    padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
-    background:rgba(12,10,14,.94);border-block-start:1px solid var(--line);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .bottomnav{position:static;display:flex;gap:8px;flex-wrap:wrap;
+    max-width:780px;margin:34px auto 40px;padding:14px 20px 0;
+    border-block-start:1px solid var(--line)}
   .bottomnav a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;
     min-height:48px;padding:10px 12px;border-radius:12px;font-weight:800;font-size:15px;
     background:var(--panel);border:1px solid var(--line);color:var(--text);text-decoration:none}
