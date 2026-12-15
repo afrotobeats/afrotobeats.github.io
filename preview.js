@@ -81,7 +81,12 @@
       tEl.textContent = tr.trackName || title;
       sEl.textContent = t('preview');
       playBtn.innerHTML = '&#10074;&#10074;';
-      return audio.play();
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function(err){
+        playBtn.innerHTML = '&#9654;';
+        if (err && err.name === 'NotAllowedError') { sEl.textContent = t('preview'); }
+        else { sEl.textContent = t('blocked'); }
+      });
     }).catch(function(){
       sEl.textContent = t('none');
     });
@@ -111,6 +116,32 @@
     stop(); bar.classList.remove('on');
     if (current) { current.classList.remove('pv-playing'); current = null; }
   });
+
+  /* Warm the previews so a tap plays straight away, even on iOS. */
+  function warm(){
+    var ids = [], seen = {};
+    var links = document.querySelectorAll('a[href*="music.apple.com/"]');
+    for (var i = 0; i < links.length; i++) {
+      var m = (links[i].getAttribute('href') || '').match(/music\.apple\.com\/[a-z]{2}\/album\/[^\/]*\/(\d+)/i);
+      if (m && !seen[m[1]]) { seen[m[1]] = 1; ids.push(m[1]); }
+    }
+    var n = 0;
+    (function next(){
+      if (n >= ids.length) return;
+      var id = ids[n++];
+      if (cache[id]) { next(); return; }
+      fetch('https://itunes.apple.com/lookup?id=' + id + '&entity=song&country=eg')
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          var tr = (d.results || []).filter(function(x){ return x.wrapperType === 'track' && x.previewUrl; })[0];
+          if (tr) cache[id] = tr;
+        })
+        .catch(function(){})
+        .then(function(){ setTimeout(next, 250); });
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(warm, 600); });
+  else setTimeout(warm, 600);
 
   document.addEventListener('click', function(e){
     var a = e.target.closest ? e.target.closest('a[href]') : null;
