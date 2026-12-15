@@ -133,7 +133,8 @@
 (function(){
   var ROLES={
     creator:{
-      videos:[{u:'https://www.facebook.com/reel/819425829340498/'}],
+      videos:[{u:'https://www.facebook.com/reel/819425829340498/'},{u:'https://www.facebook.com/reel/1513498872517266/'}],
+      videosHeading:{en:'Audio and visual content production',ar:'صناعة محتوى صوتي و مرئي'},
       title:{en:'Content Creator',ar:'صانع محتوى'},
       lede:{en:'Short videos and behind-the-scenes clips for every release, posted as the track comes out.',
             ar:'فيديوهات قصيرة وكواليس لكل إصدار، بتنزل مع الأغنية.'},
@@ -252,7 +253,7 @@
     var oldV=document.getElementById('videoWrap'); if(oldV) oldV.remove();
     if(data.videos){
       var vw=document.createElement('div'); vw.id='videoWrap';
-      var vh=document.createElement('h2'); vh.textContent=(L==='ar')?'ريلز':'Reels';
+      var vh=document.createElement('h2'); vh.textContent=data.videosHeading?data.videosHeading[L]:((L==='ar')?'ريلز':'Reels');
       vh.style.margin='26px 0 2px';
       var rg=document.createElement('div'); rg.className='reels';
       data.videos.forEach(function(v){
