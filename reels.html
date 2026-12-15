@@ -56,13 +56,31 @@
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
   .lang-btn:hover{border-color:var(--accent);color:var(--accent-2)}
-  header{padding:56px 0 4px}
+  .topnav{
+    position:fixed;inset-block-start:14px;inset-inline-start:14px;z-index:50;
+    display:flex;gap:8px;
+  }
+  .navbtn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 18px;border-radius:999px;
+    background:rgba(20,16,23,.92);border:1px solid #5a4a68;color:var(--text);
+    font-weight:800;font-size:15px;font-family:inherit;
+    box-shadow:0 4px 18px rgba(0,0,0,.45);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:border-color .12s ease,color .12s ease;
+  }
+  .navbtn:hover{border-color:var(--accent);color:var(--accent-2)}
+  .navbtn.active{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
+  header{padding:64px 0 4px}
   .back{font-size:13px;color:var(--muted);border-bottom:1px dotted #4a3d55;padding-bottom:1px}
   .back:hover{color:var(--accent-2);border-color:var(--accent)}
   h1{font-size:clamp(25px,6.4vw,38px);margin:16px 0 10px;font-weight:800;letter-spacing:.01em}
   html[lang="ar"] h1{letter-spacing:0}
-  .lede{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:56ch}
-  .reels{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:34px}
+  .lede{color:var(--muted);font-size:15px;margin:0 0 20px;max-width:56ch}
+  h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:0 0 6px;font-weight:700}
+  html[lang="ar"] h2.sec{letter-spacing:0;text-transform:none;font-size:15px}
+  .sec-note{font-size:12px;color:#6f6579;margin:0 0 14px}
+  .reels{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 30px}
   .reel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
   .reel video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
   .reel .body{padding:14px 16px 16px}
@@ -73,30 +91,34 @@
   .reel.new{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 30px rgba(255,138,43,.16)}
   .pill{display:inline-block;font-size:11px;font-weight:800;color:#1a0f04;background:linear-gradient(135deg,var(--accent),#ff6a00);
     border-radius:999px;padding:3px 9px;margin-inline-start:8px;vertical-align:middle}
-  html[lang="ar"] .pill{letter-spacing:0}
-  .note{color:#6f6579;font-size:12px;margin:0 0 34px}
+  .reel.soon .poster{
+    position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;
+  }
+  .reel.soon .poster img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;opacity:.82}
+  .reel.soon .poster .play{
+    position:absolute;inset-block-start:50%;inset-inline-start:50%;transform:translate(-50%,-50%);
+    width:62px;height:62px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    background:rgba(12,10,14,.72);border:1px solid #6b5a7a;color:var(--text);font-size:22px;
+    padding-inline-start:4px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  html[dir="rtl"] .reel.soon .poster .play{transform:translate(50%,-50%)}
+  .reel.soon .poster:hover .play{border-color:var(--accent);color:var(--accent-2)}
+  .reel.soon .poster .badge{
+    position:absolute;inset-block-start:10px;inset-inline-start:10px;
+    font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;
+    background:rgba(12,10,14,.82);border:1px solid #6b5a7a;color:var(--accent-2);
+  }
+  .reel .embed{position:relative;width:100%;aspect-ratio:9/16;background:#000}
+  .reel .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .note{color:#6f6579;font-size:12px;margin:0 0 30px}
   footer{border-top:1px solid var(--line);margin-top:14px;padding:22px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   .mail{color:var(--accent-2);font-weight:700;word-break:break-all}
   @media(max-width:420px){
-    .lang-btn{inset-block-start:10px;inset-inline-end:10px;padding:9px 14px;font-size:14px}
-    header{padding-top:62px}
-  }
-
-  .topnav{position:fixed;inset-block-start:14px;inset-inline-start:14px;z-index:50;display:flex;gap:8px}
-  .navbtn{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-height:44px;padding:10px 18px;border-radius:999px;
-    background:rgba(20,16,23,.92);border:1px solid #5a4a68;color:var(--text);
-    font-weight:800;font-size:15px;font-family:inherit;text-decoration:none;
-    box-shadow:0 4px 18px rgba(0,0,0,.45);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    transition:border-color .12s ease,color .12s ease;
-  }
-  .navbtn:hover{border-color:var(--accent);color:var(--accent-2)}
-  .navbtn.active{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
-  @media(max-width:420px){
+    .lang-btn{inset-block-start:10px;inset-inline-end:10px;padding:9px 13px;font-size:14px}
     .topnav{inset-block-start:10px;inset-inline-start:10px;gap:6px}
     .navbtn{padding:9px 12px;font-size:14px;min-height:42px}
+    header{padding-top:66px}
+    .reels{gap:14px}
   }
 </style>
 </head>
@@ -112,11 +134,12 @@
   <header>
     <a class="back" href="index.html" data-en="← Back to AFROTO Beats" data-ar="→ رجوع لـ AFROTO Beats">← Back to AFROTO Beats</a>
     <h1 data-en="Reels" data-ar="الريلز">Reels</h1>
-    <p class="lede" data-en="Every reel that has gone out, newest first, playing right here. Tap a reel to play it." data-ar="كل ريل نزل، الأحدث الأول، وبيشتغل هنا على الموقع. اضغط على الريل عشان يشغل.">Every reel that has gone out, newest first, playing right here. Tap a reel to play it.</p>
+    <p class="lede" data-en="Every reel, newest first. The ones already out play here; the finished ones still to post are marked and play here too." data-ar="كل الريلز، الأحدث الأول. اللي نزل بيشتغل هنا، واللي خلص ولسه ما نزلش متعلّم وبيشتغل هنا كمان.">Every reel, newest first. The ones already out play here; the finished ones still to post are marked and play here too.</p>
   </header>
 
+  <h2 class="sec" data-en="Posted" data-ar="نزلوا">Posted</h2>
+  <p class="sec-note" data-en="Live on the platforms, newest first." data-ar="نزلوا على المنصات، الأحدث الأول.">Live on the platforms, newest first.</p>
   <div class="reels">
-
     <article class="reel new">
       <video controls preload="none" playsinline poster="media/reels/albdaya_short2_cinematic.jpg" width="1080" height="1920">
         <source src="media/reels/albdaya_short2_cinematic.mp4" type="video/mp4">
@@ -127,7 +150,6 @@
         <p class="tags" dir="rtl">#البداية #AFROTO_Beats #افروتو_بيتس #بيت_مصري #مهرجانات #موسيقى #اكسبلور #فور_يو #مصر</p>
       </div>
     </article>
-
     <article class="reel">
       <video controls preload="none" playsinline poster="media/reels/albdaya_short1_drop.jpg" width="1080" height="1920">
         <source src="media/reels/albdaya_short1_drop.mp4" type="video/mp4">
@@ -138,7 +160,6 @@
         <p class="tags" dir="rtl">#البداية #افروتو_بيتس #AFROTO_Beats #مهرجانات #موسيقى_مصرية #تريند #اكسبلور #فور_يو</p>
       </div>
     </article>
-
     <article class="reel">
       <video controls preload="none" playsinline poster="media/reels/albdaya_short_s1_ripple.jpg" width="1080" height="1920">
         <source src="media/reels/albdaya_short_s1_ripple.mp4" type="video/mp4">
@@ -149,7 +170,6 @@
         <p class="tags" dir="rtl">#البداية #افروتو_بيتس #AFROTO_Beats #مهرجانات #اكسبلور</p>
       </div>
     </article>
-
     <article class="reel">
       <video controls preload="none" playsinline poster="media/reels/mizmar_short_s2_tunnel.jpg" width="1080" height="1920">
         <source src="media/reels/mizmar_short_s2_tunnel.mp4" type="video/mp4">
@@ -160,7 +180,6 @@
         <p class="tags" dir="rtl">#مزمار_صعيدي #افروتو_بيتس #AFROTO_Beats #مهرجانات #اكسبلور</p>
       </div>
     </article>
-
     <article class="reel">
       <video controls preload="none" playsinline poster="media/reels/donia_short_s3_mosaic.jpg" width="1080" height="1920">
         <source src="media/reels/donia_short_s3_mosaic.mp4" type="video/mp4">
@@ -171,10 +190,124 @@
         <p class="tags" dir="rtl">#الدنيا_مدرسة_ودروس #افروتو_بيتس #AFROTO_Beats #مهرجانات #اكسبلور</p>
       </div>
     </article>
-
   </div>
 
-  <p class="note" data-en="More reels are going out every day - the newest ones land here." data-ar="ريلز جديدة بتنزل كل يوم - الأحدث بيوصل هنا.">More reels are going out every day - the newest ones land here.</p>
+  <h2 class="sec" data-en="Ready, not posted yet" data-ar="جاهزين ولسه ما نزلوش">Ready, not posted yet</h2>
+  <p class="sec-note" data-en="Finished reels waiting their turn. Tap one to play it." data-ar="ريلز خالصة مستنية دورها. اضغط على واحد عشان يشغل.">Finished reels waiting their turn. Tap one to play it.</p>
+  <div class="reels" id="soonGrid">
+    <article class="reel soon" data-drive="1uO6Vd4bnvq9vbKXF_2t4H23w6piIlUN9">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/albdaya_short3_rebuild.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span></div>
+        <p class="cap" dir="rtl">اسمع البداية من أولها لآخرها. الصوت لوحده بيحكي 🔊</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1COuvRC4VAMdzEvb-FSf7Dg6uM7-P9MPH">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/albdaya_short_d1_kaleido.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span></div>
+        <p class="cap" dir="rtl">صوت الرعد جوة السكوت. البداية 🔊</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1qjN_Qz2seU8wHLjo7NDLLkIuwYZm3tAP">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/mizmar_short1_punch.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="Mizmar Saidi" data-ar="مزمار صعيدي">Mizmar Saidi</span></div>
+        <p class="cap" dir="rtl">المزمار شغال. خلي رقبتك تتحرك 🔊🔥</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1aMk0Y9Fl6UjqpzVN-UHLWVQH-ZsIIsmZ">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/mizmar_short2_mirror.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="Mizmar Saidi" data-ar="مزمار صعيدي">Mizmar Saidi</span></div>
+        <p class="cap" dir="rtl">مزمار على بيت مفيش زيه. اسمع 🔊</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1HRYfqd9UXUfQ2iEEKaa4pVzxZJMmbZF2">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/mizmar_short3_grid.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="Mizmar Saidi" data-ar="مزمار صعيدي">Mizmar Saidi</span></div>
+        <p class="cap" dir="rtl">من الصعيد لحد عندك. مزمار صعيدي 🔊</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1HSV1mCagJ9BK2th3cT4ym9bGeVrTjEeL">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/mizmar_short_d2_mandala.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="Mizmar Saidi" data-ar="مزمار صعيدي">Mizmar Saidi</span></div>
+        <p class="cap" dir="rtl">شغل مزمار؟ أيوه شغل مزمار 🔊🔥</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1PWCzNJtIFxHUBiS3x7kT0STf49iPEQ6S">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/donia_short1_punch.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة ودروس">El Donya Madrasa w Doros</span></div>
+        <p class="cap" dir="rtl">الدنيا مدرسة... والدرس النهاردة 🔊</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1Zf79xK8vwgz1SlRDdRiJzPJ4UQoIYVau">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/donia_short2_mirror.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة ودروس">El Donya Madrasa w Doros</span></div>
+        <p class="cap" dir="rtl">خد الدرس وامشي. الدنيا مدرسة ودروس 🔊</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="1Rintev1AiyWKbx5yyBwClltxWSvGUwXr">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/donia_short3_grid.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة ودروس">El Donya Madrasa w Doros</span></div>
+        <p class="cap" dir="rtl">كل يوم درس جديد. الدنيا مدرسة ودروس 🔊</p>
+      </div>
+    </article>
+    <article class="reel soon" data-drive="13Np2emLgLD9-TNz-eFzRunduUfohE3tv">
+      <button class="poster" type="button" aria-label="Play this reel">
+        <img src="media/reels/donia_short_d3_glitch.jpg" alt="" loading="lazy" width="480" height="854">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="badge" data-en="Not posted yet" data-ar="لسه ما نزلش">Not posted yet</span>
+      </button>
+      <div class="body">
+        <div class="k"><span data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة ودروس">El Donya Madrasa w Doros</span></div>
+        <p class="cap" dir="rtl">الدرس اللي محدش بيشرحه 🔊 الدنيا مدرسة ودروس</p>
+      </div>
+    </article>
+  </div>
+
+  <p class="note" data-en="The ones not posted yet play from his Drive. The posted ones play from the site." data-ar="اللي لسه ما نزلش بيشتغل من الـ Drive، واللي نزل بيشتغل من الموقع.">The ones not posted yet play from his Drive. The posted ones play from the site.</p>
 </div>
 
 <footer>
@@ -190,10 +323,7 @@
 (function(){
   var KEY='afrotobeats-lang';
   var btn=document.getElementById('langBtn');
-  var TITLES={
-    en:'Reels - AFROTO Beats',
-    ar:'الريلز - AFROTO Beats'
-  };
+  var TITLES={en:'Reels - AFROTO Beats',ar:'الريلز - AFROTO Beats'};
   var DESCS={
     en:'Every AFROTO Beats reel, playing right here on the site.',
     ar:'كل ريلز AFROTO Beats، شغالة هنا على الموقع.'
@@ -226,6 +356,23 @@
   for(var i=0;i<vids.length;i++){
     vids[i].addEventListener('play',function(){
       for(var j=0;j<vids.length;j++){ if(vids[j]!==this) vids[j].pause(); }
+    });
+  }
+
+  var posts=[].slice.call(document.querySelectorAll('.reel.soon .poster'));
+  for(var k=0;k<posts.length;k++){
+    posts[k].addEventListener('click', function(){
+      var art=this.closest('.reel');
+      var id=art.getAttribute('data-drive');
+      var box=document.createElement('div');
+      box.className='embed';
+      var fr=document.createElement('iframe');
+      fr.src='https://drive.google.com/file/d/'+id+'/preview';
+      fr.setAttribute('allow','autoplay; fullscreen');
+      fr.setAttribute('loading','lazy');
+      fr.setAttribute('title','Reel');
+      box.appendChild(fr);
+      art.replaceChild(box, this);
     });
   }
 })();
