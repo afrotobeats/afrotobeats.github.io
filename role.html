@@ -103,6 +103,14 @@
     font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
   .reel button span.p{font-size:34px;line-height:1}
   .reel button span.t{font-size:14px;color:#a99fb3;font-weight:600}
+  .reel img.rp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .reel button{background:transparent}
+  .reel button span.p{position:relative;width:56px;height:56px;border-radius:50%;background:rgba(12,10,14,.72);
+    border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:20px;padding-inline-start:3px}
+  .reel button span.t{position:relative;background:rgba(12,10,14,.72);padding:6px 12px;border-radius:999px;color:#f4eff7}
+  .reel a.rlink{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:#181322;color:#f4eff7;font-weight:700;font-size:14px;text-align:center;padding:18px;text-decoration:none}
+  .reel a.rlink span.p{font-size:30px;line-height:1}
 </style>
 </head>
 <body>
@@ -128,7 +136,7 @@
 (function(){
   var ROLES={
     creator:{
-      videos:[{u:'https://www.facebook.com/reel/819425829340498/'},{u:'https://www.facebook.com/reel/1513498872517266/'},{u:'https://www.facebook.com/reel/503873644917273/'}],
+      videos:[{u:'https://www.facebook.com/reel/819425829340498/',link:true},{u:'https://www.facebook.com/reel/1513498872517266/',link:true},{u:'https://www.facebook.com/reel/503873644917273/',link:true}],
       videosHeading:{en:'Audio and visual content production',ar:'صناعة محتوى صوتي و مرئي'},
       title:{en:'Content Creator',ar:'صانع محتوى'},
       lede:{en:'Short videos and behind-the-scenes clips for every release, posted as the track comes out.',
@@ -201,10 +209,10 @@
       primary:{u:'https://www.facebook.com/Ahmedfaridph/',
         en:'Ahmed Farid on Facebook', ar:'أحمد فريد على فيسبوك'},
       videos:[
-        {u:'https://www.facebook.com/reel/1115114864546953/'},
-        {u:'https://www.facebook.com/reel/2870767436655090/'},
-        {u:'https://www.facebook.com/reel/2123275544708832/'},
-        {u:'https://www.facebook.com/reel/439244442286291/'}
+        {u:'https://www.facebook.com/reel/1115114864546953/',p:'media/reels/fb1.jpg'},
+        {u:'https://www.facebook.com/reel/2870767436655090/',p:'media/reels/fb2.jpg'},
+        {u:'https://www.facebook.com/reel/2123275544708832/',p:'media/reels/fb3.jpg'},
+        {u:'https://www.facebook.com/reel/439244442286291/',p:'media/reels/fb4.jpg'}
       ],
       links:[
         {k:'Facebook',v:'Ahmed Farid',n:{en:'Message him for a booking',ar:'كلمه للحجز'},u:'https://www.facebook.com/Ahmedfaridph/'},
@@ -257,6 +265,13 @@
       var rg=document.createElement('div'); rg.className='reels';
       data.videos.forEach(function(v){
         var d=document.createElement('div'); d.className='reel';
+        if(v.p){ var pim=document.createElement('img'); pim.className='rp'; pim.src=v.p; pim.alt=''; pim.loading='lazy'; d.appendChild(pim); }
+        if(v.link){
+          var la=document.createElement('a'); la.className='rlink'; la.href=v.u; la.target='_blank'; la.rel='noopener';
+          var lpi=document.createElement('span'); lpi.className='p'; lpi.textContent='\u25B6';
+          var lti=document.createElement('span'); lti.className='t'; lti.textContent=(L==='ar')?'شوف الريل على فيسبوك':'Watch the reel on Facebook';
+          la.appendChild(lpi); la.appendChild(lti); d.appendChild(la); rg.appendChild(d); return;
+        }
         var b=document.createElement('button'); b.type='button';
         var pi=document.createElement('span'); pi.className='p'; pi.textContent='\u25B6';
         var ti=document.createElement('span'); ti.className='t'; ti.textContent=(L==='ar')?'شغّل الريل':'Play reel';
