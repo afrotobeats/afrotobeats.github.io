@@ -92,17 +92,18 @@
   .hero-media{display:flex;justify-content:center;width:100%}
   .hero-frame{position:relative;display:inline-block;line-height:0;max-width:100%}
   .hero-frame .banner{display:block;width:auto;max-width:100%;max-height:72vh;height:auto}
-  .hero-roles{position:absolute;left:0;right:0;top:65.9%;height:7%;display:flex;align-items:center;justify-content:flex-start;padding-inline-start:14.8%;
+  .hero-roles{position:absolute;left:0;right:0;top:65.9%;height:7%;display:flex;align-items:center;justify-content:flex-start;padding-inline:14.8% 3%;overflow:hidden;
     background:linear-gradient(to bottom,rgba(30,27,29,0) 0%,rgba(30,27,29,.97) 26%,rgba(30,27,29,.97) 74%,rgba(30,27,29,0) 100%)}
-  .hero-roles .roles{margin:0;width:max-content;text-align:start;font-size:calc(min(100vw,72vh * 1.7778) * .0197);letter-spacing:.128em;font-weight:800;color:#fff;
+  .hero-roles .roles{margin:0;width:max-content;max-width:100%;text-align:start;font-size:calc(min(100vw,72vh * 1.7778) * .0188);letter-spacing:.128em;font-weight:800;color:#fff;
     text-transform:uppercase;white-space:nowrap;line-height:1}
   .hero-roles .role-link{border:0;padding:0;color:#fff}
   .hero-roles .role-link:hover{color:var(--accent-2)}
-  html[lang="ar"] .hero-roles .roles{font-size:calc(min(100vw,72vh * 1.7778) * .024);letter-spacing:0;text-transform:none}
+  html[lang="ar"] .hero-roles .roles{font-size:calc(min(100vw,72vh * 1.7778) * .021);letter-spacing:0;text-transform:none}
   .hero-bottom{position:absolute;inset-inline:0;inset-block-end:0;display:flex;flex-direction:column;align-items:center;
-    gap:10px;padding:46px 14px 14px;
+    gap:10px;padding:40px 4% 3.5%;box-sizing:border-box;
     background:linear-gradient(to top,rgba(8,6,10,.95) 0%,rgba(8,6,10,.78) 40%,rgba(8,6,10,.25) 76%,rgba(8,6,10,0) 100%)}
-  .hero-bottom .cta{margin:2px 0 0}
+  .hero-bottom .cta{margin:0;flex-wrap:wrap;justify-content:center;max-width:100%}
+  .hero-bottom .cta .btn{max-width:100%}
   @media(max-width:760px){
     .hero-frame{display:block}
     .hero-frame .banner{width:100%;height:auto;max-height:none}
@@ -231,14 +232,14 @@
     <div class="hero-roles">
       <p class="roles"><a class="role-link" href="role.html?r=creator" data-en="Content Creator" data-ar="صانع محتوى">Content Creator</a> <i>|</i> <a class="role-link" href="role.html?r=singer" data-en="Singer" data-ar="مطرب">Singer</a> <i>|</i> <a class="role-link" href="role.html?r=producer" data-en="Music Producer" data-ar="منتج موسيقي">Music Producer</a> <i>|</i> <a class="role-link" href="role.html?r=photographer" data-en="Photographer" data-ar="مصور">Photographer</a> <i>|</i> <a class="role-link" href="role.html?r=dj" data-en="DJ" data-ar="دي جي">DJ</a></p>
     </div>
+    <div class="hero-bottom">
+      <div class="cta">
+        <a class="btn primary" href="https://li.sten.to/afroto" target="_blank" rel="noopener" data-en="Listen everywhere" data-ar="اسمع على كل المنصات">Listen everywhere</a>
+        <a class="btn" href="booking.html" data-en="Book / contact" data-ar="حجز / تواصل">Book / contact</a>
+      </div>
+    </div>
   </div></div>
   <div class="fade"></div>
-  <div class="hero-bottom">
-    <div class="cta">
-      <a class="btn primary" href="https://li.sten.to/afroto" target="_blank" rel="noopener" data-en="Listen everywhere" data-ar="اسمع على كل المنصات">Listen everywhere</a>
-      <a class="btn" href="booking.html" data-en="Book / contact" data-ar="حجز / تواصل">Book / contact</a>
-    </div>
-  </div>
 </header>
 
 <div class="wrap intro">
