@@ -97,6 +97,13 @@
   .lb.on{display:flex}
   .lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:10px}
   .lb .lbx{position:absolute;top:12px;inset-inline-end:12px;min-height:44px;min-width:44px;border-radius:999px;background:rgba(20,16,23,.95);border:1px solid #5a4a68;color:#f4eff7;font-size:20px;font-weight:700;cursor:pointer}
+  .reels{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:0 0 10px}
+  .reel{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#100d13;border:1px solid var(--line)}
+  .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .reel button{position:absolute;inset:0;width:100%;height:100%;border:0;background:#100d13;color:#f4eff7;
+    font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+  .reel button span.p{font-size:34px;line-height:1}
+  .reel button span.t{font-size:14px;color:#a99fb3;font-weight:600}
 </style>
 </head>
 <body>
@@ -194,6 +201,10 @@
             ar:'متاح لدي جي سِتس. الحجز عن طريق صفحته على فيسبوك أو الإيميل تحت.'},
       note:{en:'No recorded DJ set is published anywhere he owns, so there is nothing to link to here yet.',
             ar:'مفيش تسجيل لدي جي سِت منشور على حساباته، فمفيش حاجة ننشرها هنا لحد دلوقتي.'},
+      videos:[
+        {u:'https://www.facebook.com/reel/1115114864546953/'},
+        {u:'https://www.facebook.com/reel/2870767436655090/'}
+      ],
       links:[
         {k:'Facebook',v:'Ahmed Farid',n:{en:'Message him for a booking',ar:'كلمه للحجز'},u:'https://www.facebook.com/Ahmedfaridph/'},
         {k:'Email',v:'AFROTOBeats@proton.me',n:{en:'Bookings and availability',ar:'حجوزات ومعادلات'},u:'mailto:AFROTOBeats@proton.me'}
@@ -236,6 +247,30 @@
       var lg=document.createElement('img'); lg.id='shotLogo'; lg.className='shotlogo';
       lg.src=data.logo; lg.alt='Shot Photography';
       var h1=document.getElementById('roleTitle'); h1.parentNode.insertBefore(lg,h1);
+    }
+    var oldV=document.getElementById('videoWrap'); if(oldV) oldV.remove();
+    if(data.videos){
+      var vw=document.createElement('div'); vw.id='videoWrap';
+      var vh=document.createElement('h2'); vh.textContent=(L==='ar')?'ريلز':'Reels';
+      vh.style.margin='26px 0 2px';
+      var rg=document.createElement('div'); rg.className='reels';
+      data.videos.forEach(function(v){
+        var d=document.createElement('div'); d.className='reel';
+        var b=document.createElement('button'); b.type='button';
+        var pi=document.createElement('span'); pi.className='p'; pi.textContent='\u25B6';
+        var ti=document.createElement('span'); ti.className='t'; ti.textContent=(L==='ar')?'شغّل الريل':'Play reel';
+        b.appendChild(pi); b.appendChild(ti);
+        b.addEventListener('click',function(){
+          var f=document.createElement('iframe');
+          f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(v.u)+'&show_text=false&width=320&height=570';
+          f.loading='lazy'; f.setAttribute('scrolling','no'); f.setAttribute('frameborder','0');
+          f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+          f.setAttribute('allowfullscreen','true');
+          d.innerHTML=''; d.appendChild(f);
+        });
+        d.appendChild(b); rg.appendChild(d);
+      });
+      vw.appendChild(vh); vw.appendChild(rg); cards.parentNode.insertBefore(vw, cards);
     }
     if(data.photos){
       var gw=document.createElement('div'); gw.id='photoWrap';
