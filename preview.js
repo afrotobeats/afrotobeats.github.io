@@ -68,13 +68,18 @@
     stop();
     var title = labelOf(a);
     show(a, title, t('loading'));
-    var p = cache[id] ? Promise.resolve(cache[id]) : fetch('https://itunes.apple.com/lookup?id=' + id + '&entity=song&country=eg')
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        var tr = (d.results || []).filter(function(x){ return x.wrapperType === 'track' && x.previewUrl; })[0];
-        if (!tr) throw new Error('none');
-        cache[id] = tr; return tr;
-      });
+    function lookup(){
+      return fetch('https://itunes.apple.com/lookup?id=' + id + '&entity=song&country=eg', {cache:'no-store'})
+        .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function(d){
+          var tr = (d.results || []).filter(function(x){ return x.wrapperType === 'track' && x.previewUrl; })[0];
+          if (!tr) throw new Error('none');
+          cache[id] = tr; return tr;
+        });
+    }
+    var p = cache[id] ? Promise.resolve(cache[id]) : lookup().catch(function(){
+      return new Promise(function(res){ setTimeout(res, 800); }).then(lookup);
+    });
     p.then(function(tr){
       audio.src = tr.previewUrl;
       art.src = (tr.artworkUrl100 || '').replace('100x100', '200x200');
