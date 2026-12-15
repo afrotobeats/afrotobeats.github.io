@@ -75,6 +75,18 @@
   .photos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;
     border:1px solid var(--line);background:#221b28}
   @media(max-width:420px){.bigbtn{font-size:16px;min-height:60px}.photos{grid-template-columns:repeat(2,1fr);gap:8px}}
+
+  .bottomnav{position:fixed;inset-block-end:0;inset-inline:0;z-index:60;display:flex;gap:8px;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+    background:rgba(12,10,14,.94);border-block-start:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .bottomnav a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:10px 12px;border-radius:12px;font-weight:800;font-size:15px;
+    background:var(--panel);border:1px solid var(--line);color:var(--text);text-decoration:none}
+  .bottomnav a:hover{border-color:#4a3d55}
+  .bottomnav a.active{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
+  body{padding-block-end:78px}
+  @media(max-width:420px){.bottomnav a{font-size:14px;min-height:46px}}
 </style>
 </head>
 <body>
@@ -239,5 +251,9 @@
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77d1c2fc26d949ffaafd87c82bd8b279"}'></script><!-- End Cloudflare Web Analytics -->
+<nav class="bottomnav" aria-label="Site sections">
+  <a href="reels.html" data-en="Reels" data-ar="الريلز">Reels</a>
+  <a href="tracks.html" data-en="Tracks" data-ar="التراكات">Tracks</a>
+</nav>
 </body>
 </html>
