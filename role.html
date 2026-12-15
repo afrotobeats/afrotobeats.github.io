@@ -89,7 +89,7 @@
   .bottomnav a.active{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
   body{padding-block-end:78px}
   @media(max-width:420px){.bottomnav a{font-size:14px;min-height:46px}}
-  .shotlogo{position:fixed;top:38%;left:50%;width:min(520px,78vw);height:auto;opacity:.11;
+  .shotlogo{position:fixed;top:38%;left:50%;width:min(520px,78vw);height:auto;opacity:.13;mix-blend-mode:screen;
     transform:translate(-50%,-50%);pointer-events:none;user-select:none;z-index:0;
     filter:blur(.4px) drop-shadow(0 0 34px rgba(255,138,43,.40)) drop-shadow(0 0 90px rgba(255,138,43,.20));
     animation:shotfloat 11s ease-in-out infinite alternate;will-change:transform}
@@ -97,6 +97,7 @@
     from{transform:translate(-50%,-52%) scale(1)}
     to{transform:translate(-50%,-47%) scale(1.035)}
   }
+  .shotlogo.inv{filter:invert(1) blur(.4px) drop-shadow(0 0 34px rgba(255,138,43,.40)) drop-shadow(0 0 90px rgba(255,138,43,.20))}
   @media (prefers-reduced-motion: reduce){.shotlogo{animation:none}}
   body>.wrap,body>main{position:relative;z-index:1}
   .gallery{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:0 0 10px}
@@ -150,6 +151,7 @@
     creator:{
       videos:[{u:'https://www.facebook.com/reel/819425829340498/',link:true},{u:'https://www.facebook.com/reel/1513498872517266/',link:true},{u:'https://www.facebook.com/reel/503873644917273/',link:true}],
       videosHeading:{en:'Audio and visual content production',ar:'صناعة محتوى صوتي و مرئي'},
+      logo:'media/photos/af-logo.png',
       title:{en:'Content Creator',ar:'صانع محتوى'},
       lede:{en:'Short videos and behind-the-scenes clips for every release, posted as the track comes out.',
             ar:'فيديوهات قصيرة وكواليس لكل إصدار، بتنزل مع الأغنية.'},
@@ -201,7 +203,7 @@
       links:[
         {k:'Instagram',v:'@ahmeed_farid',n:{en:'His Instagram',ar:'الإنستجرام بتاعه'},u:'https://www.instagram.com/ahmeed_farid/'}
       ],
-      logo:'media/photos/shot-logo-light.png',
+      logo:'media/photos/shot-logo-official.png',logoInvert:true,
       soon:{en:'Photos and videos coming soon.',ar:'صور وفيديوهات قريب.'},
       photos:[
         {t:'media/photos/p1t.jpg',f:'media/photos/p1f.jpg',alt:{en:'Night shoot portrait',ar:'بورتريه في تصوير ليلي'}},
@@ -210,7 +212,20 @@
         {t:'media/photos/p4t.jpg',f:'media/photos/p4f.jpg',alt:{en:'At the decks',ar:'على الديك'}},
         {t:'media/photos/p5t.jpg',f:'media/photos/p5f.jpg',alt:{en:'In the studio',ar:'في الاستوديو'}},
         {t:'media/photos/p6t.jpg',f:'media/photos/p6f.jpg',alt:{en:'Gold necklace, product shoot',ar:'عقد دهب، تصوير منتجات'}},
-        {t:'media/photos/p7t.jpg',f:'media/photos/p7f.jpg',alt:{en:'Gold bracelet and ring, product shoot',ar:'إسورة وخاتم دهب، تصوير منتجات'}}
+        {t:'media/photos/p7t.jpg',f:'media/photos/p7f.jpg',alt:{en:'Gold bracelet and ring, product shoot',ar:'إسورة وخاتم دهب، تصوير منتجات'}},
+        {t:'media/photos/p8t.jpg',f:'media/photos/p8f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p9t.jpg',f:'media/photos/p9f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p10t.jpg',f:'media/photos/p10f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p11t.jpg',f:'media/photos/p11f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p12t.jpg',f:'media/photos/p12f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p13t.jpg',f:'media/photos/p13f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p14t.jpg',f:'media/photos/p14f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p15t.jpg',f:'media/photos/p15f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p16t.jpg',f:'media/photos/p16f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p17t.jpg',f:'media/photos/p17f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p18t.jpg',f:'media/photos/p18f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p19t.jpg',f:'media/photos/p19f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}},
+        {t:'media/photos/p20t.jpg',f:'media/photos/p20f.jpg',alt:{en:'Wedding portrait shoot',ar:'تصوير أفراح'}}
       ]
     },
     dj:{
@@ -276,6 +291,7 @@
     if(data.logo){
       var lg=document.createElement('img'); lg.id='shotLogo'; lg.className='shotlogo';
       lg.src=data.logo; lg.alt=''; lg.setAttribute('aria-hidden','true');
+      if(data.logoInvert) lg.className='shotlogo inv';
       document.body.appendChild(lg);
     }
     var oldV=document.getElementById('videoWrap'); if(oldV) oldV.remove();
