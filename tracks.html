@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tracks - AFROTO Beats</title>
-<meta name="description" content="Every AFROTO Beats release and track on Spotify, playing right here on the site.">
+<meta name="description" content="Listen to AFROTO Beats tracks and release previews on the official site.">
 <meta property="og:title" content="AFROTO Beats - Tracks">
-<meta property="og:description" content="Every release and track on Spotify, playing right here.">
+<meta property="og:description" content="Listen to AFROTO Beats tracks and release previews on the official site.">
 <meta property="og:image" content="banner.jpg">
 <meta property="og:type" content="website">
 <script>
@@ -90,6 +90,15 @@
   .fp-close:hover{border-color:var(--accent);color:var(--accent-2)}
   .embed{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#000}
   .embed iframe{display:block;width:100%;border:0}
+  #trackAudio{display:block;width:100%;height:48px}
+  [hidden]{display:none!important}
+  .local-card .art{width:100%}
+  .local-card .art img{display:block;height:auto}
+  .local-card .c-y{color:var(--muted)}
+  .local-note,.sec-note{color:var(--muted)}
+  .local-play{position:absolute;inset:auto 9px 9px auto;display:grid;place-items:center;width:34px;height:34px;
+    border-radius:50%;background:rgba(13,10,15,.88);color:#ffb15c;border:1px solid rgba(255,177,92,.65);font-size:12px}
+  .local-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-2);margin:0 0 6px;font-weight:700}
   html[lang="ar"] h2.sec{letter-spacing:0;text-transform:none;font-size:15px}
   .sec-note{font-size:12px;color:#6f6579;margin:0 0 14px}
@@ -140,13 +149,54 @@
   <header>
     <a class="back" href="index.html" data-en="← Back to AFROTO Beats" data-ar="→ رجوع لـ AFROTO Beats">← Back to AFROTO Beats</a>
     <h1 data-en="Tracks" data-ar="التراكات">Tracks</h1>
-    <p class="lede" data-en="Every release and track on Spotify, playing right here. Pick any cover and it plays on this page." data-ar="كل الإصدارات والتراكات اللي على Spotify، وبتشتغل هنا على طول. اختار أي كوفر وبيشتغل على الصفحة دي.">Every release and track on Spotify, playing right here. Pick any cover and it plays on this page.</p>
+    <p class="lede" data-en="Listen to full tracks and release previews from AFROTO Beats here." data-ar="اسمع تراكات AFROTO Beats كاملة، ومعاينات الإصدارات، من نفس الصفحة.">Listen to full tracks and release previews from AFROTO Beats here.</p>
   </header>
+
+  <h2 class="sec" data-en="Full tracks" data-ar="التراكات الكاملة">Full tracks</h2>
+  <p class="sec-note local-note" data-en="Tap the cover to play the full track here." data-ar="دوس على الكوفر عشان تسمع التراك كامل هنا.">Tap the cover to play the full track here.</p>
+  <div class="grid" id="localGrid">
+    <button class="card local-card" type="button" data-audio="media/tracks/party-pulse.mp3" data-nar="Party Pulse" data-nen="Party Pulse">
+      <span class="art"><img src="media/tracks/boom-club.jpg" alt="" loading="lazy" width="500" height="500"><span class="local-play" aria-hidden="true">&#9654;</span></span>
+      <span class="c-t" dir="auto" data-en="Party Pulse" data-ar="Party Pulse">Party Pulse</span>
+      <span class="c-m" dir="auto" data-en="Boom Club (Party Pulse)" data-ar="Boom Club (Party Pulse)">Boom Club (Party Pulse)</span>
+      <span class="c-y" dir="ltr">2:50</span>
+    </button>
+    <button class="card local-card" type="button" data-audio="media/tracks/mizmar-24.mp3" data-nar="مزمار 24 (التعويذة)" data-nen="Mizmar 24 (El Taawiza)">
+      <span class="art"><img src="media/tracks/mizmar-al-saqfa.jpg" alt="" loading="lazy" width="500" height="500"><span class="local-play" aria-hidden="true">&#9654;</span></span>
+      <span class="c-t" dir="auto" data-en="Mizmar 24 (El Taawiza)" data-ar="مزمار 24 (التعويذة)">Mizmar 24 (El Taawiza)</span>
+      <span class="c-m" dir="auto" data-en="Mizmar Ala El Saqfa" data-ar="مزمار علي السقفة (انغام بلدي)">Mizmar Ala El Saqfa</span>
+      <span class="c-y" dir="ltr">4:04</span>
+    </button>
+    <button class="card local-card" type="button" data-audio="media/tracks/mizmar-baladi.mp3" data-nar="مزمار بلدي (انغام بلدنا)" data-nen="Mizmar Baladi (Angham Baladna)">
+      <span class="art"><img src="media/tracks/mizmar-al-saqfa.jpg" alt="" loading="lazy" width="500" height="500"><span class="local-play" aria-hidden="true">&#9654;</span></span>
+      <span class="c-t" dir="auto" data-en="Mizmar Baladi (Angham Baladna)" data-ar="مزمار بلدي (انغام بلدنا)">Mizmar Baladi (Angham Baladna)</span>
+      <span class="c-m" dir="auto" data-en="Mizmar Ala El Saqfa" data-ar="مزمار علي السقفة (انغام بلدي)">Mizmar Ala El Saqfa</span>
+      <span class="c-y" dir="ltr">3:31</span>
+    </button>
+    <button class="card local-card" type="button" data-audio="media/tracks/calm-winds.mp3" data-nar="رياح هادئة" data-nen="Calm Winds">
+      <span class="art"><img src="media/tracks/iqaa-wa-mazika.jpg" alt="" loading="lazy" width="500" height="500"><span class="local-play" aria-hidden="true">&#9654;</span></span>
+      <span class="c-t" dir="auto" data-en="Calm Winds" data-ar="رياح هادئة">Calm Winds</span>
+      <span class="c-m" dir="auto" data-en="Iqaa wa Mazika" data-ar="ايقاع و مزيكا">Iqaa wa Mazika</span>
+      <span class="c-y" dir="ltr">3:39</span>
+    </button>
+    <button class="card local-card" type="button" data-audio="media/tracks/gaza.mp3" data-nar="Gaza" data-nen="Gaza">
+      <span class="art"><img src="media/tracks/hot-beats.jpg" alt="" loading="lazy" width="500" height="500"><span class="local-play" aria-hidden="true">&#9654;</span></span>
+      <span class="c-t" dir="auto" data-en="Gaza" data-ar="Gaza">Gaza</span>
+      <span class="c-m" dir="auto" data-en="Hot Beats (Noise Every Time)" data-ar="Hot Beats (Noise Every Time)">Hot Beats (Noise Every Time)</span>
+      <span class="c-y" dir="ltr">2:38</span>
+    </button>
+    <button class="card local-card" type="button" data-audio="media/tracks/ya-habibi.mp3" data-nar="يا حبيبي" data-nen="Ya Habibi">
+      <span class="art"><img src="media/tracks/iqaa-wa-mazika.jpg" alt="" loading="lazy" width="500" height="500"><span class="local-play" aria-hidden="true">&#9654;</span></span>
+      <span class="c-t" dir="auto" data-en="Ya Habibi" data-ar="يا حبيبي">Ya Habibi</span>
+      <span class="c-m" dir="auto" data-en="Iqaa wa Mazika" data-ar="ايقاع و مزيكا">Iqaa wa Mazika</span>
+      <span class="c-y" dir="ltr">2:10</span>
+    </button>
+  </div>
 
   <p class="play-hint" data-en="Pick any cover and it opens in a small player that floats over the page. Close it whenever you like." data-ar="اختار أي كوفر وبيتفتح في مشغل صغير عايم فوق الصفحة. اقفله وقت ما تحب.">Pick any cover and it opens in a small player that floats over the page. Close it whenever you like.</p>
 
   <h2 class="sec" data-en="Releases" data-ar="الإصدارات">Releases</h2>
-  <p class="sec-note" data-en="Albums and singles on Spotify." data-ar="الألبومات والسينجلز على Spotify.">Albums and singles on Spotify.</p>
+  <p class="sec-note" data-en="Spotify release previews." data-ar="معاينات الإصدارات من Spotify.">Spotify release previews.</p>
   <div class="grid" id="relGrid">
       <button class="card" type="button" data-kind="album" data-id="2cBfVJ4h5uGJQnmTpEwR4I" data-nar="البداية" data-nen="Al Bidaya">
         <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e214561fc32006cc6509d4a0" alt="" loading="lazy" width="300" height="300"></span>
@@ -175,7 +225,7 @@
   </div>
 
   <h2 class="sec" data-en="Tracks" data-ar="التراكات">Tracks</h2>
-  <p class="sec-note" data-en="His most played tracks on Spotify." data-ar="أكتر تراكاته استماعًا على Spotify.">His most played tracks on Spotify.</p>
+  <p class="sec-note" data-en="More track previews from Spotify." data-ar="معاينات لتراكات تانية من Spotify.">More track previews from Spotify.</p>
   <div class="grid" id="trkGrid">
       <button class="card" type="button" data-kind="track" data-id="0PCEMt5rwTtnesE3XqKdVi" data-nar="مزمار صعيدي - حظ علي السقفة" data-nen="Mizmar Saidi - Haz Ala El Saqfa">
         <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0269fb712c318d86762731fc60" alt="" loading="lazy" width="300" height="300"></span>
@@ -194,12 +244,6 @@
         <span class="c-t" dir="rtl">البداية</span>
         <span class="c-m">Al Bidaya</span>
         <span class="c-y" data-en="Single · 2026" data-ar="سينجل · 2026">Single · 2026</span>
-      </button>
-      <button class="card" type="button" data-kind="track" data-id="4gtBTgPzH38TGr5lqY8ztV" data-nar="مزمار بلدي - انغام بلدنا" data-nen="Mizmar Baladi - Angham Baladna">
-        <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e6340b8040395f310f9ad1bb" alt="" loading="lazy" width="300" height="300"></span>
-        <span class="c-t" dir="rtl">مزمار بلدي - انغام بلدنا</span>
-        <span class="c-m">Mizmar Baladi - Angham Baladna</span>
-        <span class="c-y" data-en="Single · 2025" data-ar="سينجل · 2025">Single · 2025</span>
       </button>
       <button class="card" type="button" data-kind="track" data-id="7Dq6hUAThr14DeeXYU3Qwu" data-nar="دوشة" data-nen="Dosha">
         <span class="art"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026f60384ade5d205711834455" alt="" loading="lazy" width="300" height="300"></span>
@@ -283,7 +327,8 @@
     <button class="fp-close" id="closeBtn" type="button" aria-label="Close player">✕</button>
   </div>
   <div class="embed" id="embedBox">
-    <iframe id="sp" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>
+    <iframe id="sp" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player" hidden></iframe>
+    <audio id="trackAudio" controls preload="none" hidden></audio>
   </div>
 </div>
 
@@ -293,8 +338,8 @@
   var btn=document.getElementById('langBtn');
   var TITLES={en:'Tracks - AFROTO Beats',ar:'التراكات - AFROTO Beats'};
   var DESCS={
-    en:'Every AFROTO Beats release and track on Spotify, playing right here on the site.',
-    ar:'كل إصدارات وتراكات AFROTO Beats على Spotify، شغالة هنا على الموقع.'
+    en:'Listen to AFROTO Beats tracks and release previews on the official site.',
+    ar:'اسمع تراكات AFROTO Beats ومعاينات الإصدارات على الموقع الرسمي.'
   };
   function apply(lang){
     var h=document.documentElement;
@@ -321,6 +366,7 @@
   });
 
   var frame=document.getElementById('sp');
+  var audio=document.getElementById('trackAudio');
   var playerEl=document.getElementById('player');
   var np=document.getElementById('np');
   var cards=[].slice.call(document.querySelectorAll('.card'));
@@ -330,17 +376,32 @@
   function setNow(card){
     var name=card.getAttribute('data-n'+lang())||card.getAttribute('data-nen');
     np.textContent=name;
-    np.setAttribute('dir','rtl');
+    np.setAttribute('dir','auto');
+    audio.setAttribute('aria-label',name);
   }
   function play(card){
     var kind=card.getAttribute('data-kind');
     var id=card.getAttribute('data-id');
-    frame.height=(kind==='album')?'352':'152';
-    frame.src='https://open.spotify.com/embed/'+kind+'/'+id+'?utm_source=generator';
+    var local=card.getAttribute('data-audio');
+    var same=current===card;
+    if(local){
+      frame.hidden=true;
+      frame.removeAttribute('src');
+      audio.hidden=false;
+      if(!same) audio.src=local;
+    }else{
+      audio.pause();
+      if(audio.hasAttribute('src')){audio.removeAttribute('src');audio.load();}
+      audio.hidden=true;
+      frame.hidden=false;
+      frame.height=(kind==='album')?'352':'152';
+      if(!same) frame.src='https://open.spotify.com/embed/'+kind+'/'+id;
+    }
     for(var i=0;i<cards.length;i++) cards[i].classList.toggle('on', cards[i]===card);
     current=card;
     setNow(card);
     playerEl.classList.add('show');
+    if(local) audio.play().catch(function(){});
   }
   for(var i=0;i<cards.length;i++){
     cards[i].addEventListener('click', function(){ play(this); });
@@ -348,7 +409,11 @@
   document.getElementById('closeBtn').addEventListener('click', function(){
     playerEl.classList.remove('show');
     frame.removeAttribute('src');
-    frame.src='about:blank';
+    frame.hidden=true;
+    audio.pause();
+    if(audio.hasAttribute('src')){audio.removeAttribute('src');audio.load();}
+    audio.hidden=true;
+    if(current) current.focus({preventScroll:true});
     for(var i=0;i<cards.length;i++) cards[i].classList.remove('on');
     current=null;
   });
