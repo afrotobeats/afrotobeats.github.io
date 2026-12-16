@@ -141,17 +141,71 @@
   #rolePlayerClose{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
   #roleAudio{display:block;width:100%;height:48px}
   @media(max-width:440px){.role-tracks-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+  .lede:empty{display:none}
+  .role-header:has(.lede:empty){padding-block-end:8px}
+  .creator-section{margin:0 0 30px}
+  .creator-section h2,html[lang="ar"] .creator-section h2{font-size:19px;letter-spacing:0;margin:0 0 10px}
+  .creator-bio{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .creator-bio p{font-size:15px;line-height:1.7;color:var(--text);margin:0}
+  .creator-reels-grid,.creator-video-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}
+  .creator-video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .creator-reel,.creator-video{min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+  .creator-reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#100d13;object-fit:contain}
+  .creator-reel p,.creator-video h3{margin:7px 9px;font-size:14px;line-height:1.5;text-align:start}
+  .creator-video-frame{position:relative;aspect-ratio:16/9;background:#100d13}
+  .creator-video-play{position:absolute;display:block;inset:0;width:100%;height:100%;border:0}
+  .creator-video-play{padding:0;background:transparent;cursor:pointer}
+  .creator-video-play img{display:block;width:100%;height:100%;object-fit:cover}
+  .creator-video-play span[aria-hidden]{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;
+    width:42px;height:42px;border-radius:50%;background:#141017e9;border:1px solid var(--accent-2);color:var(--accent-2);font-size:16px}
+  .creator-link{display:inline-flex;align-items:center;min-height:38px;color:var(--accent-2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .creator-video .creator-link{margin:0 9px 3px}
+  #creatorPhotos img{object-fit:contain;background:#100d13}
+  .creator-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media(max-width:570px){.creator-reels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.creator-video-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <button id="langBtn" class="lang-btn" type="button" aria-label="Change language">العربية</button>
 <div class="wrap">
-  <header>
+  <header class="role-header">
     <a class="back" href="index.html" data-en="← Back to AFROTO Beats" data-ar="→ رجوع لـ AFROTO Beats">← Back to AFROTO Beats</a>
     <h1 id="roleTitle">AFROTO Beats</h1>
     <p class="lede" id="roleLede"></p>
   </header>
   <main>
+    <div id="creatorTop" hidden>
+      <section class="creator-section creator-bio" aria-labelledby="creatorBioTitle">
+        <h2 id="creatorBioTitle" data-en="About me" data-ar="نبذة عني">About me</h2>
+        <p data-en="I’m Ahmed M Farid, also known as AFROTO Beats. I write, sing and produce my own music and make reels and videos for my releases. I shoot weddings, events and products as Shot PhotoGraphy." data-ar="أنا أحمد م فريد، المعروف باسم AFROTO Beats. بكتب وبغنّي وبنتج المزيكا بتاعتي، وبعمل ريلز وفيديوهات للإصدارات. وبصوّر أفراح ومناسبات ومنتجات باسم Shot PhotoGraphy.">I’m Ahmed M Farid, also known as AFROTO Beats. I write, sing and produce my own music and make reels and videos for my releases. I shoot weddings, events and products as Shot PhotoGraphy.</p>
+      </section>
+      <section class="creator-section" aria-labelledby="creatorReelsTitle">
+        <h2 id="creatorReelsTitle" data-en="Reels" data-ar="الريلز">Reels</h2>
+        <div class="creator-reels-grid">
+        <article class="creator-reel">
+          <video controls playsinline preload="none" width="360" height="640" poster="media/reels/albdaya_short2_cinematic.jpg" aria-label="Al Bidaya"><source src="media/reels/albdaya_short2_cinematic.mp4" type="video/mp4"></video>
+          <p data-en="Al Bidaya" data-ar="البداية">Al Bidaya</p>
+        </article>
+        <article class="creator-reel">
+          <video controls playsinline preload="none" width="360" height="640" poster="media/reels/albdaya_short1_drop.jpg" aria-label="Al Bidaya"><source src="media/reels/albdaya_short1_drop.mp4" type="video/mp4"></video>
+          <p data-en="Al Bidaya" data-ar="البداية">Al Bidaya</p>
+        </article>
+        <article class="creator-reel">
+          <video controls playsinline preload="none" width="360" height="640" poster="media/reels/albdaya_short_s1_ripple.jpg" aria-label="Al Bidaya"><source src="media/reels/albdaya_short_s1_ripple.mp4" type="video/mp4"></video>
+          <p data-en="Al Bidaya" data-ar="البداية">Al Bidaya</p>
+        </article>
+        <article class="creator-reel">
+          <video controls playsinline preload="none" width="360" height="640" poster="media/reels/mizmar_short_s2_tunnel.jpg" aria-label="Mizmar Saidi"><source src="media/reels/mizmar_short_s2_tunnel.mp4" type="video/mp4"></video>
+          <p data-en="Mizmar Saidi" data-ar="مزمار صعيدي">Mizmar Saidi</p>
+        </article>
+        <article class="creator-reel">
+          <video controls playsinline preload="none" width="360" height="640" poster="media/reels/donia_short_s3_mosaic.jpg" aria-label="El Donya Madrasa w Doros"><source src="media/reels/donia_short_s3_mosaic.mp4" type="video/mp4"></video>
+          <p data-en="El Donya Madrasa w Doros" data-ar="الدنيا مدرسة ودروس">El Donya Madrasa w Doros</p>
+        </article>
+        </div>
+        <a class="creator-link" href="reels.html" data-en="See all reels" data-ar="شوف كل الريلز">See all reels</a>
+      </section>
+    </div>
     <section id="roleTracks" class="role-tracks" aria-labelledby="roleTracksTitle" hidden>
       <h2 id="roleTracksTitle" data-en="Full tracks" data-ar="التراكات الكاملة">Full tracks</h2>
       <p class="role-tracks-lede" data-en="Tap a cover to play the track here." data-ar="دوس على الكوفر عشان تسمع التراك هنا.">Tap a cover to play the track here.</p>
@@ -194,6 +248,33 @@
 </button>
       </div>
     </section>
+    <div id="creatorBottom" hidden>
+      <section class="creator-section" aria-labelledby="creatorPhotosTitle">
+        <h2 id="creatorPhotosTitle" data-en="My photography" data-ar="صور من شغلي">My photography</h2>
+        <div class="gallery" id="creatorPhotos"></div>
+        <a class="creator-link" href="https://shotphx.pages.dev/" data-en="See the Shot PhotoGraphy portfolio" data-ar="شوف باقي شغل Shot PhotoGraphy">See the Shot PhotoGraphy portfolio</a>
+      </section>
+      <section class="creator-section" aria-labelledby="creatorVideosTitle">
+        <h2 id="creatorVideosTitle" data-en="Music videos" data-ar="الفيديوهات">Music videos</h2>
+        <div class="creator-video-grid">
+        <article class="creator-video">
+          <div class="creator-video-frame"><a href="https://www.youtube.com/watch?v=qoOByGRvL60" target="_blank" rel="noopener" class="creator-video-play"><img src="https://i.ytimg.com/vi/qoOByGRvL60/hq720.jpg?sqp=-oaymwEjCOgCEMoBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&amp;rs=AOn4CLBASjFwHdI6LFiCvnKDA_R_CT-uyA" alt="" loading="lazy" width="360" height="202"><span aria-hidden="true">▶</span><span class="creator-sr" data-en="Watch on YouTube: Al Bidaya" data-ar="شوف على يوتيوب: البداية">Watch on YouTube: Al Bidaya</span></a></div>
+          <h3 data-en="Al Bidaya" data-ar="البداية">Al Bidaya</h3>
+          <a class="creator-link" href="https://www.youtube.com/watch?v=qoOByGRvL60" target="_blank" rel="noopener" data-en="Watch on YouTube" data-ar="شوفه على يوتيوب">Watch on YouTube</a>
+        </article>
+        <article class="creator-video">
+          <div class="creator-video-frame"><a href="https://www.youtube.com/watch?v=M5D4SM3D70g" target="_blank" rel="noopener" class="creator-video-play"><img src="https://i.ytimg.com/vi/M5D4SM3D70g/hq720.jpg?sqp=-oaymwEjCOgCEMoBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&amp;rs=AOn4CLDay7awmv9UHMkLb7PA9ryMpjej8w" alt="" loading="lazy" width="360" height="202"><span aria-hidden="true">▶</span><span class="creator-sr" data-en="Watch on YouTube: Dawsha" data-ar="شوف على يوتيوب: دوشة">Watch on YouTube: Dawsha</span></a></div>
+          <h3 data-en="Dawsha" data-ar="دوشة">Dawsha</h3>
+          <a class="creator-link" href="https://www.youtube.com/watch?v=M5D4SM3D70g" target="_blank" rel="noopener" data-en="Watch on YouTube" data-ar="شوفه على يوتيوب">Watch on YouTube</a>
+        </article>
+        <article class="creator-video">
+          <div class="creator-video-frame"><a href="https://www.youtube.com/watch?v=fQVgJluTXXI" target="_blank" rel="noopener" class="creator-video-play"><img src="https://i.ytimg.com/vi/fQVgJluTXXI/hq720.jpg?sqp=-oaymwEjCOgCEMoBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&amp;rs=AOn4CLAcLWZxsH8FgwuMUbnYXbceIJvnHQ" alt="" loading="lazy" width="360" height="202"><span aria-hidden="true">▶</span><span class="creator-sr" data-en="Watch on YouTube: Aaly Fouq" data-ar="شوف على يوتيوب: عالي فوق (زي السحاب)">Watch on YouTube: Aaly Fouq</span></a></div>
+          <h3 data-en="Aaly Fouq" data-ar="عالي فوق (زي السحاب)">Aaly Fouq</h3>
+          <a class="creator-link" href="https://www.youtube.com/watch?v=fQVgJluTXXI" target="_blank" rel="noopener" data-en="Watch on YouTube" data-ar="شوفه على يوتيوب">Watch on YouTube</a>
+        </article>
+        </div>
+      </section>
+    </div>
     <h2 id="linksHeading" data-en="His own pages" data-ar="صفحاته">His own pages</h2>
     <div class="cards" id="cards"></div>
     <p class="note" id="note"></p>
@@ -208,12 +289,9 @@
 (function(){
   var ROLES={
     creator:{
-      videos:[{u:'https://www.facebook.com/reel/819425829340498/',link:true},{u:'https://www.facebook.com/reel/1513498872517266/',link:true},{u:'https://www.facebook.com/reel/503873644917273/',link:true}],
-      videosHeading:{en:'Audio and visual content production',ar:'صناعة محتوى صوتي و مرئي'},
       logo:'media/photos/af-logo.png',
       title:{en:'Content Creator',ar:'صانع محتوى'},
-      lede:{en:'Short videos and behind-the-scenes clips for every release, posted as the track comes out.',
-            ar:'فيديوهات قصيرة وكواليس لكل إصدار، بتنزل مع الأغنية.'},
+      lede:{en:'',ar:''},
       note:{en:'',ar:''},
       links:[
         {k:'TikTok',v:'@afrotobeats_official',n:{en:'Short videos for every release',ar:'فيديوهات قصيرة لكل إصدار'},u:'https://www.tiktok.com/@afrotobeats_official'},
@@ -327,6 +405,26 @@
   var rolePlayerClose=document.getElementById('rolePlayerClose');
   var roleTrackCards=Array.from(roleTracks.querySelectorAll('.role-track-card'));
   var selectedRoleTrack=null;
+  var creatorTop=document.getElementById('creatorTop');
+  var creatorBottom=document.getElementById('creatorBottom');
+  var creatorPhotos=document.getElementById('creatorPhotos');
+  var creatorReels=Array.from(creatorTop.querySelectorAll('video'));
+  function pauseCreatorMedia(except){
+    creatorReels.forEach(function(v){ if(v!==except) v.pause(); });
+  }
+  creatorReels.forEach(function(v){ v.addEventListener('play',function(){ pauseCreatorMedia(v); roleAudio.pause(); }); });
+  roleAudio.addEventListener('play',function(){ pauseCreatorMedia(null); });
+  function renderCreatorPhotos(L){
+    creatorPhotos.textContent='';
+    [1,3,6,9,11,16].forEach(function(i){
+      var ph=ROLES.photographer.photos[i-1];
+      var button=document.createElement('button'); button.type='button';
+      var image=document.createElement('img'); image.src=ph.t; image.alt=ph.alt[L];
+      image.loading='lazy'; image.decoding='async'; image.width=640; image.height=640;
+      button.appendChild(image); button.addEventListener('click',function(){ openLB(ph.f,ph.alt[L]); });
+      creatorPhotos.appendChild(button);
+    });
+  }
   function updateRolePlayerLabels(){
     if(selectedRoleTrack){
       var title=selectedRoleTrack.getAttribute('data-n'+lang());
@@ -358,7 +456,12 @@
   document.addEventListener('keydown',function(event){ if(event.key==='Escape') closeRolePlayer(); });
   function render(){
     var L=lang(), role=q(), data=ROLES[role], el;
-    roleTracks.hidden=role!=='singer' && role!=='producer';
+    roleTracks.hidden=role!=='singer' && role!=='producer' && role!=='creator';
+    creatorTop.hidden=creatorBottom.hidden=role!=='creator';
+    if(role==='creator'){
+      renderCreatorPhotos(L);
+      creatorReels.forEach(function(v){ v.setAttribute('aria-label',v.nextElementSibling.getAttribute('data-'+L)); });
+    }
     updateRolePlayerLabels();
     document.title='AFROTO Beats - '+data.title[L];
     document.getElementById('roleTitle').textContent=data.title[L];
