@@ -220,6 +220,38 @@
   .bottomnav a.active{background:linear-gradient(135deg,var(--accent),#ff6a00);color:#1a0f04;border-color:transparent}
   body{padding-block-end:78px}
   @media(max-width:420px){.bottomnav a{font-size:14px;min-height:46px}}
+  @media(max-width:760px){
+    .hero-frame{width:100%;display:flex;flex-direction:column;line-height:normal}
+    .hero-art{aspect-ratio:2.73;overflow:hidden;position:relative}
+    .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c0a0e,transparent 24%);pointer-events:none}
+    .hero .fade{display:none}
+    .hero-bottom{order:1;position:static;background:none;padding:5px 12px 8px}
+    .hero-bottom .cta{flex-wrap:nowrap;gap:8px}
+    .hero-bottom .cta .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;
+      min-height:36px;padding:5px 11px;line-height:1.15;font-size:12px;text-align:center;white-space:nowrap}
+    .hero-bottom .cta .btn::after{content:"";position:absolute;inset:-4px 0}
+    .hero-roles{order:2;position:static;height:auto;padding:8px 14px 14px;background:none;overflow:visible;display:block}
+    .hero-roles .roles,html[lang="ar"] .hero-roles .roles{margin:0 auto;width:100%;max-width:560px;display:grid;
+      grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;white-space:normal;font-size:13px;
+      letter-spacing:0;text-transform:none;text-align:center;line-height:1.2}
+    .hero-roles .roles i{display:none}
+    .hero-roles .role-link{grid-column:span 2;display:flex;align-items:center;justify-content:center;
+      min-height:44px;padding:4px;border:1px solid #43364d;border-radius:9px;background:#18121d}
+    .hero-roles .role-link:nth-of-type(n+4){grid-column:span 3}
+    .hero-roles .role-link:focus-visible,.hero-bottom .btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+    .wrap{padding-inline:16px}
+    .intro{padding-block:14px 0}
+    section.wrap+section.wrap{margin-block-start:24px}
+    h2,html[lang="ar"] h2{font-size:20px;letter-spacing:.04em;margin-block-end:12px}
+    html[lang="ar"] h2{letter-spacing:0}
+    .slider{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+    .rel img{height:auto}
+    .rel .rel-t{font-size:15px}
+    .rel .rel-y{font-size:13px}
+    .card .n,.note,.top-track .tt{font-size:15px}
+    .top-track{min-height:44px}
+    .bottomnav{margin-block:24px}
+  }
 </style>
 </head>
 <body>
@@ -228,9 +260,9 @@
 
 <header class="hero">
   <div class="hero-media"><div class="hero-frame">
-    <img class="banner" src="banner.jpg" alt="AFROTO Beats in the studio">
+    <div class="hero-art"><img class="banner" src="banner.jpg" alt="AFROTO Beats in the studio"></div>
     <div class="hero-roles">
-      <p class="roles"><a class="role-link" href="role.html?r=creator" data-en="Content Creator" data-ar="صانع محتوى">Content Creator</a> <i>|</i> <a class="role-link" href="role.html?r=singer" data-en="Singer" data-ar="مطرب">Singer</a> <i>|</i> <a class="role-link" href="role.html?r=producer" data-en="Music Producer" data-ar="منتج موسيقي">Music Producer</a> <i>|</i> <a class="role-link" href="role.html?r=photographer" data-en="Photographer" data-ar="مصور">Photographer</a> <i>|</i> <a class="role-link" href="role.html?r=dj" data-en="DJ" data-ar="دي جي">DJ</a></p>
+      <p class="roles"><a class="role-link" href="role.html?r=creator" data-en="Content Creator" data-ar="صانع محتوى">Content Creator</a> <i>|</i> <a class="role-link" href="role.html?r=singer" data-en="Singer" data-ar="مطرب">Singer</a> <i>|</i> <a class="role-link" href="role.html?r=producer" data-en="Music Producer" data-ar="منتج موسيقي">Music Producer</a> <i>|</i> <a class="role-link" href="https://shotphx.pages.dev/" data-en="Photographer" data-ar="مصور">Photographer</a> <i>|</i> <a class="role-link" href="role.html?r=dj" data-en="DJ" data-ar="دي جي">DJ</a></p>
     </div>
     <div class="hero-bottom">
       <div class="cta">
@@ -446,6 +478,7 @@
     var avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     if(avail<=0) return;
     line.style.fontSize='';
+    if(window.matchMedia('(max-width:760px)').matches) return;
     var base=parseFloat(getComputedStyle(line).fontSize);
     var need=Math.max(line.scrollWidth,line.offsetWidth);
     if(need>avail && need>0){
