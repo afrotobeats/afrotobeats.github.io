@@ -127,6 +127,7 @@
     var ids = [], seen = {};
     var links = document.querySelectorAll('a[href*="music.apple.com/"]');
     for (var i = 0; i < links.length; i++) {
+      if (links[i].closest('[data-release-catalogue]')) continue;
       var m = (links[i].getAttribute('href') || '').match(/music\.apple\.com\/[a-z]{2}\/album\/[^\/]*\/(\d+)/i);
       if (m && !seen[m[1]]) { seen[m[1]] = 1; ids.push(m[1]); }
     }
@@ -150,7 +151,7 @@
 
   document.addEventListener('click', function(e){
     var a = e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
+    if (!a || a.closest('[data-release-catalogue]')) return;
     var href = a.getAttribute('href') || '';
     var mApple = href.match(/music\.apple\.com\/[a-z]{2}\/album\/[^\/]*\/(\d+)/i);
     var mSpot  = href.match(/open\.spotify\.com\/track\/([A-Za-z0-9]+)/i);

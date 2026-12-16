@@ -171,6 +171,7 @@
   .singer-play{width:100%;border:0;border-radius:0;flex:1}
   .singer-play.is-selected,.singer-play:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .singer-links{display:flex;gap:3px 8px;flex-wrap:wrap;padding:5px 9px 7px;border-top:1px solid var(--line)}
+  .singer-local{margin:0 8px 6px;padding:6px 7px;min-height:38px;border:1px solid var(--accent);border-radius:8px;background:#201824;color:var(--accent-2);font:inherit;font-size:13px;cursor:pointer}
   .singer-links a{display:inline-flex;min-height:27px;align-items:center;font-size:12px;color:var(--accent-2);text-decoration:underline;text-underline-offset:3px}
   #singerClose{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
   #singerFrame iframe{display:block;width:100%;border:0;border-radius:10px}
@@ -219,7 +220,7 @@
     </div>
     <section id="singerTracks" class="role-tracks" aria-labelledby="singerTracksTitle" hidden>
       <h2 id="singerTracksTitle" data-en="Vocal releases" data-ar="تراكات بصوتي">Vocal releases</h2>
-      <p class="role-tracks-lede" data-en="Tap a cover to open its platform player, or use the links for the full release. Playback depends on the platform and your account." data-ar="دوس على الكوفر عشان تفتح مشغل المنصة، أو افتح الإصدار من اللينكات. التشغيل الكامل حسب المنصة وحسابك.">Tap a cover to open its platform player, or use the links for the full release. Playback depends on the platform and your account.</p>
+      <p class="role-tracks-lede" data-en="Tap a cover for its platform player. Where Play here is available, you can also play the full track on this site." data-ar="دوس على الكوفر عشان تفتح مشغل المنصة. وللتراكات اللي عليها «شغّل هنا»، تقدر تسمع التراك كامل على الموقع.">Tap a cover for its platform player. Where Play here is available, you can also play the full track on this site.</p>
       <div class="role-tracks-grid singer-grid">
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://open.spotify.com/embed/track/6Rs2iiIyGmL16TvFkm2Trk" data-platform="Spotify" data-nar="البداية" data-nen="Al Bidaya">
@@ -227,7 +228,8 @@
             <span class="role-track-title" dir="auto" data-en="Al Bidaya" data-ar="البداية">Al Bidaya</span>
             <span class="role-track-album">Spotify</span>
           </button>
-          <div class="singer-links"><a href="https://open.spotify.com/track/6Rs2iiIyGmL16TvFkm2Trk" target="_blank" rel="noopener" aria-label="Spotify: البداية">Spotify</a><a href="https://music.apple.com/us/album/%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9/6838017016?i=6838017017" target="_blank" rel="noopener" aria-label="Apple Music: البداية">Apple Music</a><a href="https://www.youtube.com/watch?v=qoOByGRvL60" target="_blank" rel="noopener" aria-label="YouTube: البداية">YouTube</a></div>
+          <button type="button" class="singer-local" data-audio="media/tracks/al-bidaya-vocal.mp3" hidden><span data-en="Play here" data-ar="شغّل هنا">Play here</span></button>
+          <div class="singer-links"><a href="https://open.spotify.com/track/6Rs2iiIyGmL16TvFkm2Trk" target="_blank" rel="noopener" aria-label="Spotify: البداية">Spotify</a><a href="https://music.apple.com/us/album/%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9/6838017016?i=6838017017" target="_blank" rel="noopener" aria-label="Apple Music: البداية">Apple Music</a><a href="https://www.youtube.com/watch?v=qoOByGRvL60" target="_blank" rel="noopener" aria-label="YouTube: البداية">YouTube</a><a href="https://www.qobuz.com/fi-en/album/afroto-beats-ahmed-m-farid-super-mono/jx6hi2a87l59k" target="_blank" rel="noopener">Qobuz</a></div>
         </article>
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://open.spotify.com/embed/track/7Dq6hUAThr14DeeXYU3Qwu" data-platform="Spotify" data-nar="دوشة" data-nen="Dawsha">
@@ -235,7 +237,7 @@
             <span class="role-track-title" dir="auto" data-en="Dawsha" data-ar="دوشة">Dawsha</span>
             <span class="role-track-album">Spotify</span>
           </button>
-          <div class="singer-links"><a href="https://open.spotify.com/track/7Dq6hUAThr14DeeXYU3Qwu" target="_blank" rel="noopener" aria-label="Spotify: دوشة">Spotify</a><a href="https://music.apple.com/us/album/%D8%AF%D9%88%D8%B4%D8%A9/6826965641?i=6826965642" target="_blank" rel="noopener" aria-label="Apple Music: دوشة">Apple Music</a><a href="https://www.youtube.com/watch?v=M5D4SM3D70g" target="_blank" rel="noopener" aria-label="YouTube: دوشة">YouTube</a></div>
+          <div class="singer-links"><a href="https://open.spotify.com/track/7Dq6hUAThr14DeeXYU3Qwu" target="_blank" rel="noopener" aria-label="Spotify: دوشة">Spotify</a><a href="https://music.apple.com/us/album/%D8%AF%D9%88%D8%B4%D8%A9/6826965641?i=6826965642" target="_blank" rel="noopener" aria-label="Apple Music: دوشة">Apple Music</a><a href="https://www.youtube.com/watch?v=M5D4SM3D70g" target="_blank" rel="noopener" aria-label="YouTube: دوشة">YouTube</a><a href="https://listen.fizy.com/album/--/-/fizy/VFItMDA3NDIwNDA1MzU1MDk" target="_blank" rel="noopener">fizy</a></div>
         </article>
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://embed.music.apple.com/us/album/%D9%84%D9%8A%D9%84-%D9%88-%D8%B3%D9%87%D8%B1/6772813612?i=6772813613" data-platform="Apple Music" data-nar="ليل و سهر" data-nen="Leil w Sahar">
@@ -243,7 +245,8 @@
             <span class="role-track-title" dir="auto" data-en="Leil w Sahar" data-ar="ليل و سهر">Leil w Sahar</span>
             <span class="role-track-album">Apple Music</span>
           </button>
-          <div class="singer-links"><a href="https://music.apple.com/us/album/%D9%84%D9%8A%D9%84-%D9%88-%D8%B3%D9%87%D8%B1/6772813612?i=6772813613" target="_blank" rel="noopener" aria-label="Apple Music: ليل و سهر">Apple Music</a></div>
+          <button type="button" class="singer-local" data-audio="media/tracks/leil-w-sahar-vocal.mp3" hidden><span data-en="Play here" data-ar="شغّل هنا">Play here</span></button>
+          <div class="singer-links"><a href="https://music.apple.com/us/album/%D9%84%D9%8A%D9%84-%D9%88-%D8%B3%D9%87%D8%B1/6772813612?i=6772813613" target="_blank" rel="noopener" aria-label="Apple Music: ليل و سهر">Apple Music</a><a href="https://www.qobuz.com/us-en/album/-ahmed-m-farid-afroto-beats-super-mono/o8h1pdn1szmtb" target="_blank" rel="noopener">Qobuz</a></div>
         </article>
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://open.spotify.com/embed/track/0Rj103R9RuRVV2or4W2CGW" data-platform="Spotify" data-nar="مهرجان فهمنا ( من الدنيا دي اتعلمنا )" data-nen="Mahragan Fahmna">
@@ -251,7 +254,7 @@
             <span class="role-track-title" dir="auto" data-en="Mahragan Fahmna" data-ar="مهرجان فهمنا ( من الدنيا دي اتعلمنا )">Mahragan Fahmna</span>
             <span class="role-track-album">Spotify</span>
           </button>
-          <div class="singer-links"><a href="https://open.spotify.com/track/0Rj103R9RuRVV2or4W2CGW" target="_blank" rel="noopener" aria-label="Spotify: مهرجان فهمنا ( من الدنيا دي اتعلمنا )">Spotify</a><a href="https://music.apple.com/us/album/%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D9%81%D9%87%D9%85%D9%86%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D8%A7-%D8%AF%D9%8A-%D8%A7%D8%AA%D8%B9%D9%84%D9%85%D9%86%D8%A7/6775412457?i=6775412460" target="_blank" rel="noopener" aria-label="Apple Music: مهرجان فهمنا ( من الدنيا دي اتعلمنا )">Apple Music</a></div>
+          <div class="singer-links"><a href="https://open.spotify.com/track/0Rj103R9RuRVV2or4W2CGW" target="_blank" rel="noopener" aria-label="Spotify: مهرجان فهمنا ( من الدنيا دي اتعلمنا )">Spotify</a><a href="https://music.apple.com/us/album/%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D9%81%D9%87%D9%85%D9%86%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D8%A7-%D8%AF%D9%8A-%D8%A7%D8%AA%D8%B9%D9%84%D9%85%D9%86%D8%A7/6775412457?i=6775412460" target="_blank" rel="noopener" aria-label="Apple Music: مهرجان فهمنا ( من الدنيا دي اتعلمنا )">Apple Music</a><a href="https://www.qobuz.com/us-en/album/-afroto-beats-ahmed-m-farid-super-mono/rrkymwfy9mpto" target="_blank" rel="noopener">Qobuz</a></div>
         </article>
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://open.spotify.com/embed/track/6f7i0W2qi1WqEFgSCH0zqe" data-platform="Spotify" data-nar="عالي فوق ( زي السحاب )" data-nen="Aaly Fouq (Zay El Sahab)">
@@ -259,7 +262,7 @@
             <span class="role-track-title" dir="auto" data-en="Aaly Fouq (Zay El Sahab)" data-ar="عالي فوق ( زي السحاب )">Aaly Fouq (Zay El Sahab)</span>
             <span class="role-track-album">Spotify</span>
           </button>
-          <div class="singer-links"><a href="https://open.spotify.com/track/6f7i0W2qi1WqEFgSCH0zqe" target="_blank" rel="noopener" aria-label="Spotify: عالي فوق ( زي السحاب )">Spotify</a><a href="https://music.apple.com/us/album/%D8%B9%D8%A7%D9%84%D9%8A-%D9%81%D9%88%D9%82-%D8%B2%D9%8A-%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8/6770350260?i=6770350261" target="_blank" rel="noopener" aria-label="Apple Music: عالي فوق ( زي السحاب )">Apple Music</a><a href="https://www.youtube.com/watch?v=fQVgJluTXXI" target="_blank" rel="noopener" aria-label="YouTube: عالي فوق ( زي السحاب )">YouTube</a></div>
+          <div class="singer-links"><a href="https://open.spotify.com/track/6f7i0W2qi1WqEFgSCH0zqe" target="_blank" rel="noopener" aria-label="Spotify: عالي فوق ( زي السحاب )">Spotify</a><a href="https://music.apple.com/us/album/%D8%B9%D8%A7%D9%84%D9%8A-%D9%81%D9%88%D9%82-%D8%B2%D9%8A-%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8/6770350260?i=6770350261" target="_blank" rel="noopener" aria-label="Apple Music: عالي فوق ( زي السحاب )">Apple Music</a><a href="https://www.youtube.com/watch?v=fQVgJluTXXI" target="_blank" rel="noopener" aria-label="YouTube: عالي فوق ( زي السحاب )">YouTube</a><a href="https://www.qobuz.com/fr-fr/album/-afroto-beats-ahmed-m-farid-super-mono/gw7o92ncsh774" target="_blank" rel="noopener">Qobuz</a></div>
         </article>
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://embed.music.apple.com/us/album/%D9%82%D9%88%D9%84%D9%8A-%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%83%D8%A9-%D8%B6%D8%A7%D9%82%D8%AA/1891489538?i=1891489539" data-platform="Apple Music" data-nar="قولي لية ( السكة ضاقت )" data-nen="Ouli Leh (El Sekka Da’et)">
@@ -267,7 +270,7 @@
             <span class="role-track-title" dir="auto" data-en="Ouli Leh (El Sekka Da’et)" data-ar="قولي لية ( السكة ضاقت )">Ouli Leh (El Sekka Da’et)</span>
             <span class="role-track-album">Apple Music</span>
           </button>
-          <div class="singer-links"><a href="https://music.apple.com/us/album/%D9%82%D9%88%D9%84%D9%8A-%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%83%D8%A9-%D8%B6%D8%A7%D9%82%D8%AA/1891489538?i=1891489539" target="_blank" rel="noopener" aria-label="Apple Music: قولي لية ( السكة ضاقت )">Apple Music</a><a href="https://www.youtube.com/watch?v=WNTu7tRyxpw" target="_blank" rel="noopener" aria-label="YouTube: قولي لية ( السكة ضاقت )">YouTube</a></div>
+          <div class="singer-links"><a href="https://music.apple.com/us/album/%D9%82%D9%88%D9%84%D9%8A-%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%83%D8%A9-%D8%B6%D8%A7%D9%82%D8%AA/1891489538?i=1891489539" target="_blank" rel="noopener" aria-label="Apple Music: قولي لية ( السكة ضاقت )">Apple Music</a><a href="https://www.youtube.com/watch?v=WNTu7tRyxpw" target="_blank" rel="noopener" aria-label="YouTube: قولي لية ( السكة ضاقت )">YouTube</a><a href="https://music.amazon.com.au/albums/B0GWFNYZV1" target="_blank" rel="noopener">Amazon Music</a><a href="https://www.qobuz.com/us-en/album/-afroto-beats-super-mono-ahmed-m-farid/qvktr2fpdg4z7" target="_blank" rel="noopener">Qobuz</a></div>
         </article>
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://embed.music.apple.com/us/album/%D8%A8%D8%B7%D9%84%D9%86%D8%A7-%D9%86%D8%B9%D9%85%D9%84-%D9%82%D9%8A%D9%85%D8%A9-%D8%AA%D8%B9%D8%A7%D9%84%D9%88-%D9%87%D8%AC%D9%85%D8%A9/1881482939?i=1881482941" data-platform="Apple Music" data-nar="بطلنا نعمل قيمة ( تعالو هجمة )" data-nen="Battalna Neamel Eima">
@@ -275,7 +278,7 @@
             <span class="role-track-title" dir="auto" data-en="Battalna Neamel Eima" data-ar="بطلنا نعمل قيمة ( تعالو هجمة )">Battalna Neamel Eima</span>
             <span class="role-track-album">Apple Music</span>
           </button>
-          <div class="singer-links"><a href="https://music.apple.com/us/album/%D8%A8%D8%B7%D9%84%D9%86%D8%A7-%D9%86%D8%B9%D9%85%D9%84-%D9%82%D9%8A%D9%85%D8%A9-%D8%AA%D8%B9%D8%A7%D9%84%D9%88-%D9%87%D8%AC%D9%85%D8%A9/1881482939?i=1881482941" target="_blank" rel="noopener" aria-label="Apple Music: بطلنا نعمل قيمة ( تعالو هجمة )">Apple Music</a><a href="https://www.youtube.com/watch?v=zwhLiVxdx4M" target="_blank" rel="noopener" aria-label="YouTube: بطلنا نعمل قيمة ( تعالو هجمة )">YouTube</a></div>
+          <div class="singer-links"><a href="https://music.apple.com/us/album/%D8%A8%D8%B7%D9%84%D9%86%D8%A7-%D9%86%D8%B9%D9%85%D9%84-%D9%82%D9%8A%D9%85%D8%A9-%D8%AA%D8%B9%D8%A7%D9%84%D9%88-%D9%87%D8%AC%D9%85%D8%A9/1881482939?i=1881482941" target="_blank" rel="noopener" aria-label="Apple Music: بطلنا نعمل قيمة ( تعالو هجمة )">Apple Music</a><a href="https://www.youtube.com/watch?v=zwhLiVxdx4M" target="_blank" rel="noopener" aria-label="YouTube: بطلنا نعمل قيمة ( تعالو هجمة )">YouTube</a><a href="https://www.qobuz.com/us-en/album/-afroto-beats-super-mono/vy4jwll1wottz" target="_blank" rel="noopener">Qobuz</a></div>
         </article>
         <article class="singer-song">
           <button type="button" class="role-track-card singer-play" data-player="https://open.spotify.com/embed/track/4fbbLeOCBDjtQVrCoKK5Bx" data-platform="Spotify" data-nar="وسع ايدك ( كدة كدة ) [feat. Super Mono]" data-nen="Wassa Eidak (Keda Keda)">
@@ -283,7 +286,7 @@
             <span class="role-track-title" dir="auto" data-en="Wassa Eidak (Keda Keda)" data-ar="وسع ايدك ( كدة كدة ) [feat. Super Mono]">Wassa Eidak (Keda Keda)</span>
             <span class="role-track-album">Spotify</span>
           </button>
-          <div class="singer-links"><a href="https://open.spotify.com/track/4fbbLeOCBDjtQVrCoKK5Bx" target="_blank" rel="noopener" aria-label="Spotify: وسع ايدك ( كدة كدة ) [feat. Super Mono]">Spotify</a><a href="https://music.apple.com/us/album/%D9%88%D8%B3%D8%B9-%D8%A7%D9%8A%D8%AF%D9%83-%D9%83%D8%AF%D8%A9-%D9%83%D8%AF%D8%A9-feat-super-mono/1842219197?i=1842219198" target="_blank" rel="noopener" aria-label="Apple Music: وسع ايدك ( كدة كدة ) [feat. Super Mono]">Apple Music</a><a href="https://www.youtube.com/watch?v=50Ss5yHYpq8" target="_blank" rel="noopener" aria-label="YouTube: وسع ايدك ( كدة كدة ) [feat. Super Mono]">YouTube</a></div>
+          <div class="singer-links"><a href="https://open.spotify.com/track/4fbbLeOCBDjtQVrCoKK5Bx" target="_blank" rel="noopener" aria-label="Spotify: وسع ايدك ( كدة كدة ) [feat. Super Mono]">Spotify</a><a href="https://music.apple.com/us/album/%D9%88%D8%B3%D8%B9-%D8%A7%D9%8A%D8%AF%D9%83-%D9%83%D8%AF%D8%A9-%D9%83%D8%AF%D8%A9-feat-super-mono/1842219197?i=1842219198" target="_blank" rel="noopener" aria-label="Apple Music: وسع ايدك ( كدة كدة ) [feat. Super Mono]">Apple Music</a><a href="https://www.youtube.com/watch?v=50Ss5yHYpq8" target="_blank" rel="noopener" aria-label="YouTube: وسع ايدك ( كدة كدة ) [feat. Super Mono]">YouTube</a><a href="https://www.qobuz.com/au-en/album/-afroto-beats-etsho-mf-music-productions/tetbdismuesdb" target="_blank" rel="noopener">Qobuz</a></div>
         </article>
       </div>
     </section>
@@ -356,6 +359,7 @@
         </div>
       </section>
     </div>
+    <section class="catalogue" data-release-catalogue="producer"></section>
     <h2 id="linksHeading" data-en="His own pages" data-ar="صفحاته">His own pages</h2>
     <div class="cards" id="cards"></div>
     <p class="note" id="note"></p>
@@ -496,6 +500,7 @@
     button.addEventListener('click',function(){
       if(singerActive===button && !singerPlayer.hidden) return;
       if(singerActive) singerActive.classList.remove('is-selected');
+      closeRolePlayer();
       singerActive=button; button.classList.add('is-selected');
       var frame=document.createElement('iframe'); frame.src=button.getAttribute('data-player');
       frame.height=button.getAttribute('data-platform')==='Spotify'?'152':'175';
@@ -533,15 +538,18 @@
   }
   function updateRolePlayerLabels(){
     if(selectedRoleTrack){
-      var title=selectedRoleTrack.getAttribute('data-n'+lang());
+      var titled=selectedRoleTrack.closest('.singer-song')?.querySelector('.singer-play') || selectedRoleTrack;
+      var title=titled.getAttribute('data-n'+lang());
       roleNow.textContent=title;
       roleAudio.setAttribute('aria-label',title);
     }
     rolePlayer.setAttribute('aria-label',lang()==='ar'?'مشغل التراكات':'Track player');
     rolePlayerClose.setAttribute('aria-label',lang()==='ar'?'اقفل المشغل':'Close player');
   }
-  roleTrackCards.forEach(function(card){
+  var singerLocalCards=Array.from(singerTracks.querySelectorAll('.singer-local'));
+  roleTrackCards.concat(singerLocalCards).forEach(function(card){
     card.addEventListener('click',function(){
+      hideSingerPlayer();
       var isNew=selectedRoleTrack!==card;
       selectedRoleTrack=card;
       roleTrackCards.forEach(function(item){ item.classList.toggle('is-selected',item===card); });
@@ -564,8 +572,10 @@
     var L=lang(), role=q(), data=ROLES[role], el;
     if(role==='producer'){ roleTracks.hidden=false; }else{ roleTracks.remove(); }
     singerTracks.hidden=role!=='singer' && role!=='creator';
+    singerLocalCards.forEach(function(b){ b.hidden=role!=='singer'; });
     if(role==='creator'){
       var sub=singerTracks.querySelector('h2'); sub.setAttribute('data-en','Selected tracks'); sub.setAttribute('data-ar','تراكات مختارة');
+      var info=singerTracks.querySelector('.role-tracks-lede'); info.setAttribute('data-en','Tap a cover for its platform player.'); info.setAttribute('data-ar','دوس على الكوفر عشان تفتح مشغل المنصة.');
       Array.from(singerTracks.querySelectorAll('.singer-song')).forEach(function(card,i){ card.hidden=[0,1,4].indexOf(i)===-1; });
     }
     labelSingerPlayer();
@@ -689,8 +699,9 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77d1c2fc26d949ffaafd87c82bd8b279"}'></script><!-- End Cloudflare Web Analytics -->
   <script>
     if(['singer','creator','',null].indexOf(new URLSearchParams(location.search).get('r')?.toLowerCase()||null)===-1){
-      var previewScript=document.createElement('script'); previewScript.src='preview.js?v=3'; document.body.appendChild(previewScript);
+      var previewScript=document.createElement('script'); previewScript.src='preview.js?v=4'; document.body.appendChild(previewScript);
     }
   </script>
+<script src="release-catalogue.js?v=1" defer></script>
 </body>
 </html>
