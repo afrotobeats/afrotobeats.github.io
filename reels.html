@@ -83,6 +83,7 @@
   .reels{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 30px}
   .reel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
   .reel video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+  .reel.vid-fill video{flex:1 1 auto;min-height:0}
   .reel .body{padding:14px 16px 16px}
   .reel .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
   html[lang="ar"] .reel .k{letter-spacing:0;text-transform:none;font-size:12px}
@@ -199,7 +200,7 @@
   <h2 class="sec" data-en="Ready, not posted yet" data-ar="جاهزين ولسه ما نزلوش">Ready, not posted yet</h2>
   <p class="sec-note" data-en="Finished reels waiting their turn. Tap one to play it." data-ar="ريلز خالصة مستنية دورها. اضغط على واحد عشان يشغل.">Finished reels waiting their turn. Tap one to play it.</p>
   <div class="reels" id="soonGrid">
-    <article class="reel new">
+    <article class="reel new vid-fill">
       <video controls preload="none" playsinline poster="media/reels/albdaya_11b_vid.jpg" width="1080" height="1920">
         <source src="media/reels/albdaya_11b_vid.mp4" type="video/mp4">
       </video>
