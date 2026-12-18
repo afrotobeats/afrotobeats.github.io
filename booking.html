@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book - AFROTO Beats</title>
-<meta name="description" content="Book music work with AFROTO Beats: production, vocals, features, beats and recording sessions.">
-<meta property="og:title" content="Booking - AFROTO Beats">
-<meta property="og:description" content="Music production, vocals, features, beats and recording sessions.">
+<title>Work with me - AFROTO Beats</title>
+<meta name="description" content="Request work from AFROTO Beats: music production and beats, mixing and mastering, vocals and features, photography, DJ and events.">
+<meta property="og:title" content="Work with me - AFROTO Beats">
+<meta property="og:description" content="Music, photography, DJ and events: pick what you need and send a request.">
 <meta property="og:type" content="website">
 <script>
 (function(){
@@ -68,19 +68,28 @@
   form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px}
   .row{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:14px}
   .row.one{grid-template-columns:1fr}
+  .row[hidden]{display:none}
   @media(max-width:560px){.row{grid-template-columns:1fr}}
   label{display:block;font-size:13px;font-weight:700;color:var(--accent-2);margin-bottom:6px}
   label .req{color:#ff6a6a;padding-inline-start:3px}
-  input,textarea{
+  input,textarea,select{
     width:100%;font-family:inherit;font-size:16px;color:var(--text);
     background:var(--panel-2);border:1px solid var(--line);border-radius:11px;
     padding:13px 14px;min-height:48px;
   }
   input::placeholder,textarea::placeholder{color:#7a6f85}
-  input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,138,43,.14)}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,138,43,.14)}
   textarea{min-height:110px;resize:vertical;line-height:1.6}
   input[type="date"]{color-scheme:dark;min-height:48px}
   html[dir="rtl"] input[type="date"]{text-align:right}
+  select{
+    appearance:none;-webkit-appearance:none;-moz-appearance:none;
+    padding-inline-end:42px;padding-inline-start:14px;cursor:pointer;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23a99fb3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;
+  }
+  html[dir="rtl"] select{background-position:left 14px center}
+  select option{background:var(--panel-2);color:var(--text)}
   .hint{font-size:12px;color:#7a6f85;margin-top:5px}
   .counter{font-size:12px;color:#7a6f85;margin-top:5px;text-align:end}
   .actions{display:grid;gap:10px;margin-top:6px}
@@ -175,11 +184,35 @@
 <div class="wrap">
   <header>
     <a class="back" href="index.html" data-en="&larr; Back to AFROTO Beats" data-ar="&rarr; رجوع لـ AFROTO Beats">&larr; Back to AFROTO Beats</a>
-    <h1 data-en="Booking" data-ar="حجز">Booking</h1>
-    <p class="lede" data-en="Music production, vocals, features, beats and recording sessions. Choose a date and add the details, then send your request on WhatsApp or by email." data-ar="إنتاج موسيقي، غنا، فيتشرينج، بيتس وجلسات تسجيل. اختار التاريخ واكتب التفاصيل، وبعدها ابعت طلب الحجز على واتساب أو بالإيميل.">Music production, vocals, features, beats and recording sessions. Choose a date and add the details, then send your request on WhatsApp or by email.</p>
+    <h1 data-en="Work with me" data-ar="اطلب شغل">Work with me</h1>
+    <p class="lede" data-en="Music production and beats, mixing and mastering, vocals and features, photography, DJ and events - or anything else. Pick what fits, or just write it, then send your request on WhatsApp or by email." data-ar="إنتاج موسيقي وبيتس، مكس وماسترينج، غنا وفيتشرينج، تصوير، دي جي ومناسبات - أو أي حاجة تانية. اختار اللي يناسبك، أو اكتبها بنفسك، وبعدين ابعت الطلب على واتساب أو بالإيميل.">Music production and beats, mixing and mastering, vocals and features, photography, DJ and events - or anything else. Pick what fits, or just write it, then send your request on WhatsApp or by email.</p>
   </header>
 
   <form id="bookingForm" novalidate>
+    <div class="row one">
+      <div>
+        <label for="fService"><span data-en="What do you need? (optional)" data-ar="محتاج إيه؟ (اختياري)">What do you need? (optional)</span></label>
+        <select id="fService" name="service">
+          <option value="" disabled selected>Choose a service</option>
+          <option value="1">Music production &amp; beats</option>
+          <option value="2">Mixing &amp; mastering</option>
+          <option value="3">Vocals &amp; features</option>
+          <option value="4">Photography</option>
+          <option value="5">DJ &amp; events</option>
+          <option value="6">Something else</option>
+          <option value="0">No service in mind</option>
+        </select>
+        <div class="hint" data-en="Pick the closest one, or skip it and write what you need - anything goes." data-ar="اختار الأقرب ليك، أو سيبها واكتب اللي محتاجه - أي حاجة عادي.">Pick the closest one, or skip it and write what you need - anything goes.</div>
+      </div>
+    </div>
+    <div class="row one" id="otherRow" hidden>
+      <div>
+        <label for="fOther"><span data-en="Tell me what you need" data-ar="اكتب اللي محتاجه">Tell me what you need</span></label>
+        <input id="fOther" name="other" type="text"
+               data-ph-en="A shoot, an event, a mix, a voice-over, anything" data-ph-ar="تصوير، مناسبة، ميكس، تعليق صوتي، أي حاجة"
+               placeholder="A shoot, an event, a mix, a voice-over, anything">
+      </div>
+    </div>
     <div class="row">
       <div>
         <label for="fName"><span data-en="Your name" data-ar="اسمك">Your name</span><span class="req">*</span></label>
@@ -200,16 +233,16 @@
       <div>
         <label for="fPlace"><span data-en="Place" data-ar="المكان">Place</span><span class="req">*</span></label>
         <input id="fPlace" name="place" type="text" required
-               data-ph-en="Studio, city, or online" data-ph-ar="الاستوديو أو المدينة أو أونلاين" placeholder="Studio, city, or online">
+               data-ph-en="Studio, venue, city, or online" data-ph-ar="الاستوديو أو المكان أو المدينة أو أونلاين" placeholder="Studio, venue, city, or online">
       </div>
     </div>
     <div class="row one">
       <div>
         <label for="fNote"><span data-en="Notes" data-ar="ملاحظات">Notes</span></label>
         <textarea id="fNote" name="note" maxlength="600"
-                  data-ph-en="Tell me what you want to book, what time works and any project details."
-                  data-ph-ar="اكتب عايز تحجز إيه، الوقت المناسب، وأي تفاصيل عن الشغل."
-                  placeholder="Tell me what you want to book, what time works and any project details."></textarea>
+                  data-ph-en="Tell me what you need, when, and any project details."
+                  data-ph-ar="اكتب محتاج إيه، وإمتى، وأي تفاصيل عن الشغل."
+                  placeholder="Tell me what you need, when, and any project details."></textarea>
         <div class="counter" id="counter" dir="ltr">0 / 600</div>
       </div>
     </div>
@@ -236,7 +269,7 @@
   </div>
 
   <section class="contact">
-    <h2 class="sec" data-en="Book directly" data-ar="للحجز مباشرة">Book directly</h2>
+    <h2 class="sec" data-en="Reach him directly" data-ar="تواصل مباشرة">Reach him directly</h2>
     <div class="cards">
       <a class="card" href="https://wa.me/201032796565" target="_blank" rel="noopener">
         <div class="k">WhatsApp</div>
@@ -246,12 +279,12 @@
       <a class="card" href="mailto:AFROTOBeats@proton.me">
         <div class="k" data-en="Email" data-ar="إيميل">Email</div>
         <div class="v" dir="ltr" style="font-size:14px;word-break:normal;overflow-wrap:anywhere">AFROTOBeats@proton.me</div>
-        <div class="n" data-en="Bookings, quotes, contracts" data-ar="حجوزات وعروض أسعار وتعاقدات">Bookings, quotes, contracts</div>
+        <div class="n" data-en="Any work: quotes, contracts, questions" data-ar="أي شغل: عروض أسعار، تعاقدات، استفسارات">Any work: quotes, contracts, questions</div>
       </a>
       <div class="card">
         <div class="k" data-en="Based in" data-ar="المكان">Based in</div>
         <div class="v" data-en="Egypt" data-ar="مصر">Egypt</div>
-        <div class="n" data-en="Local and international bookings" data-ar="حجوزات محلية ودولية">Local and international bookings</div>
+        <div class="n" data-en="Local and international work" data-ar="شغل محلي ودولي">Local and international work</div>
       </div>
     </div>
   </section>
@@ -259,7 +292,7 @@
   <footer>
     <span data-en="&copy; 2026 AFROTO Beats" data-ar="&copy; ٢٠٢٦ AFROTO Beats">&copy; 2026 AFROTO Beats</span> &middot;
     <a class="mail" href="mailto:AFROTOBeats@proton.me">AFROTOBeats@proton.me</a>
-    <div data-email-note style="margin-top:6px;font-size:12px;color:#7f7489" data-en="For music bookings and inquiries" data-ar="للحجز والاستفسار عن شغل المزيكا">For music bookings and inquiries</div>
+    <div data-email-note style="margin-top:6px;font-size:12px;color:#7f7489" data-en="For work requests and inquiries" data-ar="لطلبات الشغل والاستفسارات">For work requests and inquiries</div>
   </footer>
 </div>
 
@@ -272,6 +305,9 @@
   var EMAIL='AFROTOBeats@proton.me';
   var btn=document.getElementById('langBtn');
   var form=document.getElementById('bookingForm');
+  var fService=document.getElementById('fService');
+  var fOther=document.getElementById('fOther');
+  var otherRow=document.getElementById('otherRow');
   var fName=document.getElementById('fName');
   var fPhone=document.getElementById('fPhone');
   var fDate=document.getElementById('fDate');
@@ -284,16 +320,19 @@
   var toastEl=document.getElementById('toast');
   var toastTimer=null;
 
-  var TITLES={en:'Book - AFROTO Beats', ar:'حجز - AFROTO Beats'};
+  var TITLES={en:'Work with me - AFROTO Beats', ar:'اطلب شغل - AFROTO Beats'};
   var DESCS={
-    en:'Book music work with AFROTO Beats: production, vocals, features, beats and recording sessions.',
-    ar:'احجز شغل مزيكا مع AFROTO Beats: إنتاج موسيقي، غنا، فيتشرينج، بيتس وجلسات تسجيل.'
+    en:'Request work from AFROTO Beats: music production and beats, mixing and mastering, vocals and features, photography, DJ and events.',
+    ar:'اطلب شغل من AFROTO Beats: إنتاج موسيقي وبيتس، مكس وماسترينج، غنا وفيتشرينج، تصوير، دي جي ومناسبات.'
   };
   var T={
     en:{
       months:['January','February','March','April','May','June','July','August','September','October','November','December'],
       days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
-      head:'Booking request from the AFROTO Beats site',
+      head:'Work request from the AFROTO Beats site',
+      service:'Service',
+      services:['Music production & beats','Mixing & mastering','Vocals & features','Photography','DJ & events','Something else','No service in mind'],
+      choose:'Choose a service',
       name:'Name', phone:'Phone', date:'Date', place:'Place', note:'Notes',
       errFill:'Fill in the name, phone, date and place, then send.',
       errDate:'Pick a date.',
@@ -302,7 +341,10 @@
     ar:{
       months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
       days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
-      head:'طلب حجز من موقع AFROTO Beats',
+      head:'طلب شغل من موقع AFROTO Beats',
+      service:'الخدمة',
+      services:['إنتاج موسيقي وبيتس','مكس وماسترينج','غنا وفيتشرينج','تصوير فوتوغرافي','دي جي ومناسبات','حاجة تانية','مفيش خدمة محددة'],
+      choose:'اختار الخدمة',
       name:'الاسم', phone:'الموبايل', date:'التاريخ', place:'المكان', note:'ملاحظات',
       errFill:'اكتب الاسم والموبايل والتاريخ والمكان، وبعدين ابعت.',
       errDate:'اختار التاريخ.',
@@ -311,6 +353,16 @@
   };
 
   function lang(){ return document.documentElement.getAttribute('lang')==='ar'?'ar':'en'; }
+  function fillServices(){
+    var L=T[lang()], keep=fService.value;
+    var html='<option value="" disabled>'+L.choose+'</option>';
+    for(var i=0;i<L.services.length;i++){
+      html+='<option value="'+(i+1)+'">'+L.services[i]+'</option>';
+    }
+    fService.innerHTML=html;
+    fService.value = keep || '';
+    if(fService.selectedIndex<0) fService.selectedIndex=0;
+  }
   function showToast(msg){
     if(!toastEl) return;
     toastEl.textContent=msg;
@@ -333,6 +385,7 @@
       var p=ph[j].getAttribute('data-ph-'+lang);
       if(p!==null) ph[j].setAttribute('placeholder',p);
     }
+    fillServices();
     document.title=TITLES[lang]||TITLES.en;
     var m=document.querySelector('meta[name="description"]');
     if(m) m.setAttribute('content',DESCS[lang]||DESCS.en);
@@ -355,6 +408,12 @@
   }
   fDate.setAttribute('min', todayISO());
 
+  function syncOther(){
+    otherRow.hidden = fService.value!=='6';
+  }
+  fService.addEventListener('change', syncOther);
+  syncOther();
+
   function prettyDate(iso){
     var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');
     if(!m) return iso||'';
@@ -367,6 +426,12 @@
   function buildMessage(){
     var L=T[lang()];
     var lines=[L.head,''];
+    var pick=fService.value?parseInt(fService.value,10):0;
+    var svc=(pick>0)?L.services[pick-1]:'';
+    var other=fOther.value.trim();
+    if(other && pick!==0) svc = svc ? (svc+' - '+other) : other;
+    else if(other && pick===0) svc = other;
+    if(svc) lines.push(L.service+': '+svc);
     lines.push(L.name+': '+fName.value.trim());
     lines.push(L.phone+': '+fPhone.value.trim());
     lines.push(L.date+': '+(fDate.value?prettyDate(fDate.value):'-'));
