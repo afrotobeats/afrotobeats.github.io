@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work with me - AFROTO Beats</title>
-<meta name="description" content="Request work from AFROTO Beats: music production and beats, mixing and mastering, vocals and features, photography, DJ and events.">
+<meta name="description" content="Request work from AFROTO Beats: music production and beats, vocals and features, photography, DJ and events.">
 <meta property="og:title" content="Work with me - AFROTO Beats">
 <meta property="og:description" content="Music, photography, DJ and events: pick what you need and send a request.">
 <meta property="og:type" content="website">
@@ -185,7 +185,7 @@
   <header>
     <a class="back" href="index.html" data-en="&larr; Back to AFROTO Beats" data-ar="&rarr; رجوع لـ AFROTO Beats">&larr; Back to AFROTO Beats</a>
     <h1 data-en="Work with me" data-ar="اطلب شغل">Work with me</h1>
-    <p class="lede" data-en="Music production and beats, mixing and mastering, vocals and features, photography, DJ and events - or anything else. Pick what fits, or just write it, then send your request on WhatsApp or by email." data-ar="إنتاج موسيقي وبيتس، مكس وماسترينج، غنا وفيتشرينج، تصوير، دي جي ومناسبات - أو أي حاجة تانية. اختار اللي يناسبك، أو اكتبها بنفسك، وبعدين ابعت الطلب على واتساب أو بالإيميل.">Music production and beats, mixing and mastering, vocals and features, photography, DJ and events - or anything else. Pick what fits, or just write it, then send your request on WhatsApp or by email.</p>
+    <p class="lede" data-en="Music production and beats, vocals and features, photography, DJ and events - or anything else. Pick what fits, or just write it, then send your request on WhatsApp or by email." data-ar="إنتاج موسيقي وبيتس، غنا وفيتشرينج، تصوير، دي جي ومناسبات - أو أي حاجة تانية. اختار اللي يناسبك، أو اكتبها بنفسك، وبعدين ابعت الطلب على واتساب أو بالإيميل.">Music production and beats, vocals and features, photography, DJ and events - or anything else. Pick what fits, or just write it, then send your request on WhatsApp or by email.</p>
   </header>
 
   <form id="bookingForm" novalidate>
@@ -195,11 +195,10 @@
         <select id="fService" name="service">
           <option value="" disabled selected>Choose a service</option>
           <option value="1">Music production &amp; beats</option>
-          <option value="2">Mixing &amp; mastering</option>
-          <option value="3">Vocals &amp; features</option>
-          <option value="4">Photography</option>
-          <option value="5">DJ &amp; events</option>
-          <option value="6">Something else</option>
+          <option value="2">Vocals &amp; features</option>
+          <option value="3">Photography</option>
+          <option value="4">DJ &amp; events</option>
+          <option value="5">Something else</option>
           <option value="0">No service in mind</option>
         </select>
         <div class="hint" data-en="Pick the closest one, or skip it and write what you need - anything goes." data-ar="اختار الأقرب ليك، أو سيبها واكتب اللي محتاجه - أي حاجة عادي.">Pick the closest one, or skip it and write what you need - anything goes.</div>
@@ -322,8 +321,8 @@
 
   var TITLES={en:'Work with me - AFROTO Beats', ar:'اطلب شغل - AFROTO Beats'};
   var DESCS={
-    en:'Request work from AFROTO Beats: music production and beats, mixing and mastering, vocals and features, photography, DJ and events.',
-    ar:'اطلب شغل من AFROTO Beats: إنتاج موسيقي وبيتس، مكس وماسترينج، غنا وفيتشرينج، تصوير، دي جي ومناسبات.'
+    en:'Request work from AFROTO Beats: music production and beats, vocals and features, photography, DJ and events.',
+    ar:'اطلب شغل من AFROTO Beats: إنتاج موسيقي وبيتس، غنا وفيتشرينج، تصوير، دي جي ومناسبات.'
   };
   var T={
     en:{
@@ -331,7 +330,7 @@
       days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
       head:'Work request from the AFROTO Beats site',
       service:'Service',
-      services:['Music production & beats','Mixing & mastering','Vocals & features','Photography','DJ & events','Something else','No service in mind'],
+      services:['Music production & beats','Vocals & features','Photography','DJ & events','Something else','No service in mind'],
       choose:'Choose a service',
       name:'Name', phone:'Phone', date:'Date', place:'Place', note:'Notes',
       errFill:'Fill in the name, phone, date and place, then send.',
@@ -343,7 +342,7 @@
       days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
       head:'طلب شغل من موقع AFROTO Beats',
       service:'الخدمة',
-      services:['إنتاج موسيقي وبيتس','مكس وماسترينج','غنا وفيتشرينج','تصوير فوتوغرافي','دي جي ومناسبات','حاجة تانية','مفيش خدمة محددة'],
+      services:['إنتاج موسيقي وبيتس','غنا وفيتشرينج','تصوير فوتوغرافي','دي جي ومناسبات','حاجة تانية','مفيش خدمة محددة'],
       choose:'اختار الخدمة',
       name:'الاسم', phone:'الموبايل', date:'التاريخ', place:'المكان', note:'ملاحظات',
       errFill:'اكتب الاسم والموبايل والتاريخ والمكان، وبعدين ابعت.',
@@ -409,7 +408,7 @@
   fDate.setAttribute('min', todayISO());
 
   function syncOther(){
-    otherRow.hidden = fService.value!=='6';
+    otherRow.hidden = fService.value!=='5';
   }
   fService.addEventListener('change', syncOther);
   syncOther();
