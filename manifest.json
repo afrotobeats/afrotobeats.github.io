@@ -1,0 +1,61 @@
+{
+  "id": "/",
+  "name": "AFROTO Beats",
+  "short_name": "AFROTO",
+  "description": "AFROTO Beats - Egyptian music producer, singer and content creator. Releases, videos, beats and bookings.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0a0e",
+  "theme_color": "#0c0a0e",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tracks",
+      "short_name": "Tracks",
+      "url": "/tracks.html?source=pwa",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Reels",
+      "short_name": "Reels",
+      "url": "/reels.html?source=pwa",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Book / contact",
+      "short_name": "Book",
+      "url": "/booking.html?source=pwa",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
