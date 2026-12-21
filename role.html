@@ -486,6 +486,7 @@
   var lbi=document.createElement('img'); lbi.alt='';
   var lbx=document.createElement('button'); lbx.type='button'; lbx.className='lbx'; lbx.textContent='\u2715';
   lb.appendChild(lbi); lb.appendChild(lbx); document.body.appendChild(lb);
+  function clearNode(el){ while(el.firstChild){ el.removeChild(el.firstChild); } }
   function openLB(src,alt){ lbi.src=src; lbi.alt=alt||''; lb.classList.add('on'); }
   function closeLB(){ lb.classList.remove('on'); lbi.removeAttribute('src'); }
   lbx.addEventListener('click',function(e){ e.stopPropagation(); closeLB(); });
@@ -525,12 +526,12 @@
       frame.height=button.getAttribute('data-platform')==='Spotify'?'152':'175';
       frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
       frame.referrerPolicy='strict-origin-when-cross-origin'; frame.allowFullscreen=true;
-      singerFrame.replaceChildren(frame); singerPlayer.hidden=false; labelSingerPlayer();
+      clearNode(singerFrame); singerFrame.appendChild(frame); singerPlayer.hidden=false; labelSingerPlayer();
     });
   });
   function hideSingerPlayer(){
     if(!singerActive) return;
-    singerFrame.replaceChildren(); singerPlayer.hidden=true;
+    clearNode(singerFrame); singerPlayer.hidden=true;
     singerActive.classList.remove('is-selected'); singerActive.focus({preventScroll:true}); singerActive=null;
   }
   singerClose.addEventListener('click',hideSingerPlayer);
@@ -557,7 +558,8 @@
   }
   function updateRolePlayerLabels(){
     if(selectedRoleTrack){
-      var titled=selectedRoleTrack.closest('.singer-song')?.querySelector('.singer-play') || selectedRoleTrack;
+      var host=selectedRoleTrack.closest('.singer-song');
+      var titled=(host&&host.querySelector('.singer-play'))||selectedRoleTrack;
       var title=titled.getAttribute('data-n'+lang());
       roleNow.textContent=title;
       roleAudio.setAttribute('aria-label',title);
@@ -717,7 +719,8 @@
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77d1c2fc26d949ffaafd87c82bd8b279"}'></script><!-- End Cloudflare Web Analytics -->
   <script>
-    if(['singer','creator','',null].indexOf(new URLSearchParams(location.search).get('r')?.toLowerCase()||null)===-1){
+    var rp=new URLSearchParams(location.search).get('r'); rp=rp?rp.toLowerCase():null;
+    if(['singer','creator','',null].indexOf(rp)===-1){
       var previewScript=document.createElement('script'); previewScript.src='preview.js?v=4'; document.body.appendChild(previewScript);
     }
   </script>
